@@ -33,7 +33,7 @@ git checkout a2ef2641742318b07b6a30b244368271b902327f
 | Path | Contents |
 |---|---|
 | `implementation/skewjoin/` | Library: data generation, profiling, allocation policy, joins, plan guards, metrics, heap monitor, study drivers |
-| `implementation/tests/` | 13 pytest files (unit tests and Spark integration tests) |
+| `implementation/tests/` | 12 pytest files plus a shared `conftest.py` (unit tests and Spark integration tests) |
 | `implementation/scripts/` | Launcher, sequential suite runner, summarizer and independent auditors |
 | `implementation/results/final_2026-11-30_*` | Final evidence per phase: configs, source hashes, runs, physical plans, allocations, heap traces, correctness results |
 | `implementation/results/final_2026-11-30_summary/` | Final tables (`RESULTS.md`, `aggregate.json`, `primary.csv`) and figures |
@@ -162,14 +162,16 @@ Always use a fresh prefix; existing evidence directories are never overwritten. 
 
 ### 4.5 Where each report figure and table comes from
 
+Table and section numbers refer to the final report (`docs/final_report.pdf`); its Table 5 gives the same map.
+
 | Report item | Produced by | Saved evidence |
 |---|---|---|
-| Primary runtime table and Figure 2 | `summarize_final_suite.py` over the `_main` phase | `final_2026-11-30_summary/RESULTS.md`, `primary.csv`, `primary_runtime.png` |
-| Sampling-accuracy table and Figure 3 | `sampling_study` (`_sampling` phase) + summarizer | `final_2026-11-30_sampling/`, `summary/sampling_error.png`, `aggregate.json → sampling_accuracy` |
-| Sampling-rate and policy-sensitivity table | `final_study --phase parameters` | `final_2026-11-30_parameters/summary.csv`, `aggregate.json → sampling_rate, policy_runtime` |
-| Resource and heap table | `final_study --phase resource` (four settings) | `final_2026-11-30_resource_*`, `summary/resource_runtime.png`, `aggregate.json → resource` |
-| AQE and fixed-factor selection | `final_study` tuning stage (`_main`) | `final_2026-11-30_main/selection.json`, `aggregate.json → selection` |
-| Evidence counts (951 measured, 120 exact checks, …) | summarizer | `aggregate.json → counts` |
+| Table 6 and Figure 2 (primary comparison) | `summarize_final_suite.py` over the `_main` phase | `final_2026-11-30_summary/RESULTS.md`, `primary.csv`, `primary_runtime.png` |
+| Table 7 and §8.2 (sampling accuracy) | `sampling_study` (`_sampling` phase) + summarizer | `final_2026-11-30_sampling/`, `summary/sampling_error.png`, `aggregate.json → sampling_accuracy` |
+| Table 8 and §8.3 (sampling rate, policy ablation) | `final_study --phase parameters` | `final_2026-11-30_parameters/summary.csv`, `aggregate.json → sampling_rate, policy_runtime` |
+| Table 9 (resources and heap) | `final_study --phase resource` (four settings) | `final_2026-11-30_resource_*`, `summary/resource_runtime.png`, `aggregate.json → resource` |
+| §7 baseline selection (AQE profile, fixed factor) | `final_study` tuning stage (`_main`) | `final_2026-11-30_main/selection.json`, `aggregate.json → selection` |
+| §8 evidence counts (951 measured, 120 exact checks) | summarizer | `aggregate.json → counts` |
 
 Timings will differ on other hardware; the protocol, selections and correctness checks are reproducible.
 
@@ -180,7 +182,7 @@ Timings will differ on other hardware; the protocol, selections and correctness 
 .venv/bin/python scripts/audit_final_study.py results/final_2026-11-30_sampling
 ```
 
-The auditor recomputes selections, pairing, summaries, allocations and sampling accuracy from the saved records. The full raw-event audit also needs the original Spark event logs. These are supplied separately as `Skew_Aware_Spark_Join_Raw_Event_Logs.zip`; extract it next to this repository, keeping its top-level `skew-aware-spark-joins/` folder, so that it restores `implementation/results/<phase>/event_logs/`.
+The auditor recomputes selections, pairing, summaries, allocations and sampling accuracy from the saved records. The full raw-event audit also needs the original Spark event logs, which are not committed because of their size and are available from the authors on request. The derived metrics used in the report (`event_metrics.json` in each phase) are included.
 
 ---
 
@@ -212,7 +214,7 @@ Each member led one workstream. For each one, the lists below give the code, the
 - **Code:** `policy.py`. `allocate_splits` is the heap-based greedy allocation with a per-key cap, a shared replication budget and deterministic tie-breaking. `fixed_splits` is the fixed-factor control. Both validate their inputs.
 - **Tests:** `test_policy.py`. These cover greedy order, budget exhaustion, deterministic ties and budget prefixes, empty inputs, and invalid targets, frequencies, limits, budgets and keys.
 - **Evidence:** split allocations saved for every salted trial (`results/final_2026-11-30_*/allocations/`); policy sweeps in `final_2026-11-30_parameters/`; the policy evaluated over 6,480 logical allocation cases (`final_2026-11-30_sampling/policy_records.*`).
-- **Report:** budget-constrained allocation and its driver cost (§5.2, Algorithm 1); policy sensitivity, including the budget-0 run that profiles without splitting (§8.3, Table 8).
+- **Report:** budget-constrained allocation and its driver cost (§5.2, Algorithm 1); policy sensitivity and the splitting ablation (§8.3, Table 8).
 
 #### Brindha Senthilkumar: Spark joins and correctness
 - **Code:** `joins.py`. `validate_dimension` checks for a unique, non-null `LongType` key. `ordinary_join` is the baseline. `salted_join` covers the `xxhash64` salt, the per-salt customer copies, the MERGE hint and the fallback to the ordinary join when nothing is split.
@@ -241,7 +243,7 @@ Modules are listed by workstream. Code was reviewed and integrated jointly, so t
 - **Completed:** single-machine local Spark study (1, 2 and 4 threads; 1 and 2 GiB heap), inner primary/foreign-key joins with unique, non-null customer keys.
 - **Not completed (stretch goals):** multi-node cluster runs and network-capacity experiments. Local threads are not cluster nodes, so no distributed speedup is claimed.
 - **Not supported:** many-to-many and outer joins.
-- The selected AQE profile did not trigger skew splitting in the primary runs (it did in 48 validation trials), so the comparison is with tuned AQE, which mainly coalesces partitions. Even at 3M orders the whole shuffle was only about 137–144 MB, so no single partition could reach the 256 MiB skew threshold.
+- The selected AQE profile did not trigger skew splitting in the primary runs (it did in 48 validation trials). Even at 3M orders the whole shuffle was only about 137–144 MB, below the profile's 256 MiB skew threshold, so the comparison is with tuned AQE, which mainly coalesces partitions.
 - AQE and the fixed factor were tuned once at 1M rows, 2 threads and 2 GiB, then reused unchanged. The validation-selected fixed factor was **1** (profile only, no splitting).
 - Sampling and salting are established techniques. The contribution is the per-key allocation policy, its exact Spark integration and a controlled, reproducible evaluation.
 
