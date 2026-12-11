@@ -1,0 +1,302 @@
+[
+  {
+    "case_id": "sampling_rate_1000000_42_uniform_2_2_16_0.01_100000.0_8_32",
+    "method": "fixed",
+    "exact_multiset_equal": true,
+    "repetition": 0
+  },
+  {
+    "case_id": "sampling_rate_1000000_42_uniform_2_2_16_0.01_100000.0_8_32",
+    "method": "adaptive",
+    "exact_multiset_equal": true,
+    "repetition": 0
+  },
+  {
+    "case_id": "sampling_rate_1000000_42_uniform_2_2_16_0.05_100000.0_8_32",
+    "method": "fixed",
+    "exact_multiset_equal": true,
+    "repetition": 0
+  },
+  {
+    "case_id": "sampling_rate_1000000_42_uniform_2_2_16_0.05_100000.0_8_32",
+    "method": "adaptive",
+    "exact_multiset_equal": true,
+    "repetition": 0
+  },
+  {
+    "case_id": "sampling_rate_1000000_42_uniform_2_2_16_0.1_100000.0_8_32",
+    "method": "fixed",
+    "exact_multiset_equal": true,
+    "repetition": 0
+  },
+  {
+    "case_id": "sampling_rate_1000000_42_uniform_2_2_16_0.1_100000.0_8_32",
+    "method": "adaptive",
+    "exact_multiset_equal": true,
+    "repetition": 0
+  },
+  {
+    "case_id": "sampling_rate_1000000_42_single_hot_2_2_16_0.01_100000.0_8_32",
+    "method": "fixed",
+    "exact_multiset_equal": true,
+    "repetition": 0
+  },
+  {
+    "case_id": "sampling_rate_1000000_42_single_hot_2_2_16_0.01_100000.0_8_32",
+    "method": "adaptive",
+    "exact_multiset_equal": true,
+    "repetition": 0
+  },
+  {
+    "case_id": "sampling_rate_1000000_42_single_hot_2_2_16_0.05_100000.0_8_32",
+    "method": "fixed",
+    "exact_multiset_equal": true,
+    "repetition": 0
+  },
+  {
+    "case_id": "sampling_rate_1000000_42_single_hot_2_2_16_0.05_100000.0_8_32",
+    "method": "adaptive",
+    "exact_multiset_equal": true,
+    "repetition": 0
+  },
+  {
+    "case_id": "sampling_rate_1000000_42_single_hot_2_2_16_0.1_100000.0_8_32",
+    "method": "fixed",
+    "exact_multiset_equal": true,
+    "repetition": 0
+  },
+  {
+    "case_id": "sampling_rate_1000000_42_single_hot_2_2_16_0.1_100000.0_8_32",
+    "method": "adaptive",
+    "exact_multiset_equal": true,
+    "repetition": 0
+  },
+  {
+    "case_id": "sampling_rate_1000000_42_finite_zipf_2_2_16_0.01_100000.0_8_32",
+    "method": "fixed",
+    "exact_multiset_equal": true,
+    "repetition": 0
+  },
+  {
+    "case_id": "sampling_rate_1000000_42_finite_zipf_2_2_16_0.01_100000.0_8_32",
+    "method": "adaptive",
+    "exact_multiset_equal": true,
+    "repetition": 0
+  },
+  {
+    "case_id": "sampling_rate_1000000_42_finite_zipf_2_2_16_0.05_100000.0_8_32",
+    "method": "fixed",
+    "exact_multiset_equal": true,
+    "repetition": 0
+  },
+  {
+    "case_id": "sampling_rate_1000000_42_finite_zipf_2_2_16_0.05_100000.0_8_32",
+    "method": "adaptive",
+    "exact_multiset_equal": true,
+    "repetition": 0
+  },
+  {
+    "case_id": "sampling_rate_1000000_42_finite_zipf_2_2_16_0.1_100000.0_8_32",
+    "method": "fixed",
+    "exact_multiset_equal": true,
+    "repetition": 0
+  },
+  {
+    "case_id": "sampling_rate_1000000_42_finite_zipf_2_2_16_0.1_100000.0_8_32",
+    "method": "adaptive",
+    "exact_multiset_equal": true,
+    "repetition": 0
+  },
+  {
+    "case_id": "sampling_rate_1000000_314_uniform_2_2_16_0.01_100000.0_8_32",
+    "method": "fixed",
+    "exact_multiset_equal": true,
+    "repetition": 0
+  },
+  {
+    "case_id": "sampling_rate_1000000_314_uniform_2_2_16_0.01_100000.0_8_32",
+    "method": "adaptive",
+    "exact_multiset_equal": true,
+    "repetition": 0
+  },
+  {
+    "case_id": "sampling_rate_1000000_314_uniform_2_2_16_0.05_100000.0_8_32",
+    "method": "fixed",
+    "exact_multiset_equal": true,
+    "repetition": 0
+  },
+  {
+    "case_id": "sampling_rate_1000000_314_uniform_2_2_16_0.05_100000.0_8_32",
+    "method": "adaptive",
+    "exact_multiset_equal": true,
+    "repetition": 0
+  },
+  {
+    "case_id": "sampling_rate_1000000_314_uniform_2_2_16_0.1_100000.0_8_32",
+    "method": "fixed",
+    "exact_multiset_equal": true,
+    "repetition": 0
+  },
+  {
+    "case_id": "sampling_rate_1000000_314_uniform_2_2_16_0.1_100000.0_8_32",
+    "method": "adaptive",
+    "exact_multiset_equal": true,
+    "repetition": 0
+  },
+  {
+    "case_id": "sampling_rate_1000000_314_single_hot_2_2_16_0.01_100000.0_8_32",
+    "method": "fixed",
+    "exact_multiset_equal": true,
+    "repetition": 0
+  },
+  {
+    "case_id": "sampling_rate_1000000_314_single_hot_2_2_16_0.01_100000.0_8_32",
+    "method": "adaptive",
+    "exact_multiset_equal": true,
+    "repetition": 0
+  },
+  {
+    "case_id": "sampling_rate_1000000_314_single_hot_2_2_16_0.05_100000.0_8_32",
+    "method": "fixed",
+    "exact_multiset_equal": true,
+    "repetition": 0
+  },
+  {
+    "case_id": "sampling_rate_1000000_314_single_hot_2_2_16_0.05_100000.0_8_32",
+    "method": "adaptive",
+    "exact_multiset_equal": true,
+    "repetition": 0
+  },
+  {
+    "case_id": "sampling_rate_1000000_314_single_hot_2_2_16_0.1_100000.0_8_32",
+    "method": "fixed",
+    "exact_multiset_equal": true,
+    "repetition": 0
+  },
+  {
+    "case_id": "sampling_rate_1000000_314_single_hot_2_2_16_0.1_100000.0_8_32",
+    "method": "adaptive",
+    "exact_multiset_equal": true,
+    "repetition": 0
+  },
+  {
+    "case_id": "sampling_rate_1000000_314_finite_zipf_2_2_16_0.01_100000.0_8_32",
+    "method": "fixed",
+    "exact_multiset_equal": true,
+    "repetition": 0
+  },
+  {
+    "case_id": "sampling_rate_1000000_314_finite_zipf_2_2_16_0.01_100000.0_8_32",
+    "method": "adaptive",
+    "exact_multiset_equal": true,
+    "repetition": 0
+  },
+  {
+    "case_id": "sampling_rate_1000000_314_finite_zipf_2_2_16_0.05_100000.0_8_32",
+    "method": "fixed",
+    "exact_multiset_equal": true,
+    "repetition": 0
+  },
+  {
+    "case_id": "sampling_rate_1000000_314_finite_zipf_2_2_16_0.05_100000.0_8_32",
+    "method": "adaptive",
+    "exact_multiset_equal": true,
+    "repetition": 0
+  },
+  {
+    "case_id": "sampling_rate_1000000_314_finite_zipf_2_2_16_0.1_100000.0_8_32",
+    "method": "fixed",
+    "exact_multiset_equal": true,
+    "repetition": 0
+  },
+  {
+    "case_id": "sampling_rate_1000000_314_finite_zipf_2_2_16_0.1_100000.0_8_32",
+    "method": "adaptive",
+    "exact_multiset_equal": true,
+    "repetition": 0
+  },
+  {
+    "case_id": "policy_oat_1000000_42_single_hot_2_2_16_0.1_100000.0_8_32",
+    "method": "adaptive",
+    "exact_multiset_equal": true,
+    "repetition": 0
+  },
+  {
+    "case_id": "policy_oat_1000000_42_single_hot_2_2_16_0.1_50000.0_8_32",
+    "method": "adaptive",
+    "exact_multiset_equal": true,
+    "repetition": 0
+  },
+  {
+    "case_id": "policy_oat_1000000_42_single_hot_2_2_16_0.1_200000.0_8_32",
+    "method": "adaptive",
+    "exact_multiset_equal": true,
+    "repetition": 0
+  },
+  {
+    "case_id": "policy_oat_1000000_42_single_hot_2_2_16_0.1_100000.0_2_32",
+    "method": "adaptive",
+    "exact_multiset_equal": true,
+    "repetition": 0
+  },
+  {
+    "case_id": "policy_oat_1000000_42_single_hot_2_2_16_0.1_100000.0_4_32",
+    "method": "adaptive",
+    "exact_multiset_equal": true,
+    "repetition": 0
+  },
+  {
+    "case_id": "policy_oat_1000000_42_single_hot_2_2_16_0.1_100000.0_8_0",
+    "method": "adaptive",
+    "exact_multiset_equal": true,
+    "repetition": 0
+  },
+  {
+    "case_id": "policy_oat_1000000_42_single_hot_2_2_16_0.1_100000.0_8_4",
+    "method": "adaptive",
+    "exact_multiset_equal": true,
+    "repetition": 0
+  },
+  {
+    "case_id": "policy_oat_1000000_42_finite_zipf_2_2_16_0.1_100000.0_8_32",
+    "method": "adaptive",
+    "exact_multiset_equal": true,
+    "repetition": 0
+  },
+  {
+    "case_id": "policy_oat_1000000_42_finite_zipf_2_2_16_0.1_50000.0_8_32",
+    "method": "adaptive",
+    "exact_multiset_equal": true,
+    "repetition": 0
+  },
+  {
+    "case_id": "policy_oat_1000000_42_finite_zipf_2_2_16_0.1_200000.0_8_32",
+    "method": "adaptive",
+    "exact_multiset_equal": true,
+    "repetition": 0
+  },
+  {
+    "case_id": "policy_oat_1000000_42_finite_zipf_2_2_16_0.1_100000.0_2_32",
+    "method": "adaptive",
+    "exact_multiset_equal": true,
+    "repetition": 0
+  },
+  {
+    "case_id": "policy_oat_1000000_42_finite_zipf_2_2_16_0.1_100000.0_4_32",
+    "method": "adaptive",
+    "exact_multiset_equal": true,
+    "repetition": 0
+  },
+  {
+    "case_id": "policy_oat_1000000_42_finite_zipf_2_2_16_0.1_100000.0_8_0",
+    "method": "adaptive",
+    "exact_multiset_equal": true,
+    "repetition": 0
+  },
+  {
+    "case_id": "policy_oat_1000000_42_finite_zipf_2_2_16_0.1_100000.0_8_4",
+    "method": "adaptive",
+    "exact_multiset_equal": true,
+    "repetition": 0
+  }
+]

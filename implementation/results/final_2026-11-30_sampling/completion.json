@@ -1,0 +1,8 @@
+{
+  "status": "complete",
+  "started_utc": "2026-12-01T03:28:27.812990+00:00",
+  "completed_utc": "2026-12-01T03:29:32.515161+00:00",
+  "scope": "Single-machine sampling accuracy and logical policy response; no join runtime comparison",
+  "accuracy_profiles": 180,
+  "policy_rows": 6480
+}

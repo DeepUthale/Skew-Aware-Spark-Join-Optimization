@@ -1,0 +1,14 @@
+AdaptiveSparkPlan isFinalPlan=false
++- HashAggregate(keys=[], functions=[count(1), sum(cast(xxhash64(order_id#44145L, customer_id#44146L, amount_cents#44147L, payload#44148, segment#44154, 42) as decimal(38,0)))], output=[output_rows#44578L, checksum#44580])
+   +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=262996]
+      +- HashAggregate(keys=[], functions=[partial_count(1), partial_sum(cast(xxhash64(order_id#44145L, customer_id#44146L, amount_cents#44147L, payload#44148, segment#44154, 42) as decimal(38,0)))], output=[count#44591L, sum#44592, isEmpty#44593])
+         +- Project [order_id#44145L, customer_id#44146L, amount_cents#44147L, payload#44148, segment#44154]
+            +- SortMergeJoin [customer_id#44146L], [customer_id#44153L], Inner
+               :- Sort [customer_id#44146L ASC NULLS FIRST], false, 0
+               :  +- Exchange hashpartitioning(customer_id#44146L, 16), ENSURE_REQUIREMENTS, [plan_id=262988]
+               :     +- Filter isnotnull(customer_id#44146L)
+               :        +- FileScan parquet [order_id#44145L,customer_id#44146L,amount_cents#44147L,payload#44148] Batched: true, DataFilters: [isnotnull(customer_id#44146L)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/Users/deep/Documents/Codex/2026-09-15/1-skew-aware-distributed-j..., PartitionFilters: [], PushedFilters: [IsNotNull(customer_id)], ReadSchema: struct<order_id:bigint,customer_id:bigint,amount_cents:bigint,payload:string>
+               +- Sort [customer_id#44153L ASC NULLS FIRST], false, 0
+                  +- Exchange hashpartitioning(customer_id#44153L, 16), ENSURE_REQUIREMENTS, [plan_id=262989]
+                     +- Filter isnotnull(customer_id#44153L)
+                        +- FileScan parquet [customer_id#44153L,segment#44154] Batched: true, DataFilters: [isnotnull(customer_id#44153L)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/Users/deep/Documents/Codex/2026-09-15/1-skew-aware-distributed-j..., PartitionFilters: [], PushedFilters: [IsNotNull(customer_id)], ReadSchema: struct<customer_id:bigint,segment:string>

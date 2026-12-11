@@ -1,0 +1,9 @@
+.venv/
+.runtime/
+__pycache__/
+.pytest_cache/
+*.pyc
+results/*/input/
+results/*/event_logs/
+spark-warehouse/
+artifacts/

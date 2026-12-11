@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "total_executions": 30,
+  "measured": 15,
+  "controlled_measured": 14,
+  "broadcast_references": 1,
+  "exact_multiset_checks": 2,
+  "all_exact_checks_passed": true,
+  "paired_comparisons": 2,
+  "all_heap_observations_complete": true,
+  "same_sampled_hot_keys": true,
+  "source_hashes_unchanged": true
+}

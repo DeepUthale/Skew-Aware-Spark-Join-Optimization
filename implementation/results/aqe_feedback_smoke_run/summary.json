@@ -1,0 +1,154 @@
+{
+  "started_utc": "2026-10-28T01:24:39.217501+00:00",
+  "finished_utc": "2026-10-28T01:24:49.779316+00:00",
+  "selected_profile": "defaults_coalesce",
+  "rows": [
+    {
+      "distribution": "single_hot",
+      "method": "ordinary",
+      "comparison_group": "matched_sort_merge",
+      "total_repetitions": 1,
+      "eligible_repetitions": 1,
+      "excluded_repetitions": 0,
+      "median_seconds": 0.1524638329865411,
+      "min_seconds": 0.1524638329865411,
+      "max_seconds": 0.1524638329865411,
+      "stdev_seconds": null,
+      "median_profile_seconds": 0.0,
+      "any_aqe_skew_split": false,
+      "initial_strategies": [
+        "sort_merge"
+      ],
+      "final_strategies": [
+        "sort_merge"
+      ],
+      "broadcast_transitions": [
+        "no_broadcast"
+      ]
+    },
+    {
+      "distribution": "single_hot",
+      "method": "aqe",
+      "comparison_group": "matched_sort_merge",
+      "total_repetitions": 1,
+      "eligible_repetitions": 1,
+      "excluded_repetitions": 0,
+      "median_seconds": 0.12970441702054814,
+      "min_seconds": 0.12970441702054814,
+      "max_seconds": 0.12970441702054814,
+      "stdev_seconds": null,
+      "median_profile_seconds": 0.0,
+      "any_aqe_skew_split": false,
+      "initial_strategies": [
+        "sort_merge"
+      ],
+      "final_strategies": [
+        "sort_merge"
+      ],
+      "broadcast_transitions": [
+        "no_broadcast"
+      ]
+    },
+    {
+      "distribution": "single_hot",
+      "method": "fixed",
+      "comparison_group": "matched_sort_merge",
+      "total_repetitions": 1,
+      "eligible_repetitions": 1,
+      "excluded_repetitions": 0,
+      "median_seconds": 0.26703487502527423,
+      "min_seconds": 0.26703487502527423,
+      "max_seconds": 0.26703487502527423,
+      "stdev_seconds": null,
+      "median_profile_seconds": 0.0736719999986235,
+      "any_aqe_skew_split": false,
+      "initial_strategies": [
+        "sort_merge"
+      ],
+      "final_strategies": [
+        "sort_merge"
+      ],
+      "broadcast_transitions": [
+        "no_broadcast"
+      ]
+    },
+    {
+      "distribution": "single_hot",
+      "method": "adaptive",
+      "comparison_group": "matched_sort_merge",
+      "total_repetitions": 1,
+      "eligible_repetitions": 1,
+      "excluded_repetitions": 0,
+      "median_seconds": 0.25431470898911357,
+      "min_seconds": 0.25431470898911357,
+      "max_seconds": 0.25431470898911357,
+      "stdev_seconds": null,
+      "median_profile_seconds": 0.07049641699995846,
+      "any_aqe_skew_split": false,
+      "initial_strategies": [
+        "sort_merge"
+      ],
+      "final_strategies": [
+        "sort_merge"
+      ],
+      "broadcast_transitions": [
+        "no_broadcast"
+      ]
+    },
+    {
+      "distribution": "single_hot",
+      "method": "aqe_default",
+      "comparison_group": "reference_only",
+      "total_repetitions": 1,
+      "eligible_repetitions": 0,
+      "excluded_repetitions": 1,
+      "median_seconds": 0.08250908300396986,
+      "min_seconds": 0.08250908300396986,
+      "max_seconds": 0.08250908300396986,
+      "stdev_seconds": null,
+      "median_profile_seconds": 0.0,
+      "any_aqe_skew_split": false,
+      "initial_strategies": [
+        "broadcast_hash"
+      ],
+      "final_strategies": [
+        "broadcast_hash"
+      ],
+      "broadcast_transitions": [
+        "planned_broadcast"
+      ]
+    }
+  ],
+  "paired_comparisons": [
+    {
+      "distribution": "single_hot",
+      "method": "fixed",
+      "paired_repetitions": 1,
+      "excluded_repetitions": [],
+      "aqe_median_seconds": 0.12970441702054814,
+      "salted_median_seconds": 0.26703487502527423,
+      "aqe_over_salted_speedup": 0.4857208894840867
+    },
+    {
+      "distribution": "single_hot",
+      "method": "adaptive",
+      "paired_repetitions": 1,
+      "excluded_repetitions": [],
+      "aqe_median_seconds": 0.12970441702054814,
+      "salted_median_seconds": 0.25431470898911357,
+      "aqe_over_salted_speedup": 0.5100153960268983
+    }
+  ],
+  "limitations": [
+    "AQE tuned over six declared profiles on a separate seed, not globally optimized.",
+    "Same selected AQE settings, main-join hints and resources for AQE/fixed/adaptive.",
+    "Broadcast/unknown main joins and unrestricted reference excluded from salting effectiveness comparisons.",
+    "Auxiliary split-lookup broadcasts do not change the main-join classification.",
+    "All candidate timings, initial/final plans and effective settings retained, including rejected candidates.",
+    "Fixed factor is predeclared, not tuned. Sampling and plan inspection included in elapsed time.",
+    "Single-machine local mode; no multi-node network or general speedup claims.",
+    "Input generation/scattering, audits, warmups and exact checks are outside measured times.",
+    "Spark input caching is off; filesystem caching and JVM warmup still affect results.",
+    "Group task statistics mix phases; task peak execution memory is not JVM heap."
+  ]
+}

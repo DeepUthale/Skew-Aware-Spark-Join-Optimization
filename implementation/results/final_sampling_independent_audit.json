@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "audits": [
+    {
+      "status": "passed",
+      "kind": "sampling_study",
+      "directory": "/Users/deep/Documents/Codex/2026-09-15/1-skew-aware-distributed-joins-shuffles/implementation/results/final_2026-11-30_sampling",
+      "profiles_recomputed": 180,
+      "policy_rows_recomputed": 6480,
+      "summaries_recomputed": 12,
+      "full_fraction_checks_recorded": 9,
+      "source_modules_verified": 13,
+      "raw_events": {
+        "applications": 1,
+        "jobs": 423,
+        "tasks": 3663,
+        "grouped_tasks": 3060,
+        "ungrouped_tasks": 603,
+        "task_groups": 180,
+        "all_lifecycles_complete": true
+      },
+      "caveat": "Full-fraction checks are recorded runtime assertions; accuracy/policy statistics independently recomputed from saved profiles and exact-count files."
+    }
+  ]
+}

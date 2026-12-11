@@ -1,0 +1,193 @@
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/11/30 22:28:28 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Sampling study: generating uniform__seed_42 (1,000,000 rows)
+[Stage 0:==========================================>              (12 + 2) / 16][Stage 2:=====================>                                    (6 + 2) / 16][Stage 2:=================================================>       (14 + 2) / 16]                                                                                  uniform__seed_42__p_0.2__sample_131: sample=200,076; hot TP/FP/FN=0/0/0
+  uniform__seed_42__p_0.05__sample_11: sample=50,049; hot TP/FP/FN=0/0/0
+  uniform__seed_42__p_0.1__sample_131: sample=100,253; hot TP/FP/FN=0/0/0
+  uniform__seed_42__p_0.01__sample_131: sample=9,853; hot TP/FP/FN=0/0/0
+  uniform__seed_42__p_0.05__sample_131: sample=50,005; hot TP/FP/FN=0/0/0
+  uniform__seed_42__p_0.1__sample_83: sample=101,040; hot TP/FP/FN=0/0/0
+  uniform__seed_42__p_0.2__sample_11: sample=199,905; hot TP/FP/FN=0/0/0
+  uniform__seed_42__p_0.2__sample_83: sample=200,772; hot TP/FP/FN=0/0/0
+  uniform__seed_42__p_0.05__sample_29: sample=50,395; hot TP/FP/FN=0/0/0
+  uniform__seed_42__p_0.1__sample_47: sample=100,345; hot TP/FP/FN=0/0/0
+  uniform__seed_42__p_0.2__sample_47: sample=199,785; hot TP/FP/FN=0/0/0
+  uniform__seed_42__p_0.1__sample_11: sample=99,899; hot TP/FP/FN=0/0/0
+  uniform__seed_42__p_0.01__sample_29: sample=10,130; hot TP/FP/FN=0/0/0
+  uniform__seed_42__p_0.1__sample_29: sample=100,213; hot TP/FP/FN=0/0/0
+  uniform__seed_42__p_0.01__sample_47: sample=9,986; hot TP/FP/FN=0/0/0
+  uniform__seed_42__p_0.2__sample_29: sample=200,386; hot TP/FP/FN=0/0/0
+  uniform__seed_42__p_0.05__sample_47: sample=50,260; hot TP/FP/FN=0/0/0
+  uniform__seed_42__p_0.05__sample_83: sample=50,349; hot TP/FP/FN=0/0/0
+  uniform__seed_42__p_0.01__sample_11: sample=10,007; hot TP/FP/FN=0/0/0
+  uniform__seed_42__p_0.01__sample_83: sample=10,144; hot TP/FP/FN=0/0/0
+Sampling study: generating single_hot__seed_42 (1,000,000 rows)
+  single_hot__seed_42__p_0.2__sample_131: sample=200,076; hot TP/FP/FN=1/0/0
+  single_hot__seed_42__p_0.05__sample_11: sample=50,049; hot TP/FP/FN=1/0/0
+  single_hot__seed_42__p_0.1__sample_131: sample=100,253; hot TP/FP/FN=1/0/0
+  single_hot__seed_42__p_0.01__sample_131: sample=9,853; hot TP/FP/FN=1/0/0
+  single_hot__seed_42__p_0.05__sample_131: sample=50,005; hot TP/FP/FN=1/0/0
+  single_hot__seed_42__p_0.1__sample_83: sample=101,040; hot TP/FP/FN=1/0/0
+  single_hot__seed_42__p_0.2__sample_11: sample=199,905; hot TP/FP/FN=1/0/0
+  single_hot__seed_42__p_0.2__sample_83: sample=200,772; hot TP/FP/FN=1/0/0
+  single_hot__seed_42__p_0.05__sample_29: sample=50,395; hot TP/FP/FN=1/0/0
+  single_hot__seed_42__p_0.1__sample_47: sample=100,345; hot TP/FP/FN=1/0/0
+  single_hot__seed_42__p_0.2__sample_47: sample=199,785; hot TP/FP/FN=1/0/0
+  single_hot__seed_42__p_0.1__sample_11: sample=99,899; hot TP/FP/FN=1/0/0
+  single_hot__seed_42__p_0.01__sample_29: sample=10,130; hot TP/FP/FN=1/0/0
+  single_hot__seed_42__p_0.1__sample_29: sample=100,213; hot TP/FP/FN=1/0/0
+  single_hot__seed_42__p_0.01__sample_47: sample=9,986; hot TP/FP/FN=1/0/0
+  single_hot__seed_42__p_0.2__sample_29: sample=200,386; hot TP/FP/FN=1/0/0
+  single_hot__seed_42__p_0.05__sample_47: sample=50,260; hot TP/FP/FN=1/0/0
+  single_hot__seed_42__p_0.05__sample_83: sample=50,349; hot TP/FP/FN=1/0/0
+  single_hot__seed_42__p_0.01__sample_11: sample=10,007; hot TP/FP/FN=1/0/0
+  single_hot__seed_42__p_0.01__sample_83: sample=10,144; hot TP/FP/FN=1/0/0
+Sampling study: generating finite_zipf__seed_42 (1,000,000 rows)
+[Stage 140:==============>                                         (4 + 2) / 16][Stage 140:============================>                           (8 + 2) / 16][Stage 140:=========================================>             (12 + 2) / 16]                                                                                  finite_zipf__seed_42__p_0.2__sample_131: sample=200,077; hot TP/FP/FN=1/0/0
+  finite_zipf__seed_42__p_0.05__sample_11: sample=50,048; hot TP/FP/FN=1/0/0
+  finite_zipf__seed_42__p_0.1__sample_131: sample=100,254; hot TP/FP/FN=1/0/0
+  finite_zipf__seed_42__p_0.01__sample_131: sample=9,852; hot TP/FP/FN=1/0/0
+  finite_zipf__seed_42__p_0.05__sample_131: sample=50,003; hot TP/FP/FN=1/0/0
+  finite_zipf__seed_42__p_0.1__sample_83: sample=101,043; hot TP/FP/FN=1/0/0
+  finite_zipf__seed_42__p_0.2__sample_11: sample=199,903; hot TP/FP/FN=1/0/0
+  finite_zipf__seed_42__p_0.2__sample_83: sample=200,771; hot TP/FP/FN=1/0/0
+  finite_zipf__seed_42__p_0.05__sample_29: sample=50,395; hot TP/FP/FN=1/0/0
+  finite_zipf__seed_42__p_0.1__sample_47: sample=100,345; hot TP/FP/FN=1/0/0
+  finite_zipf__seed_42__p_0.2__sample_47: sample=199,788; hot TP/FP/FN=1/0/0
+  finite_zipf__seed_42__p_0.1__sample_11: sample=99,899; hot TP/FP/FN=1/0/0
+  finite_zipf__seed_42__p_0.01__sample_29: sample=10,129; hot TP/FP/FN=1/0/0
+  finite_zipf__seed_42__p_0.1__sample_29: sample=100,212; hot TP/FP/FN=1/0/0
+  finite_zipf__seed_42__p_0.01__sample_47: sample=9,986; hot TP/FP/FN=1/0/0
+  finite_zipf__seed_42__p_0.2__sample_29: sample=200,391; hot TP/FP/FN=1/0/0
+  finite_zipf__seed_42__p_0.05__sample_47: sample=50,259; hot TP/FP/FN=1/0/0
+  finite_zipf__seed_42__p_0.05__sample_83: sample=50,347; hot TP/FP/FN=1/0/0
+  finite_zipf__seed_42__p_0.01__sample_11: sample=10,007; hot TP/FP/FN=1/0/0
+  finite_zipf__seed_42__p_0.01__sample_83: sample=10,143; hot TP/FP/FN=1/0/0
+Sampling study: generating uniform__seed_314 (1,000,000 rows)
+  uniform__seed_314__p_0.05__sample_131: sample=50,008; hot TP/FP/FN=0/0/0
+  uniform__seed_314__p_0.01__sample_47: sample=9,986; hot TP/FP/FN=0/0/0
+  uniform__seed_314__p_0.05__sample_83: sample=50,352; hot TP/FP/FN=0/0/0
+  uniform__seed_314__p_0.1__sample_47: sample=100,343; hot TP/FP/FN=0/0/0
+  uniform__seed_314__p_0.01__sample_29: sample=10,131; hot TP/FP/FN=0/0/0
+  uniform__seed_314__p_0.2__sample_29: sample=200,386; hot TP/FP/FN=0/0/0
+  uniform__seed_314__p_0.2__sample_11: sample=199,904; hot TP/FP/FN=0/0/0
+  uniform__seed_314__p_0.05__sample_47: sample=50,261; hot TP/FP/FN=0/0/0
+  uniform__seed_314__p_0.1__sample_83: sample=101,045; hot TP/FP/FN=0/0/0
+  uniform__seed_314__p_0.1__sample_29: sample=100,214; hot TP/FP/FN=0/0/0
+  uniform__seed_314__p_0.2__sample_131: sample=200,082; hot TP/FP/FN=0/0/0
+  uniform__seed_314__p_0.2__sample_47: sample=199,783; hot TP/FP/FN=0/0/0
+  uniform__seed_314__p_0.01__sample_131: sample=9,854; hot TP/FP/FN=0/0/0
+  uniform__seed_314__p_0.2__sample_83: sample=200,779; hot TP/FP/FN=0/0/0
+  uniform__seed_314__p_0.1__sample_11: sample=99,899; hot TP/FP/FN=0/0/0
+  uniform__seed_314__p_0.01__sample_11: sample=10,007; hot TP/FP/FN=0/0/0
+  uniform__seed_314__p_0.05__sample_11: sample=50,049; hot TP/FP/FN=0/0/0
+  uniform__seed_314__p_0.01__sample_83: sample=10,145; hot TP/FP/FN=0/0/0
+  uniform__seed_314__p_0.1__sample_131: sample=100,257; hot TP/FP/FN=0/0/0
+  uniform__seed_314__p_0.05__sample_29: sample=50,396; hot TP/FP/FN=0/0/0
+Sampling study: generating single_hot__seed_314 (1,000,000 rows)
+  single_hot__seed_314__p_0.05__sample_131: sample=50,008; hot TP/FP/FN=1/0/0
+  single_hot__seed_314__p_0.01__sample_47: sample=9,986; hot TP/FP/FN=1/0/0
+  single_hot__seed_314__p_0.05__sample_83: sample=50,351; hot TP/FP/FN=1/0/0
+  single_hot__seed_314__p_0.1__sample_47: sample=100,345; hot TP/FP/FN=1/0/0
+  single_hot__seed_314__p_0.01__sample_29: sample=10,131; hot TP/FP/FN=1/0/0
+  single_hot__seed_314__p_0.2__sample_29: sample=200,390; hot TP/FP/FN=1/0/0
+  single_hot__seed_314__p_0.2__sample_11: sample=199,901; hot TP/FP/FN=1/0/0
+  single_hot__seed_314__p_0.05__sample_47: sample=50,262; hot TP/FP/FN=1/0/0
+  single_hot__seed_314__p_0.1__sample_83: sample=101,045; hot TP/FP/FN=1/0/0
+  single_hot__seed_314__p_0.1__sample_29: sample=100,214; hot TP/FP/FN=1/0/0
+  single_hot__seed_314__p_0.2__sample_131: sample=200,084; hot TP/FP/FN=1/0/0
+  single_hot__seed_314__p_0.2__sample_47: sample=199,785; hot TP/FP/FN=1/0/0
+  single_hot__seed_314__p_0.01__sample_131: sample=9,853; hot TP/FP/FN=1/0/0
+  single_hot__seed_314__p_0.2__sample_83: sample=200,777; hot TP/FP/FN=1/0/0
+  single_hot__seed_314__p_0.1__sample_11: sample=99,895; hot TP/FP/FN=1/0/0
+  single_hot__seed_314__p_0.01__sample_11: sample=10,006; hot TP/FP/FN=1/0/0
+  single_hot__seed_314__p_0.05__sample_11: sample=50,047; hot TP/FP/FN=1/0/0
+  single_hot__seed_314__p_0.01__sample_83: sample=10,144; hot TP/FP/FN=1/0/0
+  single_hot__seed_314__p_0.1__sample_131: sample=100,258; hot TP/FP/FN=1/0/0
+  single_hot__seed_314__p_0.05__sample_29: sample=50,396; hot TP/FP/FN=1/0/0
+Sampling study: generating finite_zipf__seed_314 (1,000,000 rows)
+[Stage 350:==================================>                    (10 + 2) / 16][Stage 350:================================================>      (14 + 2) / 16]                                                                                  finite_zipf__seed_314__p_0.05__sample_131: sample=50,005; hot TP/FP/FN=1/0/0
+  finite_zipf__seed_314__p_0.01__sample_47: sample=9,986; hot TP/FP/FN=1/0/0
+  finite_zipf__seed_314__p_0.05__sample_83: sample=50,348; hot TP/FP/FN=1/0/0
+  finite_zipf__seed_314__p_0.1__sample_47: sample=100,340; hot TP/FP/FN=1/0/0
+  finite_zipf__seed_314__p_0.01__sample_29: sample=10,130; hot TP/FP/FN=1/0/0
+  finite_zipf__seed_314__p_0.2__sample_29: sample=200,393; hot TP/FP/FN=1/0/0
+  finite_zipf__seed_314__p_0.2__sample_11: sample=199,899; hot TP/FP/FN=1/0/0
+  finite_zipf__seed_314__p_0.05__sample_47: sample=50,260; hot TP/FP/FN=1/0/0
+  finite_zipf__seed_314__p_0.1__sample_83: sample=101,041; hot TP/FP/FN=1/0/0
+  finite_zipf__seed_314__p_0.1__sample_29: sample=100,213; hot TP/FP/FN=1/0/0
+  finite_zipf__seed_314__p_0.2__sample_131: sample=200,082; hot TP/FP/FN=1/0/0
+  finite_zipf__seed_314__p_0.2__sample_47: sample=199,777; hot TP/FP/FN=1/0/0
+  finite_zipf__seed_314__p_0.01__sample_131: sample=9,852; hot TP/FP/FN=1/0/0
+  finite_zipf__seed_314__p_0.2__sample_83: sample=200,769; hot TP/FP/FN=1/0/0
+  finite_zipf__seed_314__p_0.1__sample_11: sample=99,898; hot TP/FP/FN=1/0/0
+  finite_zipf__seed_314__p_0.01__sample_11: sample=10,007; hot TP/FP/FN=1/0/0
+  finite_zipf__seed_314__p_0.05__sample_11: sample=50,047; hot TP/FP/FN=1/0/0
+  finite_zipf__seed_314__p_0.01__sample_83: sample=10,144; hot TP/FP/FN=1/0/0
+  finite_zipf__seed_314__p_0.1__sample_131: sample=100,255; hot TP/FP/FN=1/0/0
+  finite_zipf__seed_314__p_0.05__sample_29: sample=50,396; hot TP/FP/FN=1/0/0
+Sampling study: generating uniform__seed_2026 (1,000,000 rows)
+  uniform__seed_2026__p_0.05__sample_11: sample=50,049; hot TP/FP/FN=0/0/0
+  uniform__seed_2026__p_0.01__sample_47: sample=9,986; hot TP/FP/FN=0/0/0
+  uniform__seed_2026__p_0.01__sample_11: sample=10,007; hot TP/FP/FN=0/0/0
+  uniform__seed_2026__p_0.01__sample_29: sample=10,131; hot TP/FP/FN=0/0/0
+  uniform__seed_2026__p_0.1__sample_83: sample=101,045; hot TP/FP/FN=0/0/0
+  uniform__seed_2026__p_0.01__sample_131: sample=9,854; hot TP/FP/FN=0/0/0
+  uniform__seed_2026__p_0.1__sample_29: sample=100,214; hot TP/FP/FN=0/0/0
+  uniform__seed_2026__p_0.05__sample_47: sample=50,261; hot TP/FP/FN=0/0/0
+  uniform__seed_2026__p_0.2__sample_83: sample=200,779; hot TP/FP/FN=0/0/0
+  uniform__seed_2026__p_0.05__sample_29: sample=50,396; hot TP/FP/FN=0/0/0
+  uniform__seed_2026__p_0.05__sample_83: sample=50,352; hot TP/FP/FN=0/0/0
+  uniform__seed_2026__p_0.1__sample_47: sample=100,343; hot TP/FP/FN=0/0/0
+  uniform__seed_2026__p_0.05__sample_131: sample=50,008; hot TP/FP/FN=0/0/0
+  uniform__seed_2026__p_0.2__sample_11: sample=199,903; hot TP/FP/FN=0/0/0
+  uniform__seed_2026__p_0.1__sample_131: sample=100,257; hot TP/FP/FN=0/0/0
+  uniform__seed_2026__p_0.2__sample_131: sample=200,083; hot TP/FP/FN=0/0/0
+  uniform__seed_2026__p_0.2__sample_47: sample=199,783; hot TP/FP/FN=0/0/0
+  uniform__seed_2026__p_0.2__sample_29: sample=200,387; hot TP/FP/FN=0/0/0
+  uniform__seed_2026__p_0.1__sample_11: sample=99,898; hot TP/FP/FN=0/0/0
+  uniform__seed_2026__p_0.01__sample_83: sample=10,145; hot TP/FP/FN=0/0/0
+Sampling study: generating single_hot__seed_2026 (1,000,000 rows)
+  single_hot__seed_2026__p_0.05__sample_11: sample=50,049; hot TP/FP/FN=1/0/0
+  single_hot__seed_2026__p_0.01__sample_47: sample=9,986; hot TP/FP/FN=1/0/0
+  single_hot__seed_2026__p_0.01__sample_11: sample=10,007; hot TP/FP/FN=1/0/0
+  single_hot__seed_2026__p_0.01__sample_29: sample=10,131; hot TP/FP/FN=1/0/0
+  single_hot__seed_2026__p_0.1__sample_83: sample=101,045; hot TP/FP/FN=1/0/0
+  single_hot__seed_2026__p_0.01__sample_131: sample=9,854; hot TP/FP/FN=1/0/0
+  single_hot__seed_2026__p_0.1__sample_29: sample=100,214; hot TP/FP/FN=1/0/0
+  single_hot__seed_2026__p_0.05__sample_47: sample=50,261; hot TP/FP/FN=1/0/0
+  single_hot__seed_2026__p_0.2__sample_83: sample=200,779; hot TP/FP/FN=1/0/0
+  single_hot__seed_2026__p_0.05__sample_29: sample=50,396; hot TP/FP/FN=1/0/0
+  single_hot__seed_2026__p_0.05__sample_83: sample=50,352; hot TP/FP/FN=1/0/0
+  single_hot__seed_2026__p_0.1__sample_47: sample=100,343; hot TP/FP/FN=1/0/0
+  single_hot__seed_2026__p_0.05__sample_131: sample=50,008; hot TP/FP/FN=1/0/0
+  single_hot__seed_2026__p_0.2__sample_11: sample=199,903; hot TP/FP/FN=1/0/0
+  single_hot__seed_2026__p_0.1__sample_131: sample=100,257; hot TP/FP/FN=1/0/0
+  single_hot__seed_2026__p_0.2__sample_131: sample=200,083; hot TP/FP/FN=1/0/0
+  single_hot__seed_2026__p_0.2__sample_47: sample=199,783; hot TP/FP/FN=1/0/0
+  single_hot__seed_2026__p_0.2__sample_29: sample=200,387; hot TP/FP/FN=1/0/0
+  single_hot__seed_2026__p_0.1__sample_11: sample=99,898; hot TP/FP/FN=1/0/0
+  single_hot__seed_2026__p_0.01__sample_83: sample=10,145; hot TP/FP/FN=1/0/0
+Sampling study: generating finite_zipf__seed_2026 (1,000,000 rows)
+[Stage 560:================================================>      (14 + 2) / 16]                                                                                  finite_zipf__seed_2026__p_0.05__sample_11: sample=50,049; hot TP/FP/FN=1/0/0
+  finite_zipf__seed_2026__p_0.01__sample_47: sample=9,986; hot TP/FP/FN=1/0/0
+  finite_zipf__seed_2026__p_0.01__sample_11: sample=10,007; hot TP/FP/FN=1/0/0
+  finite_zipf__seed_2026__p_0.01__sample_29: sample=10,130; hot TP/FP/FN=1/0/0
+  finite_zipf__seed_2026__p_0.1__sample_83: sample=101,040; hot TP/FP/FN=1/0/0
+  finite_zipf__seed_2026__p_0.01__sample_131: sample=9,853; hot TP/FP/FN=1/0/0
+  finite_zipf__seed_2026__p_0.1__sample_29: sample=100,213; hot TP/FP/FN=1/0/0
+  finite_zipf__seed_2026__p_0.05__sample_47: sample=50,260; hot TP/FP/FN=1/0/0
+  finite_zipf__seed_2026__p_0.2__sample_83: sample=200,772; hot TP/FP/FN=1/0/0
+  finite_zipf__seed_2026__p_0.05__sample_29: sample=50,395; hot TP/FP/FN=1/0/0
+  finite_zipf__seed_2026__p_0.05__sample_83: sample=50,349; hot TP/FP/FN=1/0/0
+  finite_zipf__seed_2026__p_0.1__sample_47: sample=100,345; hot TP/FP/FN=1/0/0
+  finite_zipf__seed_2026__p_0.05__sample_131: sample=50,005; hot TP/FP/FN=1/0/0
+  finite_zipf__seed_2026__p_0.2__sample_11: sample=199,905; hot TP/FP/FN=1/0/0
+  finite_zipf__seed_2026__p_0.1__sample_131: sample=100,253; hot TP/FP/FN=1/0/0
+  finite_zipf__seed_2026__p_0.2__sample_131: sample=200,076; hot TP/FP/FN=1/0/0
+  finite_zipf__seed_2026__p_0.2__sample_47: sample=199,785; hot TP/FP/FN=1/0/0
+  finite_zipf__seed_2026__p_0.2__sample_29: sample=200,386; hot TP/FP/FN=1/0/0
+  finite_zipf__seed_2026__p_0.1__sample_11: sample=99,899; hot TP/FP/FN=1/0/0
+  finite_zipf__seed_2026__p_0.01__sample_83: sample=10,144; hot TP/FP/FN=1/0/0
+Completed sampling study: /Users/deep/Documents/Codex/2026-09-15/1-skew-aware-distributed-joins-shuffles/implementation/results/final_2026-11-30_sampling

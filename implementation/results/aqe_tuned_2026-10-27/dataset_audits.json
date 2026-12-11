@@ -1,0 +1,68 @@
+{
+  "tuning/uniform": {
+    "rows": 1000000,
+    "distinct_keys": 5000,
+    "max_key_rows": 251,
+    "key_zero_rows": 198,
+    "null_key_rows": 0,
+    "hot_fraction": 0.000251,
+    "seed": 1729,
+    "order_scan_partitions": 16,
+    "customer_scan_partitions": 16
+  },
+  "tuning/single_hot": {
+    "rows": 1000000,
+    "distinct_keys": 5000,
+    "max_key_rows": 400000,
+    "key_zero_rows": 400000,
+    "null_key_rows": 0,
+    "hot_fraction": 0.4,
+    "seed": 1729,
+    "order_scan_partitions": 16,
+    "customer_scan_partitions": 16
+  },
+  "tuning/finite_zipf": {
+    "rows": 1000000,
+    "distinct_keys": 5000,
+    "max_key_rows": 213890,
+    "key_zero_rows": 213890,
+    "null_key_rows": 0,
+    "hot_fraction": 0.21389,
+    "seed": 1729,
+    "order_scan_partitions": 16,
+    "customer_scan_partitions": 16
+  },
+  "test/uniform": {
+    "rows": 1000000,
+    "distinct_keys": 5000,
+    "max_key_rows": 257,
+    "key_zero_rows": 205,
+    "null_key_rows": 0,
+    "hot_fraction": 0.000257,
+    "seed": 42,
+    "order_scan_partitions": 16,
+    "customer_scan_partitions": 16
+  },
+  "test/single_hot": {
+    "rows": 1000000,
+    "distinct_keys": 5000,
+    "max_key_rows": 400000,
+    "key_zero_rows": 400000,
+    "null_key_rows": 0,
+    "hot_fraction": 0.4,
+    "seed": 42,
+    "order_scan_partitions": 16,
+    "customer_scan_partitions": 16
+  },
+  "test/finite_zipf": {
+    "rows": 1000000,
+    "distinct_keys": 5000,
+    "max_key_rows": 214305,
+    "key_zero_rows": 214305,
+    "null_key_rows": 0,
+    "hot_fraction": 0.214305,
+    "seed": 42,
+    "order_scan_partitions": 16,
+    "customer_scan_partitions": 16
+  }
+}

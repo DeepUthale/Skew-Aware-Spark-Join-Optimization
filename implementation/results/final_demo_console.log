@@ -1,0 +1,40 @@
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/11/30 23:03:12 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Generating n20000_seed1729_single_hot
+   1 aqe_tuning     20000 seed1729 single_hot  small_no_coalesce      rep-1 0.459s sort_merge eligible=True
+   2 aqe_tuning     20000 seed1729 single_hot  small_coalesce         rep-1 0.226s sort_merge eligible=True
+   3 aqe_tuning     20000 seed1729 single_hot  medium_coalesce        rep-1 0.168s sort_merge eligible=True
+   4 aqe_tuning     20000 seed1729 single_hot  medium_no_coalesce     rep-1 0.167s sort_merge eligible=True
+   5 aqe_tuning     20000 seed1729 single_hot  defaults_no_coalesce   rep-1 0.171s sort_merge eligible=True
+   6 aqe_tuning     20000 seed1729 single_hot  defaults_coalesce      rep-1 0.134s sort_merge eligible=True
+   7 aqe_tuning     20000 seed1729 single_hot  small_no_coalesce      rep 0 0.126s sort_merge eligible=True
+   8 aqe_tuning     20000 seed1729 single_hot  small_coalesce         rep 0 0.132s sort_merge eligible=True
+   9 aqe_tuning     20000 seed1729 single_hot  defaults_no_coalesce   rep 0 0.130s sort_merge eligible=True
+  10 aqe_tuning     20000 seed1729 single_hot  defaults_coalesce      rep 0 0.139s sort_merge eligible=True
+  11 aqe_tuning     20000 seed1729 single_hot  medium_no_coalesce     rep 0 0.127s sort_merge eligible=True
+  12 aqe_tuning     20000 seed1729 single_hot  medium_coalesce        rep 0 0.119s sort_merge eligible=True
+AQE validation winner: medium_coalesce
+  13 fixed_tuning   20000 seed1729 single_hot  fixed_2                rep-1 1.174s sort_merge eligible=True
+  14 fixed_tuning   20000 seed1729 single_hot  fixed_4                rep-1 0.365s sort_merge eligible=True
+  15 fixed_tuning   20000 seed1729 single_hot  fixed_8                rep-1 0.366s sort_merge eligible=True
+  16 fixed_tuning   20000 seed1729 single_hot  fixed_1                rep-1 0.251s sort_merge eligible=True
+  17 fixed_tuning   20000 seed1729 single_hot  fixed_8                rep 0 0.307s sort_merge eligible=True
+  18 fixed_tuning   20000 seed1729 single_hot  fixed_4                rep 0 0.310s sort_merge eligible=True
+  19 fixed_tuning   20000 seed1729 single_hot  fixed_2                rep 0 0.268s sort_merge eligible=True
+  20 fixed_tuning   20000 seed1729 single_hot  fixed_1                rep 0 0.202s sort_merge eligible=True
+FROZEN fixed factor: 1
+Generating n20000_seed42_single_hot
+  21 primary        20000 seed42   single_hot  aqe_default            rep-1 0.127s broadcast_hash eligible=False
+  22 primary        20000 seed42   single_hot  ordinary               rep-1 0.143s sort_merge eligible=True
+  23 primary        20000 seed42   single_hot  adaptive               rep-1 0.371s sort_merge eligible=True
+  24 primary        20000 seed42   single_hot  fixed                  rep-1 0.200s sort_merge eligible=True
+  25 primary        20000 seed42   single_hot  aqe                    rep-1 0.126s sort_merge eligible=True
+  26 primary        20000 seed42   single_hot  ordinary               rep 0 0.137s sort_merge eligible=True
+  27 primary        20000 seed42   single_hot  aqe_default            rep 0 0.091s broadcast_hash eligible=False
+  28 primary        20000 seed42   single_hot  fixed                  rep 0 0.166s sort_merge eligible=True
+  29 primary        20000 seed42   single_hot  adaptive               rep 0 0.267s sort_merge eligible=True
+  30 primary        20000 seed42   single_hot  aqe                    rep 0 0.127s sort_merge eligible=True
+/Users/deep/Documents/Codex/2026-09-15/1-skew-aware-distributed-joins-shuffles/implementation/skewjoin/final_study.py:376: RuntimeWarning: Ignored 132 task-end events without a grouped stage owner; these may be ungrouped validation tasks or incomplete logs.
+  metrics=parse_event_logs(self.out/'event_logs')
+COMPLETE /Users/deep/Documents/Codex/2026-09-15/1-skew-aware-distributed-joins-shuffles/implementation/results/final_2026-11-30_demo

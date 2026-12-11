@@ -1,0 +1,80 @@
+{
+  "n1000000_seed42_uniform": {
+    "rows": 1000000,
+    "distinct_keys": 5000,
+    "max_key_rows": 257,
+    "key_zero_rows": 205,
+    "null_key_rows": 0,
+    "hot_fraction": 0.000257,
+    "seed": 42,
+    "distribution": "uniform",
+    "input_path": "/Users/deep/Documents/Codex/2026-09-15/1-skew-aware-distributed-joins-shuffles/implementation/results/final_2026-11-30_main/input/n1000000_seed42_uniform",
+    "order_scan_partitions": 16,
+    "customer_scan_partitions": 16
+  },
+  "n1000000_seed42_single_hot": {
+    "rows": 1000000,
+    "distinct_keys": 5000,
+    "max_key_rows": 400000,
+    "key_zero_rows": 400000,
+    "null_key_rows": 0,
+    "hot_fraction": 0.4,
+    "seed": 42,
+    "distribution": "single_hot",
+    "input_path": "/Users/deep/Documents/Codex/2026-09-15/1-skew-aware-distributed-joins-shuffles/implementation/results/final_2026-11-30_main/input/n1000000_seed42_single_hot",
+    "order_scan_partitions": 16,
+    "customer_scan_partitions": 16
+  },
+  "n1000000_seed42_finite_zipf": {
+    "rows": 1000000,
+    "distinct_keys": 5000,
+    "max_key_rows": 214305,
+    "key_zero_rows": 214305,
+    "null_key_rows": 0,
+    "hot_fraction": 0.214305,
+    "seed": 42,
+    "distribution": "finite_zipf",
+    "input_path": "/Users/deep/Documents/Codex/2026-09-15/1-skew-aware-distributed-joins-shuffles/implementation/results/final_2026-11-30_main/input/n1000000_seed42_finite_zipf",
+    "order_scan_partitions": 16,
+    "customer_scan_partitions": 16
+  },
+  "n1000000_seed314_uniform": {
+    "rows": 1000000,
+    "distinct_keys": 5000,
+    "max_key_rows": 251,
+    "key_zero_rows": 199,
+    "null_key_rows": 0,
+    "hot_fraction": 0.000251,
+    "seed": 314,
+    "distribution": "uniform",
+    "input_path": "/Users/deep/Documents/Codex/2026-09-15/1-skew-aware-distributed-joins-shuffles/implementation/results/final_2026-11-30_main/input/n1000000_seed314_uniform",
+    "order_scan_partitions": 16,
+    "customer_scan_partitions": 16
+  },
+  "n1000000_seed314_single_hot": {
+    "rows": 1000000,
+    "distinct_keys": 5000,
+    "max_key_rows": 400000,
+    "key_zero_rows": 400000,
+    "null_key_rows": 0,
+    "hot_fraction": 0.4,
+    "seed": 314,
+    "distribution": "single_hot",
+    "input_path": "/Users/deep/Documents/Codex/2026-09-15/1-skew-aware-distributed-joins-shuffles/implementation/results/final_2026-11-30_main/input/n1000000_seed314_single_hot",
+    "order_scan_partitions": 16,
+    "customer_scan_partitions": 16
+  },
+  "n1000000_seed314_finite_zipf": {
+    "rows": 1000000,
+    "distinct_keys": 5000,
+    "max_key_rows": 214158,
+    "key_zero_rows": 214158,
+    "null_key_rows": 0,
+    "hot_fraction": 0.214158,
+    "seed": 314,
+    "distribution": "finite_zipf",
+    "input_path": "/Users/deep/Documents/Codex/2026-09-15/1-skew-aware-distributed-joins-shuffles/implementation/results/final_2026-11-30_main/input/n1000000_seed314_finite_zipf",
+    "order_scan_partitions": 16,
+    "customer_scan_partitions": 16
+  }
+}

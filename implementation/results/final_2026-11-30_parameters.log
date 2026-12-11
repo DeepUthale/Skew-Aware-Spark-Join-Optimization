@@ -1,0 +1,334 @@
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/11/30 22:48:54 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+   1 sampling_rate 1000000 seed42   uniform     aqe                    rep-1 0.772s sort_merge eligible=True
+   2 sampling_rate 1000000 seed42   uniform     adaptive               rep-1 0.730s sort_merge eligible=True
+   3 sampling_rate 1000000 seed42   uniform     fixed                  rep-1 0.580s sort_merge eligible=True
+   4 sampling_rate 1000000 seed42   uniform     fixed                  rep 0 0.570s sort_merge eligible=True
+   5 sampling_rate 1000000 seed42   uniform     adaptive               rep 0 0.551s sort_merge eligible=True
+   6 sampling_rate 1000000 seed42   uniform     aqe                    rep 0 0.422s sort_merge eligible=True
+   7 sampling_rate 1000000 seed42   uniform     aqe                    rep 1 0.422s sort_merge eligible=True
+   8 sampling_rate 1000000 seed42   uniform     adaptive               rep 1 0.553s sort_merge eligible=True
+   9 sampling_rate 1000000 seed42   uniform     fixed                  rep 1 0.521s sort_merge eligible=True
+  10 sampling_rate 1000000 seed42   uniform     aqe                    rep 2 0.424s sort_merge eligible=True
+  11 sampling_rate 1000000 seed42   uniform     fixed                  rep 2 0.518s sort_merge eligible=True
+  12 sampling_rate 1000000 seed42   uniform     adaptive               rep 2 0.500s sort_merge eligible=True
+[Stage 153:>                                                        (0 + 2) / 2]                                                                                [Stage 167:>                                                        (0 + 2) / 2]                                                                                [Stage 195:>                                                        (0 + 2) / 2]                                                                                  13 sampling_rate 1000000 seed42   uniform     aqe                    rep-1 0.427s sort_merge eligible=True
+  14 sampling_rate 1000000 seed42   uniform     adaptive               rep-1 0.552s sort_merge eligible=True
+  15 sampling_rate 1000000 seed42   uniform     fixed                  rep-1 0.525s sort_merge eligible=True
+  16 sampling_rate 1000000 seed42   uniform     adaptive               rep 0 0.511s sort_merge eligible=True
+  17 sampling_rate 1000000 seed42   uniform     aqe                    rep 0 0.444s sort_merge eligible=True
+  18 sampling_rate 1000000 seed42   uniform     fixed                  rep 0 0.491s sort_merge eligible=True
+  19 sampling_rate 1000000 seed42   uniform     aqe                    rep 1 0.408s sort_merge eligible=True
+  20 sampling_rate 1000000 seed42   uniform     adaptive               rep 1 0.510s sort_merge eligible=True
+  21 sampling_rate 1000000 seed42   uniform     fixed                  rep 1 0.495s sort_merge eligible=True
+  22 sampling_rate 1000000 seed42   uniform     fixed                  rep 2 0.546s sort_merge eligible=True
+  23 sampling_rate 1000000 seed42   uniform     aqe                    rep 2 0.426s sort_merge eligible=True
+  24 sampling_rate 1000000 seed42   uniform     adaptive               rep 2 0.517s sort_merge eligible=True
+[Stage 343:>                                                        (0 + 2) / 2]                                                                                [Stage 357:>                                                        (0 + 2) / 2]                                                                                [Stage 371:>                                                        (0 + 2) / 2]                                                                                [Stage 385:>                                                        (0 + 2) / 2]                                                                                  25 sampling_rate 1000000 seed42   uniform     aqe                    rep-1 0.436s sort_merge eligible=True
+  26 sampling_rate 1000000 seed42   uniform     adaptive               rep-1 0.540s sort_merge eligible=True
+  27 sampling_rate 1000000 seed42   uniform     fixed                  rep-1 0.503s sort_merge eligible=True
+  28 sampling_rate 1000000 seed42   uniform     adaptive               rep 0 0.517s sort_merge eligible=True
+  29 sampling_rate 1000000 seed42   uniform     aqe                    rep 0 0.415s sort_merge eligible=True
+  30 sampling_rate 1000000 seed42   uniform     fixed                  rep 0 0.501s sort_merge eligible=True
+  31 sampling_rate 1000000 seed42   uniform     adaptive               rep 1 0.551s sort_merge eligible=True
+  32 sampling_rate 1000000 seed42   uniform     fixed                  rep 1 0.522s sort_merge eligible=True
+  33 sampling_rate 1000000 seed42   uniform     aqe                    rep 1 0.412s sort_merge eligible=True
+  34 sampling_rate 1000000 seed42   uniform     adaptive               rep 2 0.510s sort_merge eligible=True
+  35 sampling_rate 1000000 seed42   uniform     fixed                  rep 2 0.522s sort_merge eligible=True
+  36 sampling_rate 1000000 seed42   uniform     aqe                    rep 2 0.413s sort_merge eligible=True
+[Stage 533:>                                                        (0 + 2) / 2]                                                                                [Stage 547:>                                                        (0 + 2) / 2]                                                                                [Stage 561:>                                                        (0 + 2) / 2]                                                                                [Stage 575:>                                                        (0 + 2) / 2]                                                                                  37 sampling_rate 1000000 seed42   single_hot  fixed                  rep-1 0.522s sort_merge eligible=True
+  38 sampling_rate 1000000 seed42   single_hot  aqe                    rep-1 0.398s sort_merge eligible=True
+  39 sampling_rate 1000000 seed42   single_hot  adaptive               rep-1 1.508s sort_merge eligible=True
+  40 sampling_rate 1000000 seed42   single_hot  aqe                    rep 0 0.413s sort_merge eligible=True
+  41 sampling_rate 1000000 seed42   single_hot  adaptive               rep 0 0.652s sort_merge eligible=True
+  42 sampling_rate 1000000 seed42   single_hot  fixed                  rep 0 0.478s sort_merge eligible=True
+  43 sampling_rate 1000000 seed42   single_hot  fixed                  rep 1 0.493s sort_merge eligible=True
+  44 sampling_rate 1000000 seed42   single_hot  aqe                    rep 1 0.401s sort_merge eligible=True
+  45 sampling_rate 1000000 seed42   single_hot  adaptive               rep 1 0.586s sort_merge eligible=True
+  46 sampling_rate 1000000 seed42   single_hot  aqe                    rep 2 0.383s sort_merge eligible=True
+  47 sampling_rate 1000000 seed42   single_hot  adaptive               rep 2 0.600s sort_merge eligible=True
+  48 sampling_rate 1000000 seed42   single_hot  fixed                  rep 2 0.468s sort_merge eligible=True
+[Stage 742:>                                                        (0 + 2) / 2]                                                                                [Stage 775:>                                                        (0 + 2) / 2]                                                                                [Stage 798:>                                                        (0 + 2) / 2][Stage 798:============================>                            (1 + 1) / 2]                                                                                  49 sampling_rate 1000000 seed42   single_hot  aqe                    rep-1 0.406s sort_merge eligible=True
+  50 sampling_rate 1000000 seed42   single_hot  fixed                  rep-1 0.514s sort_merge eligible=True
+  51 sampling_rate 1000000 seed42   single_hot  adaptive               rep-1 0.724s sort_merge eligible=True
+  52 sampling_rate 1000000 seed42   single_hot  adaptive               rep 0 0.596s sort_merge eligible=True
+  53 sampling_rate 1000000 seed42   single_hot  aqe                    rep 0 0.365s sort_merge eligible=True
+  54 sampling_rate 1000000 seed42   single_hot  fixed                  rep 0 0.453s sort_merge eligible=True
+  55 sampling_rate 1000000 seed42   single_hot  aqe                    rep 1 0.375s sort_merge eligible=True
+  56 sampling_rate 1000000 seed42   single_hot  fixed                  rep 1 0.490s sort_merge eligible=True
+  57 sampling_rate 1000000 seed42   single_hot  adaptive               rep 1 0.601s sort_merge eligible=True
+  58 sampling_rate 1000000 seed42   single_hot  adaptive               rep 2 0.605s sort_merge eligible=True
+  59 sampling_rate 1000000 seed42   single_hot  fixed                  rep 2 0.455s sort_merge eligible=True
+  60 sampling_rate 1000000 seed42   single_hot  aqe                    rep 2 0.388s sort_merge eligible=True
+[Stage 954:>                                                        (0 + 2) / 2]                                                                                [Stage 968:>                                                        (0 + 2) / 2]                                                                                [Stage 987:>                                                        (0 + 2) / 2][Stage 987:============================>                            (1 + 1) / 2]                                                                                [Stage 1010:>                                                       (0 + 2) / 2]                                                                                  61 sampling_rate 1000000 seed42   single_hot  aqe                    rep-1 0.642s sort_merge eligible=True
+  62 sampling_rate 1000000 seed42   single_hot  fixed                  rep-1 0.591s sort_merge eligible=True
+  63 sampling_rate 1000000 seed42   single_hot  adaptive               rep-1 0.952s sort_merge eligible=True
+  64 sampling_rate 1000000 seed42   single_hot  fixed                  rep 0 0.473s sort_merge eligible=True
+  65 sampling_rate 1000000 seed42   single_hot  adaptive               rep 0 0.681s sort_merge eligible=True
+  66 sampling_rate 1000000 seed42   single_hot  aqe                    rep 0 0.375s sort_merge eligible=True
+  67 sampling_rate 1000000 seed42   single_hot  fixed                  rep 1 0.491s sort_merge eligible=True
+  68 sampling_rate 1000000 seed42   single_hot  aqe                    rep 1 0.378s sort_merge eligible=True
+  69 sampling_rate 1000000 seed42   single_hot  adaptive               rep 1 0.602s sort_merge eligible=True
+  70 sampling_rate 1000000 seed42   single_hot  adaptive               rep 2 0.580s sort_merge eligible=True
+  71 sampling_rate 1000000 seed42   single_hot  aqe                    rep 2 0.372s sort_merge eligible=True
+  72 sampling_rate 1000000 seed42   single_hot  fixed                  rep 2 0.441s sort_merge eligible=True
+[Stage 1166:>                                                       (0 + 2) / 2]                                                                                [Stage 1180:>                                                       (0 + 2) / 2]                                                                                [Stage 1199:>                                                       (0 + 2) / 2][Stage 1199:============================>                           (1 + 1) / 2]                                                                                [Stage 1222:>                                                       (0 + 2) / 2][Stage 1222:============================>                           (1 + 1) / 2]                                                                                  73 sampling_rate 1000000 seed42   finite_zipf adaptive               rep-1 0.730s sort_merge eligible=True
+  74 sampling_rate 1000000 seed42   finite_zipf aqe                    rep-1 0.491s sort_merge eligible=True
+  75 sampling_rate 1000000 seed42   finite_zipf fixed                  rep-1 0.456s sort_merge eligible=True
+  76 sampling_rate 1000000 seed42   finite_zipf aqe                    rep 0 0.371s sort_merge eligible=True
+  77 sampling_rate 1000000 seed42   finite_zipf fixed                  rep 0 0.460s sort_merge eligible=True
+  78 sampling_rate 1000000 seed42   finite_zipf adaptive               rep 0 0.608s sort_merge eligible=True
+  79 sampling_rate 1000000 seed42   finite_zipf aqe                    rep 1 0.408s sort_merge eligible=True
+  80 sampling_rate 1000000 seed42   finite_zipf fixed                  rep 1 0.483s sort_merge eligible=True
+  81 sampling_rate 1000000 seed42   finite_zipf adaptive               rep 1 0.586s sort_merge eligible=True
+  82 sampling_rate 1000000 seed42   finite_zipf fixed                  rep 2 0.460s sort_merge eligible=True
+  83 sampling_rate 1000000 seed42   finite_zipf adaptive               rep 2 0.577s sort_merge eligible=True
+  84 sampling_rate 1000000 seed42   finite_zipf aqe                    rep 2 0.368s sort_merge eligible=True
+[Stage 1393:>                                                       (0 + 2) / 2]                                                                                [Stage 1407:>                                                       (0 + 2) / 2]                                                                                [Stage 1426:>                                                       (0 + 2) / 2]                                                                                [Stage 1449:>                                                       (0 + 2) / 2][Stage 1449:============================>                           (1 + 1) / 2]                                                                                  85 sampling_rate 1000000 seed42   finite_zipf fixed                  rep-1 0.497s sort_merge eligible=True
+  86 sampling_rate 1000000 seed42   finite_zipf adaptive               rep-1 0.671s sort_merge eligible=True
+  87 sampling_rate 1000000 seed42   finite_zipf aqe                    rep-1 0.428s sort_merge eligible=True
+  88 sampling_rate 1000000 seed42   finite_zipf aqe                    rep 0 0.379s sort_merge eligible=True
+  89 sampling_rate 1000000 seed42   finite_zipf adaptive               rep 0 0.580s sort_merge eligible=True
+  90 sampling_rate 1000000 seed42   finite_zipf fixed                  rep 0 0.450s sort_merge eligible=True
+  91 sampling_rate 1000000 seed42   finite_zipf fixed                  rep 1 0.489s sort_merge eligible=True
+  92 sampling_rate 1000000 seed42   finite_zipf adaptive               rep 1 0.573s sort_merge eligible=True
+  93 sampling_rate 1000000 seed42   finite_zipf aqe                    rep 1 0.370s sort_merge eligible=True
+  94 sampling_rate 1000000 seed42   finite_zipf fixed                  rep 2 0.459s sort_merge eligible=True
+  95 sampling_rate 1000000 seed42   finite_zipf adaptive               rep 2 0.572s sort_merge eligible=True
+  96 sampling_rate 1000000 seed42   finite_zipf aqe                    rep 2 0.362s sort_merge eligible=True
+[Stage 1605:>                                                       (0 + 2) / 2]                                                                                [Stage 1619:>                                                       (0 + 2) / 2]                                                                                [Stage 1638:>                                                       (0 + 2) / 2]                                                                                [Stage 1661:>                                                       (0 + 2) / 2]                                                                                  97 sampling_rate 1000000 seed42   finite_zipf aqe                    rep-1 0.461s sort_merge eligible=True
+  98 sampling_rate 1000000 seed42   finite_zipf adaptive               rep-1 0.889s sort_merge eligible=True
+  99 sampling_rate 1000000 seed42   finite_zipf fixed                  rep-1 0.575s sort_merge eligible=True
+ 100 sampling_rate 1000000 seed42   finite_zipf fixed                  rep 0 0.503s sort_merge eligible=True
+ 101 sampling_rate 1000000 seed42   finite_zipf aqe                    rep 0 0.390s sort_merge eligible=True
+ 102 sampling_rate 1000000 seed42   finite_zipf adaptive               rep 0 0.632s sort_merge eligible=True
+ 103 sampling_rate 1000000 seed42   finite_zipf fixed                  rep 1 0.541s sort_merge eligible=True
+ 104 sampling_rate 1000000 seed42   finite_zipf adaptive               rep 1 0.648s sort_merge eligible=True
+ 105 sampling_rate 1000000 seed42   finite_zipf aqe                    rep 1 0.399s sort_merge eligible=True
+ 106 sampling_rate 1000000 seed42   finite_zipf fixed                  rep 2 0.478s sort_merge eligible=True
+ 107 sampling_rate 1000000 seed42   finite_zipf adaptive               rep 2 0.573s sort_merge eligible=True
+ 108 sampling_rate 1000000 seed42   finite_zipf aqe                    rep 2 0.374s sort_merge eligible=True
+[Stage 1817:>                                                       (0 + 2) / 2]                                                                                [Stage 1831:>                                                       (0 + 2) / 2]                                                                                [Stage 1850:>                                                       (0 + 2) / 2][Stage 1850:============================>                           (1 + 1) / 2]                                                                                [Stage 1873:>                                                       (0 + 2) / 2][Stage 1873:============================>                           (1 + 1) / 2]                                                                                 109 sampling_rate 1000000 seed314  uniform     aqe                    rep-1 0.490s sort_merge eligible=True
+ 110 sampling_rate 1000000 seed314  uniform     fixed                  rep-1 0.555s sort_merge eligible=True
+ 111 sampling_rate 1000000 seed314  uniform     adaptive               rep-1 0.500s sort_merge eligible=True
+ 112 sampling_rate 1000000 seed314  uniform     fixed                  rep 0 0.586s sort_merge eligible=True
+ 113 sampling_rate 1000000 seed314  uniform     adaptive               rep 0 0.603s sort_merge eligible=True
+ 114 sampling_rate 1000000 seed314  uniform     aqe                    rep 0 0.489s sort_merge eligible=True
+ 115 sampling_rate 1000000 seed314  uniform     fixed                  rep 1 0.544s sort_merge eligible=True
+ 116 sampling_rate 1000000 seed314  uniform     adaptive               rep 1 0.540s sort_merge eligible=True
+ 117 sampling_rate 1000000 seed314  uniform     aqe                    rep 1 0.434s sort_merge eligible=True
+ 118 sampling_rate 1000000 seed314  uniform     fixed                  rep 2 0.554s sort_merge eligible=True
+ 119 sampling_rate 1000000 seed314  uniform     aqe                    rep 2 0.462s sort_merge eligible=True
+ 120 sampling_rate 1000000 seed314  uniform     adaptive               rep 2 0.737s sort_merge eligible=True
+[Stage 2040:>                                                       (0 + 2) / 2]                                                                                [Stage 2054:>                                                       (0 + 2) / 2]                                                                                [Stage 2068:>                                                       (0 + 2) / 2]                                                                                [Stage 2082:>                                                       (0 + 2) / 2]                                                                                 121 sampling_rate 1000000 seed314  uniform     adaptive               rep-1 0.536s sort_merge eligible=True
+ 122 sampling_rate 1000000 seed314  uniform     fixed                  rep-1 0.525s sort_merge eligible=True
+ 123 sampling_rate 1000000 seed314  uniform     aqe                    rep-1 0.442s sort_merge eligible=True
+ 124 sampling_rate 1000000 seed314  uniform     adaptive               rep 0 0.555s sort_merge eligible=True
+ 125 sampling_rate 1000000 seed314  uniform     fixed                  rep 0 0.540s sort_merge eligible=True
+ 126 sampling_rate 1000000 seed314  uniform     aqe                    rep 0 0.450s sort_merge eligible=True
+ 127 sampling_rate 1000000 seed314  uniform     adaptive               rep 1 0.603s sort_merge eligible=True
+ 128 sampling_rate 1000000 seed314  uniform     fixed                  rep 1 0.517s sort_merge eligible=True
+ 129 sampling_rate 1000000 seed314  uniform     aqe                    rep 1 0.446s sort_merge eligible=True
+ 130 sampling_rate 1000000 seed314  uniform     aqe                    rep 2 0.784s sort_merge eligible=True
+ 131 sampling_rate 1000000 seed314  uniform     adaptive               rep 2 1.284s sort_merge eligible=True
+ 132 sampling_rate 1000000 seed314  uniform     fixed                  rep 2 0.946s sort_merge eligible=True
+[Stage 2230:>                                                       (0 + 2) / 2]                                                                                [Stage 2244:>                                                       (0 + 2) / 2]                                                                                [Stage 2258:>                                                       (0 + 2) / 2]                                                                                [Stage 2272:>                                                       (0 + 2) / 2]                                                                                 133 sampling_rate 1000000 seed314  uniform     adaptive               rep-1 0.615s sort_merge eligible=True
+ 134 sampling_rate 1000000 seed314  uniform     fixed                  rep-1 0.759s sort_merge eligible=True
+ 135 sampling_rate 1000000 seed314  uniform     aqe                    rep-1 0.559s sort_merge eligible=True
+ 136 sampling_rate 1000000 seed314  uniform     fixed                  rep 0 0.589s sort_merge eligible=True
+ 137 sampling_rate 1000000 seed314  uniform     aqe                    rep 0 0.538s sort_merge eligible=True
+ 138 sampling_rate 1000000 seed314  uniform     adaptive               rep 0 0.575s sort_merge eligible=True
+ 139 sampling_rate 1000000 seed314  uniform     fixed                  rep 1 0.621s sort_merge eligible=True
+ 140 sampling_rate 1000000 seed314  uniform     adaptive               rep 1 0.554s sort_merge eligible=True
+ 141 sampling_rate 1000000 seed314  uniform     aqe                    rep 1 0.462s sort_merge eligible=True
+ 142 sampling_rate 1000000 seed314  uniform     adaptive               rep 2 0.542s sort_merge eligible=True
+ 143 sampling_rate 1000000 seed314  uniform     aqe                    rep 2 0.470s sort_merge eligible=True
+ 144 sampling_rate 1000000 seed314  uniform     fixed                  rep 2 0.559s sort_merge eligible=True
+[Stage 2420:>                                                       (0 + 2) / 2]                                                                                [Stage 2434:>                                                       (0 + 2) / 2]                                                                                [Stage 2448:>                                                       (0 + 2) / 2]                                                                                [Stage 2462:>                                                       (0 + 2) / 2]                                                                                 145 sampling_rate 1000000 seed314  single_hot  fixed                  rep-1 0.648s sort_merge eligible=True
+ 146 sampling_rate 1000000 seed314  single_hot  aqe                    rep-1 0.473s sort_merge eligible=True
+ 147 sampling_rate 1000000 seed314  single_hot  adaptive               rep-1 0.917s sort_merge eligible=True
+ 148 sampling_rate 1000000 seed314  single_hot  aqe                    rep 0 0.491s sort_merge eligible=True
+ 149 sampling_rate 1000000 seed314  single_hot  fixed                  rep 0 0.583s sort_merge eligible=True
+ 150 sampling_rate 1000000 seed314  single_hot  adaptive               rep 0 0.713s sort_merge eligible=True
+ 151 sampling_rate 1000000 seed314  single_hot  adaptive               rep 1 0.755s sort_merge eligible=True
+ 152 sampling_rate 1000000 seed314  single_hot  aqe                    rep 1 0.521s sort_merge eligible=True
+ 153 sampling_rate 1000000 seed314  single_hot  fixed                  rep 1 0.580s sort_merge eligible=True
+ 154 sampling_rate 1000000 seed314  single_hot  adaptive               rep 2 0.727s sort_merge eligible=True
+ 155 sampling_rate 1000000 seed314  single_hot  aqe                    rep 2 0.491s sort_merge eligible=True
+ 156 sampling_rate 1000000 seed314  single_hot  fixed                  rep 2 0.586s sort_merge eligible=True
+[Stage 2629:>                                                       (0 + 2) / 2]                                                                                [Stage 2643:>                                                       (0 + 2) / 2]                                                                                [Stage 2656:=================================>                    (10 + 2) / 16][Stage 2662:>                                                       (0 + 2) / 2][Stage 2662:============================>                           (1 + 1) / 2]                                                                                [Stage 2679:==========>   (12 + 2) / 16][Stage 2680:>              (0 + 0) / 16][Stage 2685:>                                                       (0 + 2) / 2][Stage 2685:============================>                           (1 + 1) / 2]                                                                                 157 sampling_rate 1000000 seed314  single_hot  fixed                  rep-1 0.689s sort_merge eligible=True
+ 158 sampling_rate 1000000 seed314  single_hot  aqe                    rep-1 0.526s sort_merge eligible=True
+ 159 sampling_rate 1000000 seed314  single_hot  adaptive               rep-1 0.981s sort_merge eligible=True
+ 160 sampling_rate 1000000 seed314  single_hot  fixed                  rep 0 0.598s sort_merge eligible=True
+ 161 sampling_rate 1000000 seed314  single_hot  aqe                    rep 0 0.511s sort_merge eligible=True
+ 162 sampling_rate 1000000 seed314  single_hot  adaptive               rep 0 0.747s sort_merge eligible=True
+ 163 sampling_rate 1000000 seed314  single_hot  fixed                  rep 1 0.585s sort_merge eligible=True
+ 164 sampling_rate 1000000 seed314  single_hot  adaptive               rep 1 0.737s sort_merge eligible=True
+ 165 sampling_rate 1000000 seed314  single_hot  aqe                    rep 1 0.479s sort_merge eligible=True
+ 166 sampling_rate 1000000 seed314  single_hot  adaptive               rep 2 0.804s sort_merge eligible=True
+ 167 sampling_rate 1000000 seed314  single_hot  fixed                  rep 2 0.589s sort_merge eligible=True
+ 168 sampling_rate 1000000 seed314  single_hot  aqe                    rep 2 0.503s sort_merge eligible=True
+[Stage 2841:>                                                       (0 + 2) / 2]                                                                                [Stage 2855:>                                                       (0 + 2) / 2]                                                                                [Stage 2868:============> (14 + 2) / 16][Stage 2869:>              (0 + 0) / 16][Stage 2874:>                                                       (0 + 2) / 2][Stage 2874:============================>                           (1 + 1) / 2]                                                                                [Stage 2892:======>                                                (2 + 2) / 16][Stage 2897:>                                                       (0 + 2) / 2][Stage 2897:============================>                           (1 + 1) / 2]                                                                                 169 sampling_rate 1000000 seed314  single_hot  aqe                    rep-1 0.525s sort_merge eligible=True
+ 170 sampling_rate 1000000 seed314  single_hot  fixed                  rep-1 0.637s sort_merge eligible=True
+ 171 sampling_rate 1000000 seed314  single_hot  adaptive               rep-1 0.900s sort_merge eligible=True
+ 172 sampling_rate 1000000 seed314  single_hot  fixed                  rep 0 0.608s sort_merge eligible=True
+ 173 sampling_rate 1000000 seed314  single_hot  aqe                    rep 0 0.497s sort_merge eligible=True
+ 174 sampling_rate 1000000 seed314  single_hot  adaptive               rep 0 0.806s sort_merge eligible=True
+ 175 sampling_rate 1000000 seed314  single_hot  fixed                  rep 1 0.667s sort_merge eligible=True
+ 176 sampling_rate 1000000 seed314  single_hot  aqe                    rep 1 0.523s sort_merge eligible=True
+ 177 sampling_rate 1000000 seed314  single_hot  adaptive               rep 1 0.762s sort_merge eligible=True
+ 178 sampling_rate 1000000 seed314  single_hot  fixed                  rep 2 0.631s sort_merge eligible=True
+ 179 sampling_rate 1000000 seed314  single_hot  aqe                    rep 2 0.516s sort_merge eligible=True
+ 180 sampling_rate 1000000 seed314  single_hot  adaptive               rep 2 0.758s sort_merge eligible=True
+[Stage 3053:>                                                       (0 + 2) / 2]                                                                                [Stage 3067:>                                                       (0 + 2) / 2]                                                                                [Stage 3086:>                                                       (0 + 2) / 2][Stage 3086:============================>                           (1 + 1) / 2]                                                                                [Stage 3104:===========================>                           (8 + 2) / 16][Stage 3109:>                                                       (0 + 2) / 2][Stage 3109:============================>                           (1 + 1) / 2]                                                                                 181 sampling_rate 1000000 seed314  finite_zipf fixed                  rep-1 0.713s sort_merge eligible=True
+ 182 sampling_rate 1000000 seed314  finite_zipf adaptive               rep-1 0.938s sort_merge eligible=True
+ 183 sampling_rate 1000000 seed314  finite_zipf aqe                    rep-1 0.559s sort_merge eligible=True
+ 184 sampling_rate 1000000 seed314  finite_zipf adaptive               rep 0 0.815s sort_merge eligible=True
+ 185 sampling_rate 1000000 seed314  finite_zipf aqe                    rep 0 0.546s sort_merge eligible=True
+ 186 sampling_rate 1000000 seed314  finite_zipf fixed                  rep 0 0.633s sort_merge eligible=True
+ 187 sampling_rate 1000000 seed314  finite_zipf fixed                  rep 1 0.603s sort_merge eligible=True
+ 188 sampling_rate 1000000 seed314  finite_zipf aqe                    rep 1 0.571s sort_merge eligible=True
+ 189 sampling_rate 1000000 seed314  finite_zipf adaptive               rep 1 0.805s sort_merge eligible=True
+ 190 sampling_rate 1000000 seed314  finite_zipf fixed                  rep 2 0.614s sort_merge eligible=True
+ 191 sampling_rate 1000000 seed314  finite_zipf aqe                    rep 2 0.515s sort_merge eligible=True
+ 192 sampling_rate 1000000 seed314  finite_zipf adaptive               rep 2 0.812s sort_merge eligible=True
+[Stage 3280:>                                                       (0 + 2) / 2]                                                                                [Stage 3294:>                                                       (0 + 2) / 2]                                                                                [Stage 3307:========>     (10 + 2) / 16][Stage 3308:>              (0 + 0) / 16][Stage 3313:>                                                       (0 + 2) / 2]                                                                                [Stage 3331:>                                                      (0 + 2) / 16][Stage 3336:>                                                       (0 + 2) / 2]                                                                                 193 sampling_rate 1000000 seed314  finite_zipf adaptive               rep-1 0.892s sort_merge eligible=True
+ 194 sampling_rate 1000000 seed314  finite_zipf aqe                    rep-1 0.608s sort_merge eligible=True
+ 195 sampling_rate 1000000 seed314  finite_zipf fixed                  rep-1 0.647s sort_merge eligible=True
+ 196 sampling_rate 1000000 seed314  finite_zipf adaptive               rep 0 0.832s sort_merge eligible=True
+ 197 sampling_rate 1000000 seed314  finite_zipf aqe                    rep 0 0.648s sort_merge eligible=True
+ 198 sampling_rate 1000000 seed314  finite_zipf fixed                  rep 0 0.669s sort_merge eligible=True
+ 199 sampling_rate 1000000 seed314  finite_zipf aqe                    rep 1 0.543s sort_merge eligible=True
+ 200 sampling_rate 1000000 seed314  finite_zipf adaptive               rep 1 0.793s sort_merge eligible=True
+ 201 sampling_rate 1000000 seed314  finite_zipf fixed                  rep 1 0.605s sort_merge eligible=True
+ 202 sampling_rate 1000000 seed314  finite_zipf fixed                  rep 2 0.657s sort_merge eligible=True
+ 203 sampling_rate 1000000 seed314  finite_zipf aqe                    rep 2 0.533s sort_merge eligible=True
+ 204 sampling_rate 1000000 seed314  finite_zipf adaptive               rep 2 0.822s sort_merge eligible=True
+[Stage 3492:>                                                       (0 + 2) / 2]                                                                                [Stage 3506:>                                                       (0 + 2) / 2]                                                                                [Stage 3525:>                                                       (0 + 2) / 2][Stage 3525:============================>                           (1 + 1) / 2]                                                                                [Stage 3543:===============================================>      (14 + 2) / 16][Stage 3548:>                                                       (0 + 2) / 2][Stage 3548:============================>                           (1 + 1) / 2]                                                                                 205 sampling_rate 1000000 seed314  finite_zipf adaptive               rep-1 1.004s sort_merge eligible=True
+ 206 sampling_rate 1000000 seed314  finite_zipf fixed                  rep-1 0.705s sort_merge eligible=True
+ 207 sampling_rate 1000000 seed314  finite_zipf aqe                    rep-1 0.538s sort_merge eligible=True
+ 208 sampling_rate 1000000 seed314  finite_zipf aqe                    rep 0 0.538s sort_merge eligible=True
+ 209 sampling_rate 1000000 seed314  finite_zipf fixed                  rep 0 0.648s sort_merge eligible=True
+ 210 sampling_rate 1000000 seed314  finite_zipf adaptive               rep 0 0.821s sort_merge eligible=True
+ 211 sampling_rate 1000000 seed314  finite_zipf aqe                    rep 1 0.490s sort_merge eligible=True
+ 212 sampling_rate 1000000 seed314  finite_zipf adaptive               rep 1 0.815s sort_merge eligible=True
+ 213 sampling_rate 1000000 seed314  finite_zipf fixed                  rep 1 0.621s sort_merge eligible=True
+ 214 sampling_rate 1000000 seed314  finite_zipf aqe                    rep 2 0.542s sort_merge eligible=True
+ 215 sampling_rate 1000000 seed314  finite_zipf fixed                  rep 2 0.657s sort_merge eligible=True
+ 216 sampling_rate 1000000 seed314  finite_zipf adaptive               rep 2 0.817s sort_merge eligible=True
+[Stage 3704:>                                                       (0 + 2) / 2]                                                                                [Stage 3718:>                                                       (0 + 2) / 2]                                                                                [Stage 3731:============> (14 + 2) / 16][Stage 3732:>              (0 + 0) / 16][Stage 3737:>                                                       (0 + 2) / 2][Stage 3737:============================>                           (1 + 1) / 2]                                                                                [Stage 3755:====================>                                  (6 + 2) / 16][Stage 3760:>                                                       (0 + 2) / 2][Stage 3760:============================>                           (1 + 1) / 2]                                                                                 217 policy_oat   1000000 seed42   single_hot  aqe                    rep-1 0.546s sort_merge eligible=True
+ 218 policy_oat   1000000 seed42   single_hot  adaptive               rep-1 1.006s sort_merge eligible=True
+ 219 policy_oat   1000000 seed42   single_hot  aqe                    rep 0 0.571s sort_merge eligible=True
+ 220 policy_oat   1000000 seed42   single_hot  adaptive               rep 0 0.834s sort_merge eligible=True
+ 221 policy_oat   1000000 seed42   single_hot  aqe                    rep 1 0.564s sort_merge eligible=True
+ 222 policy_oat   1000000 seed42   single_hot  adaptive               rep 1 0.845s sort_merge eligible=True
+ 223 policy_oat   1000000 seed42   single_hot  adaptive               rep 2 0.793s sort_merge eligible=True
+ 224 policy_oat   1000000 seed42   single_hot  aqe                    rep 2 0.520s sort_merge eligible=True
+[Stage 3868:======>                                                (2 + 2) / 16][Stage 3873:>                                                       (0 + 2) / 2][Stage 3873:============================>                           (1 + 1) / 2]                                                                                [Stage 3896:>                                                       (0 + 2) / 2][Stage 3896:============================>                           (1 + 1) / 2]                                                                                 225 policy_oat   1000000 seed42   single_hot  aqe                    rep-1 0.478s sort_merge eligible=True
+ 226 policy_oat   1000000 seed42   single_hot  adaptive               rep-1 1.030s sort_merge eligible=True
+ 227 policy_oat   1000000 seed42   single_hot  aqe                    rep 0 0.586s sort_merge eligible=True
+ 228 policy_oat   1000000 seed42   single_hot  adaptive               rep 0 0.874s sort_merge eligible=True
+ 229 policy_oat   1000000 seed42   single_hot  aqe                    rep 1 0.601s sort_merge eligible=True
+ 230 policy_oat   1000000 seed42   single_hot  adaptive               rep 1 1.143s sort_merge eligible=True
+ 231 policy_oat   1000000 seed42   single_hot  aqe                    rep 2 0.682s sort_merge eligible=True
+ 232 policy_oat   1000000 seed42   single_hot  adaptive               rep 2 0.841s sort_merge eligible=True
+[Stage 4009:>                                                       (0 + 2) / 2][Stage 4009:============================>                           (1 + 1) / 2]                                                                                [Stage 4032:>                                                       (0 + 2) / 2][Stage 4032:============================>                           (1 + 1) / 2]                                                                                 233 policy_oat   1000000 seed42   single_hot  aqe                    rep-1 0.536s sort_merge eligible=True
+ 234 policy_oat   1000000 seed42   single_hot  adaptive               rep-1 1.168s sort_merge eligible=True
+ 235 policy_oat   1000000 seed42   single_hot  adaptive               rep 0 0.838s sort_merge eligible=True
+ 236 policy_oat   1000000 seed42   single_hot  aqe                    rep 0 0.563s sort_merge eligible=True
+ 237 policy_oat   1000000 seed42   single_hot  adaptive               rep 1 0.810s sort_merge eligible=True
+ 238 policy_oat   1000000 seed42   single_hot  aqe                    rep 1 0.466s sort_merge eligible=True
+ 239 policy_oat   1000000 seed42   single_hot  adaptive               rep 2 0.742s sort_merge eligible=True
+ 240 policy_oat   1000000 seed42   single_hot  aqe                    rep 2 0.517s sort_merge eligible=True
+[Stage 4139:==========>   (12 + 2) / 16][Stage 4140:>              (0 + 0) / 16][Stage 4145:>                                                       (0 + 2) / 2]                                                                                [Stage 4168:>                                                       (0 + 2) / 2][Stage 4168:============================>                           (1 + 1) / 2]                                                                                 241 policy_oat   1000000 seed42   single_hot  aqe                    rep-1 0.471s sort_merge eligible=True
+ 242 policy_oat   1000000 seed42   single_hot  adaptive               rep-1 1.029s sort_merge eligible=True
+ 243 policy_oat   1000000 seed42   single_hot  adaptive               rep 0 0.926s sort_merge eligible=True
+ 244 policy_oat   1000000 seed42   single_hot  aqe                    rep 0 0.625s sort_merge eligible=True
+ 245 policy_oat   1000000 seed42   single_hot  adaptive               rep 1 0.924s sort_merge eligible=True
+ 246 policy_oat   1000000 seed42   single_hot  aqe                    rep 1 0.529s sort_merge eligible=True
+ 247 policy_oat   1000000 seed42   single_hot  adaptive               rep 2 0.745s sort_merge eligible=True
+ 248 policy_oat   1000000 seed42   single_hot  aqe                    rep 2 0.438s sort_merge eligible=True
+[Stage 4281:>                                                       (0 + 2) / 2][Stage 4281:============================>                           (1 + 1) / 2]                                                                                [Stage 4298:============> (14 + 2) / 16][Stage 4299:>              (0 + 0) / 16][Stage 4304:>                                                       (0 + 2) / 2][Stage 4304:============================>                           (1 + 1) / 2]                                                                                 249 policy_oat   1000000 seed42   single_hot  aqe                    rep-1 0.423s sort_merge eligible=True
+ 250 policy_oat   1000000 seed42   single_hot  adaptive               rep-1 0.981s sort_merge eligible=True
+ 251 policy_oat   1000000 seed42   single_hot  aqe                    rep 0 0.522s sort_merge eligible=True
+ 252 policy_oat   1000000 seed42   single_hot  adaptive               rep 0 0.867s sort_merge eligible=True
+ 253 policy_oat   1000000 seed42   single_hot  adaptive               rep 1 0.837s sort_merge eligible=True
+ 254 policy_oat   1000000 seed42   single_hot  aqe                    rep 1 0.512s sort_merge eligible=True
+ 255 policy_oat   1000000 seed42   single_hot  aqe                    rep 2 0.473s sort_merge eligible=True
+ 256 policy_oat   1000000 seed42   single_hot  adaptive               rep 2 0.752s sort_merge eligible=True
+[Stage 4412:========================================>             (12 + 2) / 16][Stage 4417:>                                                       (0 + 2) / 2][Stage 4417:============================>                           (1 + 1) / 2]                                                                                [Stage 4440:>                                                       (0 + 2) / 2]                                                                                 257 policy_oat   1000000 seed42   single_hot  adaptive               rep-1 0.656s sort_merge eligible=True
+ 258 policy_oat   1000000 seed42   single_hot  aqe                    rep-1 0.522s sort_merge eligible=True
+ 259 policy_oat   1000000 seed42   single_hot  aqe                    rep 0 0.496s sort_merge eligible=True
+ 260 policy_oat   1000000 seed42   single_hot  adaptive               rep 0 0.605s sort_merge eligible=True
+ 261 policy_oat   1000000 seed42   single_hot  adaptive               rep 1 0.594s sort_merge eligible=True
+ 262 policy_oat   1000000 seed42   single_hot  aqe                    rep 1 0.481s sort_merge eligible=True
+ 263 policy_oat   1000000 seed42   single_hot  adaptive               rep 2 0.658s sort_merge eligible=True
+ 264 policy_oat   1000000 seed42   single_hot  aqe                    rep 2 0.523s sort_merge eligible=True
+[Stage 4544:>                                                       (0 + 2) / 2]                                                                                [Stage 4558:>                                                       (0 + 2) / 2]                                                                                 265 policy_oat   1000000 seed42   single_hot  adaptive               rep-1 0.943s sort_merge eligible=True
+ 266 policy_oat   1000000 seed42   single_hot  aqe                    rep-1 0.536s sort_merge eligible=True
+ 267 policy_oat   1000000 seed42   single_hot  adaptive               rep 0 0.807s sort_merge eligible=True
+ 268 policy_oat   1000000 seed42   single_hot  aqe                    rep 0 0.530s sort_merge eligible=True
+ 269 policy_oat   1000000 seed42   single_hot  adaptive               rep 1 0.703s sort_merge eligible=True
+ 270 policy_oat   1000000 seed42   single_hot  aqe                    rep 1 0.477s sort_merge eligible=True
+ 271 policy_oat   1000000 seed42   single_hot  aqe                    rep 2 0.520s sort_merge eligible=True
+ 272 policy_oat   1000000 seed42   single_hot  adaptive               rep 2 0.843s sort_merge eligible=True
+[Stage 4667:>                                                       (0 + 2) / 2]                                                                                [Stage 4684:==========>   (12 + 2) / 16][Stage 4685:>              (0 + 0) / 16][Stage 4690:>                                                       (0 + 2) / 2]                                                                                 273 policy_oat   1000000 seed42   finite_zipf adaptive               rep-1 0.851s sort_merge eligible=True
+ 274 policy_oat   1000000 seed42   finite_zipf aqe                    rep-1 0.550s sort_merge eligible=True
+ 275 policy_oat   1000000 seed42   finite_zipf aqe                    rep 0 0.578s sort_merge eligible=True
+ 276 policy_oat   1000000 seed42   finite_zipf adaptive               rep 0 0.837s sort_merge eligible=True
+ 277 policy_oat   1000000 seed42   finite_zipf aqe                    rep 1 0.495s sort_merge eligible=True
+ 278 policy_oat   1000000 seed42   finite_zipf adaptive               rep 1 0.777s sort_merge eligible=True
+ 279 policy_oat   1000000 seed42   finite_zipf adaptive               rep 2 0.722s sort_merge eligible=True
+ 280 policy_oat   1000000 seed42   finite_zipf aqe                    rep 2 0.450s sort_merge eligible=True
+[Stage 4803:>                                                       (0 + 2) / 2][Stage 4803:============================>                           (1 + 1) / 2]                                                                                [Stage 4821:========================================>             (12 + 2) / 16][Stage 4826:>                                                       (0 + 2) / 2][Stage 4826:============================>                           (1 + 1) / 2]                                                                                 281 policy_oat   1000000 seed42   finite_zipf aqe                    rep-1 0.430s sort_merge eligible=True
+ 282 policy_oat   1000000 seed42   finite_zipf adaptive               rep-1 0.910s sort_merge eligible=True
+ 283 policy_oat   1000000 seed42   finite_zipf adaptive               rep 0 0.765s sort_merge eligible=True
+ 284 policy_oat   1000000 seed42   finite_zipf aqe                    rep 0 0.477s sort_merge eligible=True
+ 285 policy_oat   1000000 seed42   finite_zipf aqe                    rep 1 0.470s sort_merge eligible=True
+ 286 policy_oat   1000000 seed42   finite_zipf adaptive               rep 1 0.753s sort_merge eligible=True
+ 287 policy_oat   1000000 seed42   finite_zipf aqe                    rep 2 0.514s sort_merge eligible=True
+ 288 policy_oat   1000000 seed42   finite_zipf adaptive               rep 2 0.890s sort_merge eligible=True
+[Stage 4933:============> (14 + 2) / 16][Stage 4934:>              (0 + 0) / 16][Stage 4939:>                                                       (0 + 2) / 2]                                                                                [Stage 4957:>                                                      (0 + 2) / 16][Stage 4962:>                                                       (0 + 2) / 2][Stage 4962:============================>                           (1 + 1) / 2]                                                                                 289 policy_oat   1000000 seed42   finite_zipf adaptive               rep-1 0.768s sort_merge eligible=True
+ 290 policy_oat   1000000 seed42   finite_zipf aqe                    rep-1 0.509s sort_merge eligible=True
+ 291 policy_oat   1000000 seed42   finite_zipf adaptive               rep 0 0.743s sort_merge eligible=True
+ 292 policy_oat   1000000 seed42   finite_zipf aqe                    rep 0 0.463s sort_merge eligible=True
+ 293 policy_oat   1000000 seed42   finite_zipf adaptive               rep 1 0.751s sort_merge eligible=True
+ 294 policy_oat   1000000 seed42   finite_zipf aqe                    rep 1 0.503s sort_merge eligible=True
+ 295 policy_oat   1000000 seed42   finite_zipf adaptive               rep 2 0.761s sort_merge eligible=True
+ 296 policy_oat   1000000 seed42   finite_zipf aqe                    rep 2 0.526s sort_merge eligible=True
+[Stage 5070:>                                                      (0 + 2) / 16][Stage 5075:>                                                       (0 + 2) / 2][Stage 5075:============================>                           (1 + 1) / 2]                                                                                [Stage 5093:===========================>                           (8 + 2) / 16][Stage 5098:>                                                       (0 + 2) / 2][Stage 5098:============================>                           (1 + 1) / 2]                                                                                 297 policy_oat   1000000 seed42   finite_zipf adaptive               rep-1 1.052s sort_merge eligible=True
+ 298 policy_oat   1000000 seed42   finite_zipf aqe                    rep-1 0.598s sort_merge eligible=True
+ 299 policy_oat   1000000 seed42   finite_zipf aqe                    rep 0 0.588s sort_merge eligible=True
+ 300 policy_oat   1000000 seed42   finite_zipf adaptive               rep 0 0.814s sort_merge eligible=True
+ 301 policy_oat   1000000 seed42   finite_zipf aqe                    rep 1 0.449s sort_merge eligible=True
+ 302 policy_oat   1000000 seed42   finite_zipf adaptive               rep 1 0.724s sort_merge eligible=True
+ 303 policy_oat   1000000 seed42   finite_zipf aqe                    rep 2 0.453s sort_merge eligible=True
+ 304 policy_oat   1000000 seed42   finite_zipf adaptive               rep 2 0.732s sort_merge eligible=True
+[Stage 5211:>                                                       (0 + 2) / 2][Stage 5211:============================>                           (1 + 1) / 2]                                                                                [Stage 5234:>                                                       (0 + 2) / 2][Stage 5234:============================>                           (1 + 1) / 2]                                                                                 305 policy_oat   1000000 seed42   finite_zipf aqe                    rep-1 0.527s sort_merge eligible=True
+ 306 policy_oat   1000000 seed42   finite_zipf adaptive               rep-1 1.024s sort_merge eligible=True
+ 307 policy_oat   1000000 seed42   finite_zipf adaptive               rep 0 0.827s sort_merge eligible=True
+ 308 policy_oat   1000000 seed42   finite_zipf aqe                    rep 0 0.476s sort_merge eligible=True
+ 309 policy_oat   1000000 seed42   finite_zipf adaptive               rep 1 0.711s sort_merge eligible=True
+ 310 policy_oat   1000000 seed42   finite_zipf aqe                    rep 1 0.439s sort_merge eligible=True
+ 311 policy_oat   1000000 seed42   finite_zipf aqe                    rep 2 0.457s sort_merge eligible=True
+ 312 policy_oat   1000000 seed42   finite_zipf adaptive               rep 2 0.744s sort_merge eligible=True
+[Stage 5342:========================================>             (12 + 2) / 16][Stage 5347:>                                                       (0 + 2) / 2][Stage 5347:============================>                           (1 + 1) / 2]                                                                                [Stage 5370:>                                                       (0 + 2) / 2][Stage 5370:============================>                           (1 + 1) / 2]                                                                                 313 policy_oat   1000000 seed42   finite_zipf aqe                    rep-1 0.528s sort_merge eligible=True
+ 314 policy_oat   1000000 seed42   finite_zipf adaptive               rep-1 0.697s sort_merge eligible=True
+ 315 policy_oat   1000000 seed42   finite_zipf adaptive               rep 0 0.656s sort_merge eligible=True
+ 316 policy_oat   1000000 seed42   finite_zipf aqe                    rep 0 0.525s sort_merge eligible=True
+ 317 policy_oat   1000000 seed42   finite_zipf aqe                    rep 1 0.511s sort_merge eligible=True
+ 318 policy_oat   1000000 seed42   finite_zipf adaptive               rep 1 0.651s sort_merge eligible=True
+ 319 policy_oat   1000000 seed42   finite_zipf aqe                    rep 2 0.494s sort_merge eligible=True
+ 320 policy_oat   1000000 seed42   finite_zipf adaptive               rep 2 0.586s sort_merge eligible=True
+[Stage 5474:>                                                       (0 + 2) / 2]                                                                                [Stage 5488:>                                                       (0 + 2) / 2]                                                                                 321 policy_oat   1000000 seed42   finite_zipf aqe                    rep-1 0.455s sort_merge eligible=True
+ 322 policy_oat   1000000 seed42   finite_zipf adaptive               rep-1 0.850s sort_merge eligible=True
+ 323 policy_oat   1000000 seed42   finite_zipf aqe                    rep 0 0.492s sort_merge eligible=True
+ 324 policy_oat   1000000 seed42   finite_zipf adaptive               rep 0 0.779s sort_merge eligible=True
+ 325 policy_oat   1000000 seed42   finite_zipf adaptive               rep 1 0.722s sort_merge eligible=True
+ 326 policy_oat   1000000 seed42   finite_zipf aqe                    rep 1 0.469s sort_merge eligible=True
+ 327 policy_oat   1000000 seed42   finite_zipf aqe                    rep 2 0.441s sort_merge eligible=True
+ 328 policy_oat   1000000 seed42   finite_zipf adaptive               rep 2 0.677s sort_merge eligible=True
+[Stage 5597:>                                                       (0 + 2) / 2][Stage 5597:============================>                           (1 + 1) / 2]                                                                                [Stage 5620:>                                                       (0 + 2) / 2]                                                                                /Users/deep/Documents/Codex/2026-09-15/1-skew-aware-distributed-joins-shuffles/implementation/skewjoin/final_study.py:376: RuntimeWarning: Ignored 5714 task-end events without a grouped stage owner; these may be ungrouped validation tasks or incomplete logs.
+  metrics=parse_event_logs(self.out/'event_logs')
+COMPLETE /Users/deep/Documents/Codex/2026-09-15/1-skew-aware-distributed-joins-shuffles/implementation/results/final_2026-11-30_parameters

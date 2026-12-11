@@ -1,0 +1,55 @@
+AdaptiveSparkPlan isFinalPlan=true
++- == Final Plan ==
+   *(8) HashAggregate(keys=[], functions=[count(1), sum(cast(xxhash64(order_id#23L, customer_id#24L, amount_cents#25L, payload#26, segment#32, 42) as decimal(38,0)))], output=[output_rows#575L, checksum#577])
+   +- ShuffleQueryStage 5
+      +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=2420]
+         +- *(7) HashAggregate(keys=[], functions=[partial_count(1), partial_sum(cast(xxhash64(order_id#23L, customer_id#24L, amount_cents#25L, payload#26, segment#32, 42) as decimal(38,0)))], output=[count#588L, sum#589, isEmpty#590])
+            +- *(7) Project [order_id#23L, customer_id#24L, amount_cents#25L, payload#26, segment#32]
+               +- *(7) SortMergeJoin [customer_id#24L, _salt#531], [customer_id#31L, _salt#553], Inner
+                  :- *(5) Sort [customer_id#24L ASC NULLS FIRST, _salt#531 ASC NULLS FIRST], false, 0
+                  :  +- ShuffleQueryStage 3
+                  :     +- Exchange hashpartitioning(customer_id#24L, _salt#531, 8), ENSURE_REQUIREMENTS, [plan_id=2298]
+                  :        +- *(3) Project [customer_id#24L, order_id#23L, amount_cents#25L, payload#26, cast(pmod(xxhash64(order_id#23L, 42), cast(coalesce(_split_count#513, 1) as bigint)) as int) AS _salt#531]
+                  :           +- *(3) Filter isnotnull(cast(pmod(xxhash64(order_id#23L, 42), cast(coalesce(_split_count#513, 1) as bigint)) as int))
+                  :              +- *(3) BroadcastHashJoin [customer_id#24L], [customer_id#512L], LeftOuter, BuildRight, false
+                  :                 :- *(3) Filter isnotnull(customer_id#24L)
+                  :                 :  +- *(3) ColumnarToRow
+                  :                 :     +- FileScan parquet [order_id#23L,customer_id#24L,amount_cents#25L,payload#26] Batched: true, DataFilters: [isnotnull(customer_id#24L)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/Users/deep/Documents/Codex/2026-09-15/1-skew-aware-distributed-j..., PartitionFilters: [], PushedFilters: [IsNotNull(customer_id)], ReadSchema: struct<order_id:bigint,customer_id:bigint,amount_cents:bigint,payload:string>
+                  :                 +- BroadcastQueryStage 0
+                  :                    +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, bigint, false]),false), [plan_id=2168]
+                  :                       +- *(1) Scan ExistingRDD[customer_id#512L,_split_count#513]
+                  +- *(6) Sort [customer_id#31L ASC NULLS FIRST, _salt#553 ASC NULLS FIRST], false, 0
+                     +- ShuffleQueryStage 4
+                        +- Exchange hashpartitioning(customer_id#31L, _salt#553, 8), ENSURE_REQUIREMENTS, [plan_id=2329]
+                           +- *(4) Generate explode(sequence(0, (_split_count#548 - 1), None, Some(UTC))), [customer_id#31L, segment#32], false, [_salt#553]
+                              +- *(4) Project [customer_id#31L, segment#32, coalesce(_split_count#562, 1) AS _split_count#548]
+                                 +- *(4) BroadcastHashJoin [customer_id#31L], [customer_id#561L], LeftOuter, BuildRight, false
+                                    :- *(4) Filter isnotnull(customer_id#31L)
+                                    :  +- *(4) ColumnarToRow
+                                    :     +- FileScan parquet [customer_id#31L,segment#32] Batched: true, DataFilters: [isnotnull(customer_id#31L)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/Users/deep/Documents/Codex/2026-09-15/1-skew-aware-distributed-j..., PartitionFilters: [], PushedFilters: [IsNotNull(customer_id)], ReadSchema: struct<customer_id:bigint,segment:string>
+                                    +- BroadcastQueryStage 2
+                                       +- ReusedExchange [customer_id#561L, _split_count#562], BroadcastExchange HashedRelationBroadcastMode(List(input[0, bigint, false]),false), [plan_id=2168]
++- == Initial Plan ==
+   HashAggregate(keys=[], functions=[count(1), sum(cast(xxhash64(order_id#23L, customer_id#24L, amount_cents#25L, payload#26, segment#32, 42) as decimal(38,0)))], output=[output_rows#575L, checksum#577])
+   +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=2128]
+      +- HashAggregate(keys=[], functions=[partial_count(1), partial_sum(cast(xxhash64(order_id#23L, customer_id#24L, amount_cents#25L, payload#26, segment#32, 42) as decimal(38,0)))], output=[count#588L, sum#589, isEmpty#590])
+         +- Project [order_id#23L, customer_id#24L, amount_cents#25L, payload#26, segment#32]
+            +- SortMergeJoin [customer_id#24L, _salt#531], [customer_id#31L, _salt#553], Inner
+               :- Sort [customer_id#24L ASC NULLS FIRST, _salt#531 ASC NULLS FIRST], false, 0
+               :  +- Exchange hashpartitioning(customer_id#24L, _salt#531, 8), ENSURE_REQUIREMENTS, [plan_id=2120]
+               :     +- Project [customer_id#24L, order_id#23L, amount_cents#25L, payload#26, cast(pmod(xxhash64(order_id#23L, 42), cast(coalesce(_split_count#513, 1) as bigint)) as int) AS _salt#531]
+               :        +- Filter isnotnull(cast(pmod(xxhash64(order_id#23L, 42), cast(coalesce(_split_count#513, 1) as bigint)) as int))
+               :           +- BroadcastHashJoin [customer_id#24L], [customer_id#512L], LeftOuter, BuildRight, false
+               :              :- Filter isnotnull(customer_id#24L)
+               :              :  +- FileScan parquet [order_id#23L,customer_id#24L,amount_cents#25L,payload#26] Batched: true, DataFilters: [isnotnull(customer_id#24L)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/Users/deep/Documents/Codex/2026-09-15/1-skew-aware-distributed-j..., PartitionFilters: [], PushedFilters: [IsNotNull(customer_id)], ReadSchema: struct<order_id:bigint,customer_id:bigint,amount_cents:bigint,payload:string>
+               :              +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, bigint, false]),false), [plan_id=2110]
+               :                 +- Scan ExistingRDD[customer_id#512L,_split_count#513]
+               +- Sort [customer_id#31L ASC NULLS FIRST, _salt#553 ASC NULLS FIRST], false, 0
+                  +- Exchange hashpartitioning(customer_id#31L, _salt#553, 8), ENSURE_REQUIREMENTS, [plan_id=2121]
+                     +- Generate explode(sequence(0, (_split_count#548 - 1), None, Some(UTC))), [customer_id#31L, segment#32], false, [_salt#553]
+                        +- Project [customer_id#31L, segment#32, coalesce(_split_count#562, 1) AS _split_count#548]
+                           +- BroadcastHashJoin [customer_id#31L], [customer_id#561L], LeftOuter, BuildRight, false
+                              :- Filter isnotnull(customer_id#31L)
+                              :  +- FileScan parquet [customer_id#31L,segment#32] Batched: true, DataFilters: [isnotnull(customer_id#31L)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/Users/deep/Documents/Codex/2026-09-15/1-skew-aware-distributed-j..., PartitionFilters: [], PushedFilters: [IsNotNull(customer_id)], ReadSchema: struct<customer_id:bigint,segment:string>
+                              +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, bigint, false]),false), [plan_id=2114]
+                                 +- Scan ExistingRDD[customer_id#561L,_split_count#562]

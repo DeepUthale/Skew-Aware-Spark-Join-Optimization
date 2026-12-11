@@ -1,0 +1,22 @@
+{
+  "output": "results/aqe_feedback_smoke_run",
+  "rows": 20000,
+  "keys": 200,
+  "repetitions": 1,
+  "tuning_repetitions": 1,
+  "cores": 2,
+  "partitions": 16,
+  "input_partitions": 16,
+  "scan_partition_bytes": 4194304,
+  "max_splits": 8,
+  "replica_budget": 32,
+  "fixed_factor": 4,
+  "seed": 42,
+  "validation_seed": 1729,
+  "sample_fraction": 0.1,
+  "hot_fraction": 0.4,
+  "target_rows": 2000.0,
+  "distributions": [
+    "single_hot"
+  ]
+}

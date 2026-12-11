@@ -1,0 +1,14 @@
+[
+  {
+    "case_id": "primary_20000_42_single_hot_2_2_4_0.1_2000.0_8_32",
+    "method": "fixed",
+    "exact_multiset_equal": true,
+    "repetition": 0
+  },
+  {
+    "case_id": "primary_20000_42_single_hot_2_2_4_0.1_2000.0_8_32",
+    "method": "adaptive",
+    "exact_multiset_equal": true,
+    "repetition": 0
+  }
+]

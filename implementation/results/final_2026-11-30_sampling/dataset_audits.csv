@@ -1,0 +1,10 @@
+dataset_id,distribution,dataset_seed,rows,distinct_keys,scan_partitions,full_sample_matches_truth
+uniform__seed_42,uniform,42,1000000,5000,16,True
+single_hot__seed_42,single_hot,42,1000000,5000,16,True
+finite_zipf__seed_42,finite_zipf,42,1000000,5000,16,True
+uniform__seed_314,uniform,314,1000000,5000,16,True
+single_hot__seed_314,single_hot,314,1000000,5000,16,True
+finite_zipf__seed_314,finite_zipf,314,1000000,5000,16,True
+uniform__seed_2026,uniform,2026,1000000,5000,16,True
+single_hot__seed_2026,single_hot,2026,1000000,5000,16,True
+finite_zipf__seed_2026,finite_zipf,2026,1000000,5000,16,True

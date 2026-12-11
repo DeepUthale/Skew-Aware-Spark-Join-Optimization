@@ -1,0 +1,14 @@
+AdaptiveSparkPlan isFinalPlan=false
++- HashAggregate(keys=[], functions=[count(1), sum(cast(xxhash64(order_id#4278L, customer_id#4279L, amount_cents#4280L, payload#4281, segment#4287, 42) as decimal(38,0)))], output=[output_rows#4632L, checksum#4634])
+   +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=33072]
+      +- HashAggregate(keys=[], functions=[partial_count(1), partial_sum(cast(xxhash64(order_id#4278L, customer_id#4279L, amount_cents#4280L, payload#4281, segment#4287, 42) as decimal(38,0)))], output=[count#4645L, sum#4646, isEmpty#4647])
+         +- Project [order_id#4278L, customer_id#4279L, amount_cents#4280L, payload#4281, segment#4287]
+            +- SortMergeJoin [customer_id#4279L], [customer_id#4286L], Inner
+               :- Sort [customer_id#4279L ASC NULLS FIRST], false, 0
+               :  +- Exchange hashpartitioning(customer_id#4279L, 16), ENSURE_REQUIREMENTS, [plan_id=33064]
+               :     +- Filter isnotnull(customer_id#4279L)
+               :        +- FileScan parquet [order_id#4278L,customer_id#4279L,amount_cents#4280L,payload#4281] Batched: true, DataFilters: [isnotnull(customer_id#4279L)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/Users/deep/Documents/Codex/2026-09-15/1-skew-aware-distributed-j..., PartitionFilters: [], PushedFilters: [IsNotNull(customer_id)], ReadSchema: struct<order_id:bigint,customer_id:bigint,amount_cents:bigint,payload:string>
+               +- Sort [customer_id#4286L ASC NULLS FIRST], false, 0
+                  +- Exchange hashpartitioning(customer_id#4286L, 16), ENSURE_REQUIREMENTS, [plan_id=33065]
+                     +- Filter isnotnull(customer_id#4286L)
+                        +- FileScan parquet [customer_id#4286L,segment#4287] Batched: true, DataFilters: [isnotnull(customer_id#4286L)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/Users/deep/Documents/Codex/2026-09-15/1-skew-aware-distributed-j..., PartitionFilters: [], PushedFilters: [IsNotNull(customer_id)], ReadSchema: struct<customer_id:bigint,segment:string>

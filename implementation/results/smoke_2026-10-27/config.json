@@ -1,0 +1,18 @@
+{
+  "output": "results/smoke_2026-10-27",
+  "rows": 1000,
+  "keys": 100,
+  "repetitions": 1,
+  "cores": 2,
+  "partitions": 8,
+  "sample_fraction": 0.1,
+  "hot_fraction": 0.4,
+  "target_rows": 100.0,
+  "max_splits": 8,
+  "replica_budget": 32,
+  "fixed_factor": 4,
+  "seed": 42,
+  "distributions": [
+    "single_hot"
+  ]
+}

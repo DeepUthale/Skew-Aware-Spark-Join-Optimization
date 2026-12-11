@@ -1,0 +1,26 @@
+{
+  "uniform": {
+    "rows": 300000,
+    "distinct_keys": 5000,
+    "max_key_rows": 88,
+    "key_zero_rows": 62,
+    "null_key_rows": 0,
+    "hot_fraction": 0.0002933333333333333
+  },
+  "single_hot": {
+    "rows": 300000,
+    "distinct_keys": 5000,
+    "max_key_rows": 120000,
+    "key_zero_rows": 120000,
+    "null_key_rows": 0,
+    "hot_fraction": 0.4
+  },
+  "finite_zipf": {
+    "rows": 300000,
+    "distinct_keys": 4881,
+    "max_key_rows": 64104,
+    "key_zero_rows": 64104,
+    "null_key_rows": 0,
+    "hot_fraction": 0.21368
+  }
+}

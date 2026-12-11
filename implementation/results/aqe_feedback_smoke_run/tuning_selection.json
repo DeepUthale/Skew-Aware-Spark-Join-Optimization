@@ -1,0 +1,78 @@
+{
+  "selected_profile": "defaults_coalesce",
+  "scores": [
+    {
+      "profile": "defaults_coalesce",
+      "eligible": true,
+      "exclusion_reason": null,
+      "median_seconds_by_distribution": {
+        "single_hot": 0.13737949999631383
+      },
+      "geometric_mean_seconds": 0.13737949999631383
+    },
+    {
+      "profile": "defaults_no_coalesce",
+      "eligible": true,
+      "exclusion_reason": null,
+      "median_seconds_by_distribution": {
+        "single_hot": 0.17125187499914318
+      },
+      "geometric_mean_seconds": 0.1712518749991432
+    },
+    {
+      "profile": "small_coalesce",
+      "eligible": true,
+      "exclusion_reason": null,
+      "median_seconds_by_distribution": {
+        "single_hot": 0.15128950000507757
+      },
+      "geometric_mean_seconds": 0.15128950000507757
+    },
+    {
+      "profile": "small_no_coalesce",
+      "eligible": true,
+      "exclusion_reason": null,
+      "median_seconds_by_distribution": {
+        "single_hot": 0.17331554100383073
+      },
+      "geometric_mean_seconds": 0.17331554100383073
+    },
+    {
+      "profile": "medium_coalesce",
+      "eligible": true,
+      "exclusion_reason": null,
+      "median_seconds_by_distribution": {
+        "single_hot": 0.14267450000625104
+      },
+      "geometric_mean_seconds": 0.142674500006251
+    },
+    {
+      "profile": "medium_no_coalesce",
+      "eligible": true,
+      "exclusion_reason": null,
+      "median_seconds_by_distribution": {
+        "single_hot": 0.17661762502393685
+      },
+      "geometric_mean_seconds": 0.17661762502393685
+    }
+  ],
+  "criterion": "Lowest equal-weight geometric mean of validation workload median runtimes",
+  "tie_break": "Predeclared candidate order; no held-out test timings used",
+  "selected_settings": {
+    "spark.sql.adaptive.enabled": "true",
+    "spark.sql.adaptive.skewJoin.enabled": "true",
+    "spark.sql.adaptive.skewJoin.skewedPartitionFactor": "5.0",
+    "spark.sql.adaptive.skewJoin.skewedPartitionThresholdInBytes": "268435456b",
+    "spark.sql.adaptive.advisoryPartitionSizeInBytes": "67108864b",
+    "spark.sql.adaptive.coalescePartitions.enabled": "true",
+    "spark.sql.adaptive.coalescePartitions.parallelismFirst": "true",
+    "spark.sql.adaptive.coalescePartitions.minPartitionSize": "1048576b",
+    "spark.sql.adaptive.forceOptimizeSkewedJoin": "false",
+    "spark.sql.adaptive.maxShuffledHashJoinLocalMapThreshold": "0",
+    "spark.sql.autoBroadcastJoinThreshold": "-1",
+    "spark.sql.adaptive.autoBroadcastJoinThreshold": "-1"
+  },
+  "validation_seed": 1729,
+  "test_seed": 42,
+  "frozen_at_utc": "2026-10-28T01:24:44.200681+00:00"
+}

@@ -1,0 +1,68 @@
+{
+  "selected_candidate": "small_no_coalesce",
+  "scores": [
+    {
+      "candidate": "defaults_coalesce",
+      "eligible": true,
+      "medians": {
+        "aqe_tuning_20000_1729_single_hot_2_2_4_0.1_2000.0_8_32": 0.08648374996846542
+      },
+      "geometric_mean_seconds": 0.0864837499684654
+    },
+    {
+      "candidate": "defaults_no_coalesce",
+      "eligible": true,
+      "medians": {
+        "aqe_tuning_20000_1729_single_hot_2_2_4_0.1_2000.0_8_32": 0.08770483400439844
+      },
+      "geometric_mean_seconds": 0.08770483400439842
+    },
+    {
+      "candidate": "small_coalesce",
+      "eligible": true,
+      "medians": {
+        "aqe_tuning_20000_1729_single_hot_2_2_4_0.1_2000.0_8_32": 0.09254566603340209
+      },
+      "geometric_mean_seconds": 0.09254566603340207
+    },
+    {
+      "candidate": "small_no_coalesce",
+      "eligible": true,
+      "medians": {
+        "aqe_tuning_20000_1729_single_hot_2_2_4_0.1_2000.0_8_32": 0.08358924998901784
+      },
+      "geometric_mean_seconds": 0.08358924998901786
+    },
+    {
+      "candidate": "medium_coalesce",
+      "eligible": true,
+      "medians": {
+        "aqe_tuning_20000_1729_single_hot_2_2_4_0.1_2000.0_8_32": 0.09443224995629862
+      },
+      "geometric_mean_seconds": 0.09443224995629863
+    },
+    {
+      "candidate": "medium_no_coalesce",
+      "eligible": true,
+      "medians": {
+        "aqe_tuning_20000_1729_single_hot_2_2_4_0.1_2000.0_8_32": 0.09937445900868624
+      },
+      "geometric_mean_seconds": 0.09937445900868623
+    }
+  ],
+  "criterion": "Equal-weight geometric mean of validation case medians; declared-order tie break",
+  "selected_settings": {
+    "spark.sql.adaptive.enabled": "true",
+    "spark.sql.adaptive.skewJoin.enabled": "true",
+    "spark.sql.adaptive.skewJoin.skewedPartitionFactor": "2",
+    "spark.sql.adaptive.skewJoin.skewedPartitionThresholdInBytes": "2097152",
+    "spark.sql.adaptive.advisoryPartitionSizeInBytes": "1048576",
+    "spark.sql.adaptive.coalescePartitions.enabled": "false",
+    "spark.sql.adaptive.coalescePartitions.parallelismFirst": "false",
+    "spark.sql.adaptive.coalescePartitions.minPartitionSize": "1048576b",
+    "spark.sql.adaptive.forceOptimizeSkewedJoin": "false",
+    "spark.sql.adaptive.maxShuffledHashJoinLocalMapThreshold": "0",
+    "spark.sql.autoBroadcastJoinThreshold": "-1",
+    "spark.sql.adaptive.autoBroadcastJoinThreshold": "-1"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "single_hot": {
+    "rows": 1000,
+    "distinct_keys": 99,
+    "max_key_rows": 400,
+    "key_zero_rows": 400,
+    "null_key_rows": 0,
+    "hot_fraction": 0.4
+  }
+}

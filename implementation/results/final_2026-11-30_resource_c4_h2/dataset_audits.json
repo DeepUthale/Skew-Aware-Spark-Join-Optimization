@@ -1,0 +1,28 @@
+{
+  "n3000000_seed42_single_hot": {
+    "rows": 3000000,
+    "distinct_keys": 5000,
+    "max_key_rows": 1200000,
+    "key_zero_rows": 1200000,
+    "null_key_rows": 0,
+    "hot_fraction": 0.4,
+    "seed": 42,
+    "distribution": "single_hot",
+    "input_path": "/Users/deep/Documents/Codex/2026-09-15/1-skew-aware-distributed-joins-shuffles/implementation/results/final_2026-11-30_main/input/n3000000_seed42_single_hot",
+    "order_scan_partitions": 32,
+    "customer_scan_partitions": 16
+  },
+  "n3000000_seed42_finite_zipf": {
+    "rows": 3000000,
+    "distinct_keys": 5000,
+    "max_key_rows": 641772,
+    "key_zero_rows": 641772,
+    "null_key_rows": 0,
+    "hot_fraction": 0.213924,
+    "seed": 42,
+    "distribution": "finite_zipf",
+    "input_path": "/Users/deep/Documents/Codex/2026-09-15/1-skew-aware-distributed-joins-shuffles/implementation/results/final_2026-11-30_main/input/n3000000_seed42_finite_zipf",
+    "order_scan_partitions": 32,
+    "customer_scan_partitions": 16
+  }
+}

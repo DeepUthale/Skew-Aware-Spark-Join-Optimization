@@ -1,0 +1,44 @@
+FIVE-MINUTE PRESENTATION SCRIPT
+One presenter. Read at about 125 words per minute, with brief pauses.
+Timings are rehearsal targets. Do not read slide titles or timing labels aloud.
+
+SLIDE 1: Skew-Aware Join Optimization in Apache Spark
+0:00 to 1:40
+
+Hello everyone. Our project is Skew-Aware Join Optimization in Apache Spark. We investigated whether identifying frequently occurring keys before a join can improve its performance.
+
+A join combines two tables using a common value, such as customer ID. During a shuffle, Spark brings rows with matching keys together. Suppose one customer has forty percent of all orders. Those rows can concentrate in one partition, leaving one task with much more work. The entire stage then waits for that task.
+
+Spark already provides Adaptive Query Execution, or A Q E, to handle skew during execution. Our question was whether detecting hot keys earlier and splitting their work could improve the total runtime compared with tuned A Q E.
+
+The diagram shows our method. We sample the orders and estimate each key's frequency. We identify keys above a load target and choose a separate split count for each, within a replication budget.
+
+We then use salting. Each order receives one temporary group number. We copy the matching customer row for each group and join using customer ID plus that number. This preserves the output while allowing a hot key to use multiple groups. Sampling and copying also take time, so their costs are part of our evaluation.
+
+SLIDE 2: All four local deliverables are complete
+1:40 to 3:05
+
+We completed four deliverables within our local study.
+
+First, we built the sampling and allocation module. It detects hot keys and decides how many splits each key receives while limiting extra customer copies.
+
+Second, we implemented the salted Spark join and checked its correctness. All one hundred twenty exact-result checks passed. These compare complete rows and their duplicate counts. Our automated test suite also passed all one hundred eighty tests.
+
+Third, we built a fair benchmark. Following the proposal feedback, we tuned the A Q E baseline using separate validation data and checked that the controlled methods used the same main join strategy: sort-merge joins. We recorded broadcast cases separately and excluded them from the salting comparison.
+
+Fourth, we completed the evaluation. We tested uniform, single-hot-key and Zipf workloads, from two hundred fifty thousand to three million orders, with repeated timings and multiple dataset seeds. We also varied sampling rates, policy settings and local resources. The saved configurations, query plans and logs make the study reproducible.
+
+SLIDE 3: A reusable join module with a controlled benchmark
+3:05 to 5:00
+
+Our contribution is the complete connection between early key detection, budgeted splitting and a controlled Spark evaluation. Fixed salting uses one factor for detected hot keys. Our policy chooses a separate factor for each key. Sampling and salting are established techniques, so we describe our contribution as implementation and evaluation.
+
+The results show that the method works correctly. Hot-key detection achieved one hundred percent precision and recall across the one hundred twenty skewed sampling profiles we tested. That is an observed result for these datasets, not a guarantee for every workload.
+
+However, adaptive salting did not improve total runtime over tuned A Q E in any of the twenty-seven primary comparisons by dataset seed. For example, with one million orders and a forty-percent hot key, tuned A Q E took about zero point four seconds, while our method took about zero point six seconds. That is approximately fifty percent longer.
+
+In these workloads, any benefit from splitting did not cover the added preparation and execution costs. Our timings include that preparation and consuming the complete output.
+
+The experiments ran on one machine. Also, the selected A Q E settings did not trigger skew splitting in the primary tests, which limits comparison with that specific feature.
+
+We completed a correct, reproducible module and benchmark. The study establishes that early splitting needs to justify its overhead, and identifies a setting where it does not. Thank you.

@@ -1,0 +1,63 @@
+{
+  "started_utc": "2026-12-01T03:28:27.812990+00:00",
+  "scope": "Single-machine sampling accuracy and logical policy response; no join runtime comparison",
+  "data": "Deterministic generated orders, scattered by order_id to Parquet before measurement",
+  "accuracy": "Exact counts for every observed key; unsampled keys have estimate zero",
+  "hot_threshold": "Strict greater-than target_rows, matching the implementation",
+  "undefined_metrics": "Precision is null with no predicted positives; recall is null with no actual positives",
+  "correctness": "One full-fraction profiler audit per dataset must equal exact counts and total rows",
+  "timing": "Profile seconds are diagnostic only, not a controlled comparison of sampling speeds",
+  "policy": "Full target/cap/budget grid on every sample; exact-count comparator is the same heuristic",
+  "load": "Counts divided by fanout assume even logical splitting; no physical partition or task prediction",
+  "expected_profiles": 180,
+  "expected_policy_rows": 6480,
+  "config": {
+    "output": "results/final_2026-11-30_sampling",
+    "rows": 1000000,
+    "keys": 5000,
+    "cores": 2,
+    "partitions": 16,
+    "scan_partition_bytes": 4194304,
+    "dataset_seeds": [
+      42,
+      314,
+      2026
+    ],
+    "sample_seeds": [
+      11,
+      29,
+      47,
+      83,
+      131
+    ],
+    "fractions": [
+      0.01,
+      0.05,
+      0.1,
+      0.2
+    ],
+    "target_rows": 100000,
+    "target_grid": [
+      50000,
+      100000,
+      200000
+    ],
+    "split_grid": [
+      2,
+      4,
+      8
+    ],
+    "budget_grid": [
+      0,
+      4,
+      16,
+      32
+    ],
+    "hot_fraction": 0.4,
+    "distributions": [
+      "uniform",
+      "single_hot",
+      "finite_zipf"
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "tuning/single_hot": {
+    "rows": 20000,
+    "distinct_keys": 200,
+    "max_key_rows": 8000,
+    "key_zero_rows": 8000,
+    "null_key_rows": 0,
+    "hot_fraction": 0.4,
+    "seed": 1729,
+    "order_scan_partitions": 16,
+    "customer_scan_partitions": 16
+  },
+  "test/single_hot": {
+    "rows": 20000,
+    "distinct_keys": 200,
+    "max_key_rows": 8000,
+    "key_zero_rows": 8000,
+    "null_key_rows": 0,
+    "hot_fraction": 0.4,
+    "seed": 42,
+    "order_scan_partitions": 16,
+    "customer_scan_partitions": 16
+  }
+}

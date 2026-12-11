@@ -1,0 +1,211 @@
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/10/27 21:26:02 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Generating tuning/uniform: 1,000,000 rows; seed 1729
+[Stage 0:===================================>                     (10 + 2) / 16][Stage 2:===================================>                     (10 + 2) / 16]                                                                                tuning uniform     small_no_coalesce      warmup  0.735s sort_merge->sort_merge skew_split=False eligible=True
+tuning uniform     small_coalesce         warmup  0.563s sort_merge->sort_merge skew_split=False eligible=True
+tuning uniform     medium_no_coalesce     warmup  0.420s sort_merge->sort_merge skew_split=False eligible=True
+tuning uniform     medium_coalesce        warmup  0.414s sort_merge->sort_merge skew_split=False eligible=True
+tuning uniform     defaults_no_coalesce   warmup  0.409s sort_merge->sort_merge skew_split=False eligible=True
+tuning uniform     defaults_coalesce      warmup  0.405s sort_merge->sort_merge skew_split=False eligible=True
+tuning uniform     defaults_coalesce      trial 1 0.403s sort_merge->sort_merge skew_split=False eligible=True
+tuning uniform     medium_coalesce        trial 1 0.398s sort_merge->sort_merge skew_split=False eligible=True
+tuning uniform     medium_no_coalesce     trial 1 0.403s sort_merge->sort_merge skew_split=False eligible=True
+tuning uniform     small_coalesce         trial 1 0.404s sort_merge->sort_merge skew_split=False eligible=True
+tuning uniform     defaults_no_coalesce   trial 1 0.394s sort_merge->sort_merge skew_split=False eligible=True
+tuning uniform     small_no_coalesce      trial 1 0.397s sort_merge->sort_merge skew_split=False eligible=True
+tuning uniform     small_no_coalesce      trial 2 0.386s sort_merge->sort_merge skew_split=False eligible=True
+tuning uniform     defaults_coalesce      trial 2 0.400s sort_merge->sort_merge skew_split=False eligible=True
+tuning uniform     small_coalesce         trial 2 0.399s sort_merge->sort_merge skew_split=False eligible=True
+tuning uniform     medium_no_coalesce     trial 2 0.382s sort_merge->sort_merge skew_split=False eligible=True
+tuning uniform     defaults_no_coalesce   trial 2 0.393s sort_merge->sort_merge skew_split=False eligible=True
+tuning uniform     medium_coalesce        trial 2 0.388s sort_merge->sort_merge skew_split=False eligible=True
+tuning uniform     defaults_no_coalesce   trial 3 0.388s sort_merge->sort_merge skew_split=False eligible=True
+tuning uniform     medium_coalesce        trial 3 0.396s sort_merge->sort_merge skew_split=False eligible=True
+tuning uniform     defaults_coalesce      trial 3 0.394s sort_merge->sort_merge skew_split=False eligible=True
+tuning uniform     small_coalesce         trial 3 0.387s sort_merge->sort_merge skew_split=False eligible=True
+tuning uniform     medium_no_coalesce     trial 3 0.383s sort_merge->sort_merge skew_split=False eligible=True
+tuning uniform     small_no_coalesce      trial 3 0.380s sort_merge->sort_merge skew_split=False eligible=True
+tuning uniform     medium_no_coalesce     trial 4 0.387s sort_merge->sort_merge skew_split=False eligible=True
+tuning uniform     defaults_no_coalesce   trial 4 0.374s sort_merge->sort_merge skew_split=False eligible=True
+tuning uniform     defaults_coalesce      trial 4 0.392s sort_merge->sort_merge skew_split=False eligible=True
+tuning uniform     medium_coalesce        trial 4 0.377s sort_merge->sort_merge skew_split=False eligible=True
+tuning uniform     small_coalesce         trial 4 0.378s sort_merge->sort_merge skew_split=False eligible=True
+tuning uniform     small_no_coalesce      trial 4 0.391s sort_merge->sort_merge skew_split=False eligible=True
+tuning uniform     defaults_no_coalesce   trial 5 0.385s sort_merge->sort_merge skew_split=False eligible=True
+tuning uniform     medium_coalesce        trial 5 0.385s sort_merge->sort_merge skew_split=False eligible=True
+tuning uniform     medium_no_coalesce     trial 5 0.395s sort_merge->sort_merge skew_split=False eligible=True
+tuning uniform     small_coalesce         trial 5 0.400s sort_merge->sort_merge skew_split=False eligible=True
+tuning uniform     small_no_coalesce      trial 5 0.397s sort_merge->sort_merge skew_split=False eligible=True
+tuning uniform     defaults_coalesce      trial 5 0.404s sort_merge->sort_merge skew_split=False eligible=True
+Generating tuning/single_hot: 1,000,000 rows; seed 1729
+tuning single_hot  small_no_coalesce      warmup  0.407s sort_merge->sort_merge skew_split=True eligible=True
+tuning single_hot  small_coalesce         warmup  0.391s sort_merge->sort_merge skew_split=True eligible=True
+tuning single_hot  medium_coalesce        warmup  0.459s sort_merge->sort_merge skew_split=True eligible=True
+tuning single_hot  medium_no_coalesce     warmup  0.380s sort_merge->sort_merge skew_split=True eligible=True
+tuning single_hot  defaults_no_coalesce   warmup  0.400s sort_merge->sort_merge skew_split=False eligible=True
+tuning single_hot  defaults_coalesce      warmup  0.381s sort_merge->sort_merge skew_split=False eligible=True
+tuning single_hot  small_no_coalesce      trial 1 0.407s sort_merge->sort_merge skew_split=True eligible=True
+tuning single_hot  small_coalesce         trial 1 0.400s sort_merge->sort_merge skew_split=True eligible=True
+tuning single_hot  defaults_no_coalesce   trial 1 0.404s sort_merge->sort_merge skew_split=False eligible=True
+tuning single_hot  defaults_coalesce      trial 1 0.380s sort_merge->sort_merge skew_split=False eligible=True
+tuning single_hot  medium_no_coalesce     trial 1 0.406s sort_merge->sort_merge skew_split=True eligible=True
+tuning single_hot  medium_coalesce        trial 1 0.376s sort_merge->sort_merge skew_split=True eligible=True
+tuning single_hot  medium_coalesce        trial 2 0.402s sort_merge->sort_merge skew_split=True eligible=True
+tuning single_hot  defaults_coalesce      trial 2 0.374s sort_merge->sort_merge skew_split=False eligible=True
+tuning single_hot  defaults_no_coalesce   trial 2 0.400s sort_merge->sort_merge skew_split=False eligible=True
+tuning single_hot  medium_no_coalesce     trial 2 0.380s sort_merge->sort_merge skew_split=True eligible=True
+tuning single_hot  small_coalesce         trial 2 0.404s sort_merge->sort_merge skew_split=True eligible=True
+tuning single_hot  small_no_coalesce      trial 2 0.415s sort_merge->sort_merge skew_split=True eligible=True
+tuning single_hot  medium_coalesce        trial 3 0.384s sort_merge->sort_merge skew_split=True eligible=True
+tuning single_hot  small_coalesce         trial 3 0.414s sort_merge->sort_merge skew_split=True eligible=True
+tuning single_hot  small_no_coalesce      trial 3 0.403s sort_merge->sort_merge skew_split=True eligible=True
+tuning single_hot  defaults_coalesce      trial 3 0.370s sort_merge->sort_merge skew_split=False eligible=True
+tuning single_hot  medium_no_coalesce     trial 3 0.415s sort_merge->sort_merge skew_split=True eligible=True
+tuning single_hot  defaults_no_coalesce   trial 3 0.393s sort_merge->sort_merge skew_split=False eligible=True
+tuning single_hot  medium_no_coalesce     trial 4 0.390s sort_merge->sort_merge skew_split=True eligible=True
+tuning single_hot  defaults_coalesce      trial 4 0.365s sort_merge->sort_merge skew_split=False eligible=True
+tuning single_hot  defaults_no_coalesce   trial 4 0.389s sort_merge->sort_merge skew_split=False eligible=True
+tuning single_hot  medium_coalesce        trial 4 0.368s sort_merge->sort_merge skew_split=True eligible=True
+tuning single_hot  small_coalesce         trial 4 0.443s sort_merge->sort_merge skew_split=True eligible=True
+tuning single_hot  small_no_coalesce      trial 4 0.390s sort_merge->sort_merge skew_split=True eligible=True
+tuning single_hot  medium_no_coalesce     trial 5 0.378s sort_merge->sort_merge skew_split=True eligible=True
+tuning single_hot  small_coalesce         trial 5 0.388s sort_merge->sort_merge skew_split=True eligible=True
+tuning single_hot  small_no_coalesce      trial 5 0.408s sort_merge->sort_merge skew_split=True eligible=True
+tuning single_hot  defaults_no_coalesce   trial 5 0.385s sort_merge->sort_merge skew_split=False eligible=True
+tuning single_hot  medium_coalesce        trial 5 0.356s sort_merge->sort_merge skew_split=True eligible=True
+tuning single_hot  defaults_coalesce      trial 5 0.358s sort_merge->sort_merge skew_split=False eligible=True
+Generating tuning/finite_zipf: 1,000,000 rows; seed 1729
+[Stage 690:=======>                                                (2 + 2) / 16][Stage 690:=====================>                                  (6 + 2) / 16][Stage 690:==================================>                    (10 + 2) / 16][Stage 690:================================================>      (14 + 2) / 16]                                                                                tuning finite_zipf medium_no_coalesce     warmup  0.394s sort_merge->sort_merge skew_split=True eligible=True
+tuning finite_zipf small_no_coalesce      warmup  0.402s sort_merge->sort_merge skew_split=True eligible=True
+tuning finite_zipf defaults_no_coalesce   warmup  0.403s sort_merge->sort_merge skew_split=False eligible=True
+tuning finite_zipf medium_coalesce        warmup  0.390s sort_merge->sort_merge skew_split=True eligible=True
+tuning finite_zipf defaults_coalesce      warmup  0.359s sort_merge->sort_merge skew_split=False eligible=True
+tuning finite_zipf small_coalesce         warmup  0.399s sort_merge->sort_merge skew_split=True eligible=True
+tuning finite_zipf small_no_coalesce      trial 1 0.384s sort_merge->sort_merge skew_split=True eligible=True
+tuning finite_zipf defaults_no_coalesce   trial 1 0.390s sort_merge->sort_merge skew_split=False eligible=True
+tuning finite_zipf defaults_coalesce      trial 1 0.358s sort_merge->sort_merge skew_split=False eligible=True
+tuning finite_zipf medium_coalesce        trial 1 0.383s sort_merge->sort_merge skew_split=True eligible=True
+tuning finite_zipf small_coalesce         trial 1 0.385s sort_merge->sort_merge skew_split=True eligible=True
+tuning finite_zipf medium_no_coalesce     trial 1 0.387s sort_merge->sort_merge skew_split=True eligible=True
+tuning finite_zipf small_coalesce         trial 2 0.400s sort_merge->sort_merge skew_split=True eligible=True
+tuning finite_zipf small_no_coalesce      trial 2 0.419s sort_merge->sort_merge skew_split=True eligible=True
+tuning finite_zipf medium_no_coalesce     trial 2 0.383s sort_merge->sort_merge skew_split=True eligible=True
+tuning finite_zipf medium_coalesce        trial 2 0.374s sort_merge->sort_merge skew_split=True eligible=True
+tuning finite_zipf defaults_coalesce      trial 2 0.362s sort_merge->sort_merge skew_split=False eligible=True
+tuning finite_zipf defaults_no_coalesce   trial 2 0.392s sort_merge->sort_merge skew_split=False eligible=True
+tuning finite_zipf medium_no_coalesce     trial 3 0.422s sort_merge->sort_merge skew_split=True eligible=True
+tuning finite_zipf defaults_coalesce      trial 3 0.364s sort_merge->sort_merge skew_split=False eligible=True
+tuning finite_zipf small_coalesce         trial 3 0.399s sort_merge->sort_merge skew_split=True eligible=True
+tuning finite_zipf small_no_coalesce      trial 3 0.406s sort_merge->sort_merge skew_split=True eligible=True
+tuning finite_zipf medium_coalesce        trial 3 0.397s sort_merge->sort_merge skew_split=True eligible=True
+tuning finite_zipf defaults_no_coalesce   trial 3 0.395s sort_merge->sort_merge skew_split=False eligible=True
+tuning finite_zipf small_coalesce         trial 4 0.398s sort_merge->sort_merge skew_split=True eligible=True
+tuning finite_zipf medium_coalesce        trial 4 0.381s sort_merge->sort_merge skew_split=True eligible=True
+tuning finite_zipf medium_no_coalesce     trial 4 0.384s sort_merge->sort_merge skew_split=True eligible=True
+tuning finite_zipf defaults_coalesce      trial 4 0.358s sort_merge->sort_merge skew_split=False eligible=True
+tuning finite_zipf defaults_no_coalesce   trial 4 0.385s sort_merge->sort_merge skew_split=False eligible=True
+tuning finite_zipf small_no_coalesce      trial 4 0.414s sort_merge->sort_merge skew_split=True eligible=True
+tuning finite_zipf defaults_no_coalesce   trial 5 0.415s sort_merge->sort_merge skew_split=False eligible=True
+tuning finite_zipf medium_coalesce        trial 5 0.392s sort_merge->sort_merge skew_split=True eligible=True
+tuning finite_zipf small_coalesce         trial 5 0.398s sort_merge->sort_merge skew_split=True eligible=True
+tuning finite_zipf defaults_coalesce      trial 5 0.368s sort_merge->sort_merge skew_split=False eligible=True
+tuning finite_zipf medium_no_coalesce     trial 5 0.388s sort_merge->sort_merge skew_split=True eligible=True
+tuning finite_zipf small_no_coalesce      trial 5 0.415s sort_merge->sort_merge skew_split=True eligible=True
+Frozen validation winner: defaults_coalesce
+Generating test/uniform: 1,000,000 rows; seed 42
+test   uniform     adaptive               warmup  0.561s sort_merge->sort_merge skew_split=False eligible=True
+test   uniform     aqe_default            warmup  0.220s broadcast_hash->broadcast_hash skew_split=False eligible=False
+test   uniform     fixed                  warmup  0.506s sort_merge->sort_merge skew_split=False eligible=True
+test   uniform     aqe                    warmup  0.395s sort_merge->sort_merge skew_split=False eligible=True
+test   uniform     ordinary               warmup  0.415s sort_merge->sort_merge skew_split=False eligible=True
+test   uniform     aqe                    trial 1 0.396s sort_merge->sort_merge skew_split=False eligible=True
+test   uniform     fixed                  trial 1 0.485s sort_merge->sort_merge skew_split=False eligible=True
+test   uniform     ordinary               trial 1 0.387s sort_merge->sort_merge skew_split=False eligible=True
+test   uniform     adaptive               trial 1 0.487s sort_merge->sort_merge skew_split=False eligible=True
+test   uniform     aqe_default            trial 1 0.145s broadcast_hash->broadcast_hash skew_split=False eligible=False
+test   uniform     aqe                    trial 2 0.405s sort_merge->sort_merge skew_split=False eligible=True
+test   uniform     adaptive               trial 2 0.516s sort_merge->sort_merge skew_split=False eligible=True
+test   uniform     aqe_default            trial 2 0.141s broadcast_hash->broadcast_hash skew_split=False eligible=False
+test   uniform     ordinary               trial 2 0.406s sort_merge->sort_merge skew_split=False eligible=True
+test   uniform     fixed                  trial 2 0.489s sort_merge->sort_merge skew_split=False eligible=True
+test   uniform     aqe_default            trial 3 0.133s broadcast_hash->broadcast_hash skew_split=False eligible=False
+test   uniform     aqe                    trial 3 0.396s sort_merge->sort_merge skew_split=False eligible=True
+test   uniform     adaptive               trial 3 0.503s sort_merge->sort_merge skew_split=False eligible=True
+test   uniform     ordinary               trial 3 0.388s sort_merge->sort_merge skew_split=False eligible=True
+test   uniform     fixed                  trial 3 0.491s sort_merge->sort_merge skew_split=False eligible=True
+test   uniform     aqe_default            trial 4 0.134s broadcast_hash->broadcast_hash skew_split=False eligible=False
+test   uniform     adaptive               trial 4 0.506s sort_merge->sort_merge skew_split=False eligible=True
+test   uniform     fixed                  trial 4 0.472s sort_merge->sort_merge skew_split=False eligible=True
+test   uniform     aqe                    trial 4 0.392s sort_merge->sort_merge skew_split=False eligible=True
+test   uniform     ordinary               trial 4 0.385s sort_merge->sort_merge skew_split=False eligible=True
+test   uniform     ordinary               trial 5 0.377s sort_merge->sort_merge skew_split=False eligible=True
+test   uniform     aqe_default            trial 5 0.129s broadcast_hash->broadcast_hash skew_split=False eligible=False
+test   uniform     aqe                    trial 5 0.399s sort_merge->sort_merge skew_split=False eligible=True
+test   uniform     fixed                  trial 5 0.504s sort_merge->sort_merge skew_split=False eligible=True
+test   uniform     adaptive               trial 5 0.472s sort_merge->sort_merge skew_split=False eligible=True
+[Stage 1306:>                                                       (0 + 2) / 2]                                                                                [Stage 1320:>                                                       (0 + 2) / 2]                                                                                [Stage 1334:>                                                       (0 + 2) / 2]                                                                                [Stage 1348:>                                                       (0 + 2) / 2]                                                                                Generating test/single_hot: 1,000,000 rows; seed 42
+test   single_hot  aqe_default            warmup  0.213s broadcast_hash->broadcast_hash skew_split=False eligible=False
+test   single_hot  ordinary               warmup  0.502s sort_merge->sort_merge skew_split=False eligible=True
+test   single_hot  fixed                  warmup  1.249s sort_merge->sort_merge skew_split=False eligible=True
+test   single_hot  aqe                    warmup  0.395s sort_merge->sort_merge skew_split=False eligible=True
+test   single_hot  adaptive               warmup  0.622s sort_merge->sort_merge skew_split=False eligible=True
+test   single_hot  aqe_default            trial 1 0.149s broadcast_hash->broadcast_hash skew_split=False eligible=False
+test   single_hot  ordinary               trial 1 0.444s sort_merge->sort_merge skew_split=False eligible=True
+test   single_hot  fixed                  trial 1 0.568s sort_merge->sort_merge skew_split=False eligible=True
+test   single_hot  aqe                    trial 1 0.376s sort_merge->sort_merge skew_split=False eligible=True
+test   single_hot  adaptive               trial 1 0.601s sort_merge->sort_merge skew_split=False eligible=True
+test   single_hot  aqe_default            trial 2 0.128s broadcast_hash->broadcast_hash skew_split=False eligible=False
+test   single_hot  adaptive               trial 2 0.613s sort_merge->sort_merge skew_split=False eligible=True
+test   single_hot  ordinary               trial 2 0.411s sort_merge->sort_merge skew_split=False eligible=True
+test   single_hot  aqe                    trial 2 0.375s sort_merge->sort_merge skew_split=False eligible=True
+test   single_hot  fixed                  trial 2 0.556s sort_merge->sort_merge skew_split=False eligible=True
+test   single_hot  adaptive               trial 3 0.610s sort_merge->sort_merge skew_split=False eligible=True
+test   single_hot  aqe                    trial 3 0.366s sort_merge->sort_merge skew_split=False eligible=True
+test   single_hot  aqe_default            trial 3 0.135s broadcast_hash->broadcast_hash skew_split=False eligible=False
+test   single_hot  ordinary               trial 3 0.404s sort_merge->sort_merge skew_split=False eligible=True
+test   single_hot  fixed                  trial 3 0.554s sort_merge->sort_merge skew_split=False eligible=True
+test   single_hot  adaptive               trial 4 0.604s sort_merge->sort_merge skew_split=False eligible=True
+test   single_hot  fixed                  trial 4 0.549s sort_merge->sort_merge skew_split=False eligible=True
+test   single_hot  ordinary               trial 4 0.422s sort_merge->sort_merge skew_split=False eligible=True
+test   single_hot  aqe                    trial 4 0.368s sort_merge->sort_merge skew_split=False eligible=True
+test   single_hot  aqe_default            trial 4 0.130s broadcast_hash->broadcast_hash skew_split=False eligible=False
+test   single_hot  aqe_default            trial 5 0.126s broadcast_hash->broadcast_hash skew_split=False eligible=False
+test   single_hot  fixed                  trial 5 0.586s sort_merge->sort_merge skew_split=False eligible=True
+test   single_hot  ordinary               trial 5 0.394s sort_merge->sort_merge skew_split=False eligible=True
+test   single_hot  adaptive               trial 5 0.564s sort_merge->sort_merge skew_split=False eligible=True
+test   single_hot  aqe                    trial 5 0.363s sort_merge->sort_merge skew_split=False eligible=True
+[Stage 1646:>                                                       (0 + 2) / 2][Stage 1646:============================>                           (1 + 1) / 2]                                                                                [Stage 1669:>                                                       (0 + 2) / 2][Stage 1669:============================>                           (1 + 1) / 2]                                                                                [Stage 1692:>                                                       (0 + 2) / 2][Stage 1692:============================>                           (1 + 1) / 2]                                                                                [Stage 1715:>                                                       (0 + 2) / 2]                                                                                Generating test/finite_zipf: 1,000,000 rows; seed 42
+[Stage 1729:===========================>                           (8 + 2) / 16][Stage 1729:========================================>             (12 + 2) / 16]                                                                                test   finite_zipf aqe                    warmup  0.408s sort_merge->sort_merge skew_split=False eligible=True
+test   finite_zipf ordinary               warmup  0.425s sort_merge->sort_merge skew_split=False eligible=True
+test   finite_zipf fixed                  warmup  0.824s sort_merge->sort_merge skew_split=False eligible=True
+test   finite_zipf aqe_default            warmup  0.189s broadcast_hash->broadcast_hash skew_split=False eligible=False
+test   finite_zipf adaptive               warmup  0.600s sort_merge->sort_merge skew_split=False eligible=True
+test   finite_zipf adaptive               trial 1 0.597s sort_merge->sort_merge skew_split=False eligible=True
+test   finite_zipf aqe_default            trial 1 0.122s broadcast_hash->broadcast_hash skew_split=False eligible=False
+test   finite_zipf fixed                  trial 1 0.566s sort_merge->sort_merge skew_split=False eligible=True
+test   finite_zipf aqe                    trial 1 0.383s sort_merge->sort_merge skew_split=False eligible=True
+test   finite_zipf ordinary               trial 1 0.402s sort_merge->sort_merge skew_split=False eligible=True
+test   finite_zipf aqe_default            trial 2 0.122s broadcast_hash->broadcast_hash skew_split=False eligible=False
+test   finite_zipf ordinary               trial 2 0.406s sort_merge->sort_merge skew_split=False eligible=True
+test   finite_zipf adaptive               trial 2 0.605s sort_merge->sort_merge skew_split=False eligible=True
+test   finite_zipf aqe                    trial 2 0.402s sort_merge->sort_merge skew_split=False eligible=True
+test   finite_zipf fixed                  trial 2 0.566s sort_merge->sort_merge skew_split=False eligible=True
+test   finite_zipf adaptive               trial 3 0.589s sort_merge->sort_merge skew_split=False eligible=True
+test   finite_zipf aqe_default            trial 3 0.127s broadcast_hash->broadcast_hash skew_split=False eligible=False
+test   finite_zipf ordinary               trial 3 0.408s sort_merge->sort_merge skew_split=False eligible=True
+test   finite_zipf fixed                  trial 3 0.547s sort_merge->sort_merge skew_split=False eligible=True
+test   finite_zipf aqe                    trial 3 0.360s sort_merge->sort_merge skew_split=False eligible=True
+test   finite_zipf ordinary               trial 4 0.415s sort_merge->sort_merge skew_split=False eligible=True
+test   finite_zipf adaptive               trial 4 0.585s sort_merge->sort_merge skew_split=False eligible=True
+test   finite_zipf fixed                  trial 4 0.559s sort_merge->sort_merge skew_split=False eligible=True
+test   finite_zipf aqe_default            trial 4 0.131s broadcast_hash->broadcast_hash skew_split=False eligible=False
+test   finite_zipf aqe                    trial 4 0.364s sort_merge->sort_merge skew_split=False eligible=True
+test   finite_zipf aqe                    trial 5 0.373s sort_merge->sort_merge skew_split=False eligible=True
+test   finite_zipf fixed                  trial 5 0.563s sort_merge->sort_merge skew_split=False eligible=True
+test   finite_zipf aqe_default            trial 5 0.147s broadcast_hash->broadcast_hash skew_split=False eligible=False
+test   finite_zipf ordinary               trial 5 0.394s sort_merge->sort_merge skew_split=False eligible=True
+test   finite_zipf adaptive               trial 5 0.598s sort_merge->sort_merge skew_split=False eligible=True
+[Stage 2017:>                                                       (0 + 2) / 2][Stage 2017:============================>                           (1 + 1) / 2]                                                                                [Stage 2040:>                                                       (0 + 2) / 2][Stage 2040:============================>                           (1 + 1) / 2]                                                                                [Stage 2063:>                                                       (0 + 2) / 2]                                                                                [Stage 2086:>                                                       (0 + 2) / 2][Stage 2086:============================>                           (1 + 1) / 2]                                                                                /Users/deep/Documents/Codex/2026-09-15/1-skew-aware-distributed-joins-shuffles/implementation/skewjoin/benchmark.py:229: RuntimeWarning: Ignored 1364 task-end events without a grouped stage owner; these may be ungrouped validation tasks or incomplete logs.
+  metrics=parse_event_logs(out/'event_logs');write_json(out/'event_metrics.json',metrics)
+Complete evidence: /Users/deep/Documents/Codex/2026-09-15/1-skew-aware-distributed-joins-shuffles/implementation/results/aqe_tuned_2026-10-27

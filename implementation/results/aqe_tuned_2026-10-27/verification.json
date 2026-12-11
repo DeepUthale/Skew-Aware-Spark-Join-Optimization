@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "groups": 198,
+  "validation_measured": 90,
+  "test_measured": 75,
+  "test_matched": 60,
+  "test_broadcast_excluded": 15,
+  "task_count": 10808,
+  "grouped_task_count": 9444,
+  "ungrouped_task_count": 1364,
+  "jobs": 978,
+  "failed_tasks": 0,
+  "orphan_tasks": 0,
+  "source_hashes_match": true,
+  "validation_only_selection": true,
+  "identical_aqe_and_salting_settings": true,
+  "exact_checks_passed": 6
+}

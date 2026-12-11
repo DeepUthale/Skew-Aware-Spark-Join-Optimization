@@ -1,0 +1,83 @@
+[
+  {
+    "dataset_id": "uniform__seed_42",
+    "distribution": "uniform",
+    "dataset_seed": 42,
+    "rows": 1000000,
+    "distinct_keys": 5000,
+    "scan_partitions": 16,
+    "full_sample_matches_truth": true
+  },
+  {
+    "dataset_id": "single_hot__seed_42",
+    "distribution": "single_hot",
+    "dataset_seed": 42,
+    "rows": 1000000,
+    "distinct_keys": 5000,
+    "scan_partitions": 16,
+    "full_sample_matches_truth": true
+  },
+  {
+    "dataset_id": "finite_zipf__seed_42",
+    "distribution": "finite_zipf",
+    "dataset_seed": 42,
+    "rows": 1000000,
+    "distinct_keys": 5000,
+    "scan_partitions": 16,
+    "full_sample_matches_truth": true
+  },
+  {
+    "dataset_id": "uniform__seed_314",
+    "distribution": "uniform",
+    "dataset_seed": 314,
+    "rows": 1000000,
+    "distinct_keys": 5000,
+    "scan_partitions": 16,
+    "full_sample_matches_truth": true
+  },
+  {
+    "dataset_id": "single_hot__seed_314",
+    "distribution": "single_hot",
+    "dataset_seed": 314,
+    "rows": 1000000,
+    "distinct_keys": 5000,
+    "scan_partitions": 16,
+    "full_sample_matches_truth": true
+  },
+  {
+    "dataset_id": "finite_zipf__seed_314",
+    "distribution": "finite_zipf",
+    "dataset_seed": 314,
+    "rows": 1000000,
+    "distinct_keys": 5000,
+    "scan_partitions": 16,
+    "full_sample_matches_truth": true
+  },
+  {
+    "dataset_id": "uniform__seed_2026",
+    "distribution": "uniform",
+    "dataset_seed": 2026,
+    "rows": 1000000,
+    "distinct_keys": 5000,
+    "scan_partitions": 16,
+    "full_sample_matches_truth": true
+  },
+  {
+    "dataset_id": "single_hot__seed_2026",
+    "distribution": "single_hot",
+    "dataset_seed": 2026,
+    "rows": 1000000,
+    "distinct_keys": 5000,
+    "scan_partitions": 16,
+    "full_sample_matches_truth": true
+  },
+  {
+    "dataset_id": "finite_zipf__seed_2026",
+    "distribution": "finite_zipf",
+    "dataset_seed": 2026,
+    "rows": 1000000,
+    "distinct_keys": 5000,
+    "scan_partitions": 16,
+    "full_sample_matches_truth": true
+  }
+]

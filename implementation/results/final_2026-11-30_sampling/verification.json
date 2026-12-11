@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "full_fraction_checks_passed": 9,
+  "expected_profiles": 180,
+  "completed_profiles": 180,
+  "expected_policy_rows": 6480,
+  "completed_policy_rows": 6480
+}

@@ -1,0 +1,171 @@
+{
+  "aqe": {
+    "selected_candidate": "defaults_coalesce",
+    "scores": [
+      {
+        "candidate": "defaults_coalesce",
+        "eligible": true,
+        "medians": {
+          "aqe_tuning_1000000_1729_uniform_2_2_16_0.1_100000.0_8_32": 0.44733008299954236,
+          "aqe_tuning_1000000_1729_single_hot_2_2_16_0.1_100000.0_8_32": 0.3791699589928612,
+          "aqe_tuning_1000000_1729_finite_zipf_2_2_16_0.1_100000.0_8_32": 0.38017729099374264,
+          "aqe_tuning_1000000_2718_uniform_2_2_16_0.1_100000.0_8_32": 0.40441283298423514,
+          "aqe_tuning_1000000_2718_single_hot_2_2_16_0.1_100000.0_8_32": 0.371414499997627,
+          "aqe_tuning_1000000_2718_finite_zipf_2_2_16_0.1_100000.0_8_32": 0.39101108303293586
+        },
+        "geometric_mean_seconds": 0.3948088157447606
+      },
+      {
+        "candidate": "defaults_no_coalesce",
+        "eligible": true,
+        "medians": {
+          "aqe_tuning_1000000_1729_uniform_2_2_16_0.1_100000.0_8_32": 0.4126997090061195,
+          "aqe_tuning_1000000_1729_single_hot_2_2_16_0.1_100000.0_8_32": 0.4124530419940129,
+          "aqe_tuning_1000000_1729_finite_zipf_2_2_16_0.1_100000.0_8_32": 0.4207897909800522,
+          "aqe_tuning_1000000_2718_uniform_2_2_16_0.1_100000.0_8_32": 0.4016117500141263,
+          "aqe_tuning_1000000_2718_single_hot_2_2_16_0.1_100000.0_8_32": 0.4072745419689454,
+          "aqe_tuning_1000000_2718_finite_zipf_2_2_16_0.1_100000.0_8_32": 0.42634491698117927
+        },
+        "geometric_mean_seconds": 0.41344851721454434
+      },
+      {
+        "candidate": "small_coalesce",
+        "eligible": true,
+        "medians": {
+          "aqe_tuning_1000000_1729_uniform_2_2_16_0.1_100000.0_8_32": 0.4348808749928139,
+          "aqe_tuning_1000000_1729_single_hot_2_2_16_0.1_100000.0_8_32": 0.42455804196652025,
+          "aqe_tuning_1000000_1729_finite_zipf_2_2_16_0.1_100000.0_8_32": 0.39759854204021394,
+          "aqe_tuning_1000000_2718_uniform_2_2_16_0.1_100000.0_8_32": 0.3972302920301445,
+          "aqe_tuning_1000000_2718_single_hot_2_2_16_0.1_100000.0_8_32": 0.40953512501437217,
+          "aqe_tuning_1000000_2718_finite_zipf_2_2_16_0.1_100000.0_8_32": 0.42443875002209097
+        },
+        "geometric_mean_seconds": 0.41446079058158103
+      },
+      {
+        "candidate": "small_no_coalesce",
+        "eligible": true,
+        "medians": {
+          "aqe_tuning_1000000_1729_uniform_2_2_16_0.1_100000.0_8_32": 0.42593366699293256,
+          "aqe_tuning_1000000_1729_single_hot_2_2_16_0.1_100000.0_8_32": 0.41742891701869667,
+          "aqe_tuning_1000000_1729_finite_zipf_2_2_16_0.1_100000.0_8_32": 0.4044965829816647,
+          "aqe_tuning_1000000_2718_uniform_2_2_16_0.1_100000.0_8_32": 0.40510620799614117,
+          "aqe_tuning_1000000_2718_single_hot_2_2_16_0.1_100000.0_8_32": 0.4208025839761831,
+          "aqe_tuning_1000000_2718_finite_zipf_2_2_16_0.1_100000.0_8_32": 0.41664795798715204
+        },
+        "geometric_mean_seconds": 0.41499479718455534
+      },
+      {
+        "candidate": "medium_coalesce",
+        "eligible": true,
+        "medians": {
+          "aqe_tuning_1000000_1729_uniform_2_2_16_0.1_100000.0_8_32": 0.41064620902761817,
+          "aqe_tuning_1000000_1729_single_hot_2_2_16_0.1_100000.0_8_32": 0.3794382080086507,
+          "aqe_tuning_1000000_1729_finite_zipf_2_2_16_0.1_100000.0_8_32": 0.3959882499766536,
+          "aqe_tuning_1000000_2718_uniform_2_2_16_0.1_100000.0_8_32": 0.40145474998280406,
+          "aqe_tuning_1000000_2718_single_hot_2_2_16_0.1_100000.0_8_32": 0.38545558298937976,
+          "aqe_tuning_1000000_2718_finite_zipf_2_2_16_0.1_100000.0_8_32": 0.40497137495549396
+        },
+        "geometric_mean_seconds": 0.3961756151715225
+      },
+      {
+        "candidate": "medium_no_coalesce",
+        "eligible": true,
+        "medians": {
+          "aqe_tuning_1000000_1729_uniform_2_2_16_0.1_100000.0_8_32": 0.4182582500507124,
+          "aqe_tuning_1000000_1729_single_hot_2_2_16_0.1_100000.0_8_32": 0.39919779100455344,
+          "aqe_tuning_1000000_1729_finite_zipf_2_2_16_0.1_100000.0_8_32": 0.4006215420085937,
+          "aqe_tuning_1000000_2718_uniform_2_2_16_0.1_100000.0_8_32": 0.3996341250021942,
+          "aqe_tuning_1000000_2718_single_hot_2_2_16_0.1_100000.0_8_32": 0.39319629198871553,
+          "aqe_tuning_1000000_2718_finite_zipf_2_2_16_0.1_100000.0_8_32": 0.4242288749665022
+        },
+        "geometric_mean_seconds": 0.40570141714869784
+      }
+    ],
+    "criterion": "Equal-weight geometric mean of validation case medians; declared-order tie break"
+  },
+  "fixed": {
+    "selected_candidate": "fixed_1",
+    "scores": [
+      {
+        "candidate": "fixed_1",
+        "eligible": true,
+        "medians": {
+          "fixed_tuning_1000000_1729_uniform_2_2_16_0.1_100000.0_8_32": 0.4961598339723423,
+          "fixed_tuning_1000000_1729_single_hot_2_2_16_0.1_100000.0_8_32": 0.4796376670128666,
+          "fixed_tuning_1000000_1729_finite_zipf_2_2_16_0.1_100000.0_8_32": 0.46374716702848673,
+          "fixed_tuning_1000000_2718_uniform_2_2_16_0.1_100000.0_8_32": 0.5040819169953465,
+          "fixed_tuning_1000000_2718_single_hot_2_2_16_0.1_100000.0_8_32": 0.48111620900454,
+          "fixed_tuning_1000000_2718_finite_zipf_2_2_16_0.1_100000.0_8_32": 0.46549899998353794
+        },
+        "geometric_mean_seconds": 0.4814830493760134
+      },
+      {
+        "candidate": "fixed_2",
+        "eligible": true,
+        "medians": {
+          "fixed_tuning_1000000_1729_uniform_2_2_16_0.1_100000.0_8_32": 0.4996261660126038,
+          "fixed_tuning_1000000_1729_single_hot_2_2_16_0.1_100000.0_8_32": 0.5908171670162119,
+          "fixed_tuning_1000000_1729_finite_zipf_2_2_16_0.1_100000.0_8_32": 0.5996275419602171,
+          "fixed_tuning_1000000_2718_uniform_2_2_16_0.1_100000.0_8_32": 0.5244427499710582,
+          "fixed_tuning_1000000_2718_single_hot_2_2_16_0.1_100000.0_8_32": 0.6035903749871068,
+          "fixed_tuning_1000000_2718_finite_zipf_2_2_16_0.1_100000.0_8_32": 0.6006073329481296
+        },
+        "geometric_mean_seconds": 0.5682007629672345
+      },
+      {
+        "candidate": "fixed_4",
+        "eligible": true,
+        "medians": {
+          "fixed_tuning_1000000_1729_uniform_2_2_16_0.1_100000.0_8_32": 0.5052574169822037,
+          "fixed_tuning_1000000_1729_single_hot_2_2_16_0.1_100000.0_8_32": 0.6027674590004608,
+          "fixed_tuning_1000000_1729_finite_zipf_2_2_16_0.1_100000.0_8_32": 0.5735760829993524,
+          "fixed_tuning_1000000_2718_uniform_2_2_16_0.1_100000.0_8_32": 0.5043687910074368,
+          "fixed_tuning_1000000_2718_single_hot_2_2_16_0.1_100000.0_8_32": 0.6094556250027381,
+          "fixed_tuning_1000000_2718_finite_zipf_2_2_16_0.1_100000.0_8_32": 0.5849984579836018
+        },
+        "geometric_mean_seconds": 0.5617155212752873
+      },
+      {
+        "candidate": "fixed_8",
+        "eligible": true,
+        "medians": {
+          "fixed_tuning_1000000_1729_uniform_2_2_16_0.1_100000.0_8_32": 0.5119883750448935,
+          "fixed_tuning_1000000_1729_single_hot_2_2_16_0.1_100000.0_8_32": 0.6021817909786478,
+          "fixed_tuning_1000000_1729_finite_zipf_2_2_16_0.1_100000.0_8_32": 0.598507333023008,
+          "fixed_tuning_1000000_2718_uniform_2_2_16_0.1_100000.0_8_32": 0.5071721249842085,
+          "fixed_tuning_1000000_2718_single_hot_2_2_16_0.1_100000.0_8_32": 0.6055662089493126,
+          "fixed_tuning_1000000_2718_finite_zipf_2_2_16_0.1_100000.0_8_32": 0.5958042500424199
+        },
+        "geometric_mean_seconds": 0.5685207236715403
+      }
+    ],
+    "criterion": "Equal-weight geometric mean of validation case medians; declared-order tie break"
+  },
+  "selected_profile": "defaults_coalesce",
+  "selected_settings": {
+    "spark.sql.adaptive.enabled": "true",
+    "spark.sql.adaptive.skewJoin.enabled": "true",
+    "spark.sql.adaptive.skewJoin.skewedPartitionFactor": "5.0",
+    "spark.sql.adaptive.skewJoin.skewedPartitionThresholdInBytes": "268435456b",
+    "spark.sql.adaptive.advisoryPartitionSizeInBytes": "67108864b",
+    "spark.sql.adaptive.coalescePartitions.enabled": "true",
+    "spark.sql.adaptive.coalescePartitions.parallelismFirst": "true",
+    "spark.sql.adaptive.coalescePartitions.minPartitionSize": "1048576b",
+    "spark.sql.adaptive.forceOptimizeSkewedJoin": "false",
+    "spark.sql.adaptive.maxShuffledHashJoinLocalMapThreshold": "0",
+    "spark.sql.autoBroadcastJoinThreshold": "-1",
+    "spark.sql.adaptive.autoBroadcastJoinThreshold": "-1"
+  },
+  "fixed_factor": 1,
+  "frozen_at_utc": "2026-12-01T03:35:18.955682+00:00",
+  "validation_seeds": [
+    1729,
+    2718
+  ],
+  "test_seeds": [
+    42,
+    314,
+    2026
+  ],
+  "scope": "Two sequential bounded validation searches, not a joint/global optimum"
+}

@@ -1,0 +1,16 @@
+{
+  "spark.sql.adaptive.enabled": "true",
+  "spark.sql.adaptive.skewJoin.enabled": "true",
+  "spark.sql.adaptive.skewJoin.skewedPartitionFactor": "5.0",
+  "spark.sql.adaptive.skewJoin.skewedPartitionThresholdInBytes": "268435456b",
+  "spark.sql.adaptive.advisoryPartitionSizeInBytes": "67108864b",
+  "spark.sql.adaptive.coalescePartitions.enabled": "true",
+  "spark.sql.adaptive.coalescePartitions.parallelismFirst": "true",
+  "spark.sql.adaptive.coalescePartitions.minPartitionSize": "1048576b",
+  "spark.sql.adaptive.forceOptimizeSkewedJoin": "false",
+  "spark.sql.adaptive.maxShuffledHashJoinLocalMapThreshold": "0b",
+  "spark.sql.autoBroadcastJoinThreshold": "10485760b",
+  "spark.sql.adaptive.autoBroadcastJoinThreshold": null,
+  "spark.sql.shuffle.partitions": "16",
+  "spark.sql.files.maxPartitionBytes": "4194304"
+}

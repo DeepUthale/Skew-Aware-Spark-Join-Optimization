@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "audits": [
+    {
+      "status": "passed",
+      "kind": "final_join_study",
+      "phase": "parameters",
+      "directory": "/Users/deep/Documents/Codex/2026-09-15/1-skew-aware-distributed-joins-shuffles/implementation/results/final_2026-11-30_parameters",
+      "executions": 328,
+      "measured_trials": 246,
+      "controlled_measured_trials": 246,
+      "reference_measured_trials": 0,
+      "exact_checks": 50,
+      "summaries_recomputed": 82,
+      "paired_comparisons_recomputed": 50,
+      "source_modules_verified": 14,
+      "raw_events": {
+        "applications": 1,
+        "jobs": 2564,
+        "tasks": 21114,
+        "grouped_tasks": 15400,
+        "ungrouped_tasks": 5714,
+        "task_groups": 328,
+        "all_lifecycles_complete": true
+      },
+      "validation_selection_recomputed": false,
+      "plans_reparsed": true,
+      "same_sampled_hot_keys": true,
+      "heap_samples_recomputed": true,
+      "caveat": "Read-only saved-evidence audit. Does not rerun Spark or prove statistical/general-cluster conclusions."
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+AdaptiveSparkPlan isFinalPlan=false
++- HashAggregate(keys=[], functions=[count(1), sum(cast(xxhash64(order_id#1070L, customer_id#1071L, amount_cents#1072L, payload#1073, segment#1079, 42) as decimal(38,0)))], output=[output_rows#1739L, checksum#1741])
+   +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=8781]
+      +- HashAggregate(keys=[], functions=[partial_count(1), partial_sum(cast(xxhash64(order_id#1070L, customer_id#1071L, amount_cents#1072L, payload#1073, segment#1079, 42) as decimal(38,0)))], output=[count#1752L, sum#1753, isEmpty#1754])
+         +- Project [order_id#1070L, customer_id#1071L, amount_cents#1072L, payload#1073, segment#1079]
+            +- SortMergeJoin [customer_id#1071L], [customer_id#1078L], Inner
+               :- Sort [customer_id#1071L ASC NULLS FIRST], false, 0
+               :  +- Exchange hashpartitioning(customer_id#1071L, 16), ENSURE_REQUIREMENTS, [plan_id=8773]
+               :     +- Filter isnotnull(customer_id#1071L)
+               :        +- FileScan parquet [order_id#1070L,customer_id#1071L,amount_cents#1072L,payload#1073] Batched: true, DataFilters: [isnotnull(customer_id#1071L)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/Users/deep/Documents/Codex/2026-09-15/1-skew-aware-distributed-j..., PartitionFilters: [], PushedFilters: [IsNotNull(customer_id)], ReadSchema: struct<order_id:bigint,customer_id:bigint,amount_cents:bigint,payload:string>
+               +- Sort [customer_id#1078L ASC NULLS FIRST], false, 0
+                  +- Exchange hashpartitioning(customer_id#1078L, 16), ENSURE_REQUIREMENTS, [plan_id=8774]
+                     +- Filter isnotnull(customer_id#1078L)
+                        +- FileScan parquet [customer_id#1078L,segment#1079] Batched: true, DataFilters: [isnotnull(customer_id#1078L)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/Users/deep/Documents/Codex/2026-09-15/1-skew-aware-distributed-j..., PartitionFilters: [], PushedFilters: [IsNotNull(customer_id)], ReadSchema: struct<customer_id:bigint,segment:string>

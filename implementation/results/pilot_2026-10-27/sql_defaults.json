@@ -1,0 +1,11 @@
+{
+  "spark.sql.shuffle.partitions": "8",
+  "spark.sql.adaptive.enabled": null,
+  "spark.sql.adaptive.skewJoin.enabled": null,
+  "spark.sql.adaptive.skewJoin.skewedPartitionFactor": null,
+  "spark.sql.adaptive.skewJoin.skewedPartitionThresholdInBytes": null,
+  "spark.sql.adaptive.advisoryPartitionSizeInBytes": null,
+  "spark.sql.adaptive.coalescePartitions.enabled": null,
+  "spark.sql.autoBroadcastJoinThreshold": null,
+  "spark.sql.adaptive.autoBroadcastJoinThreshold": null
+}

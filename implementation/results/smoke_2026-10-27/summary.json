@@ -1,0 +1,80 @@
+{
+  "started_utc": "2026-10-28T01:00:24.642794+00:00",
+  "finished_utc": "2026-10-28T01:00:33.625683+00:00",
+  "rows": [
+    {
+      "distribution": "single_hot",
+      "method": "ordinary",
+      "repetitions": 1,
+      "median_seconds": 0.0822566669958178,
+      "min_seconds": 0.0822566669958178,
+      "max_seconds": 0.0822566669958178,
+      "stdev_seconds": null,
+      "median_profile_seconds": 0.0,
+      "any_aqe_skew_split": false,
+      "main_join_strategy": "controlled sort-merge"
+    },
+    {
+      "distribution": "single_hot",
+      "method": "aqe",
+      "repetitions": 1,
+      "median_seconds": 0.07529695899575017,
+      "min_seconds": 0.07529695899575017,
+      "max_seconds": 0.07529695899575017,
+      "stdev_seconds": null,
+      "median_profile_seconds": 0.0,
+      "any_aqe_skew_split": false,
+      "main_join_strategy": "controlled sort-merge"
+    },
+    {
+      "distribution": "single_hot",
+      "method": "fixed",
+      "repetitions": 1,
+      "median_seconds": 0.2213804580096621,
+      "min_seconds": 0.2213804580096621,
+      "max_seconds": 0.2213804580096621,
+      "stdev_seconds": null,
+      "median_profile_seconds": 0.05519883299712092,
+      "any_aqe_skew_split": false,
+      "main_join_strategy": "controlled sort-merge"
+    },
+    {
+      "distribution": "single_hot",
+      "method": "adaptive",
+      "repetitions": 1,
+      "median_seconds": 0.1863754169899039,
+      "min_seconds": 0.1863754169899039,
+      "max_seconds": 0.1863754169899039,
+      "stdev_seconds": null,
+      "median_profile_seconds": 0.040767375001451,
+      "any_aqe_skew_split": false,
+      "main_join_strategy": "controlled sort-merge"
+    },
+    {
+      "distribution": "single_hot",
+      "method": "aqe_default",
+      "repetitions": 1,
+      "median_seconds": 0.06216608401155099,
+      "min_seconds": 0.06216608401155099,
+      "max_seconds": 0.06216608401155099,
+      "stdev_seconds": null,
+      "median_profile_seconds": 0.0,
+      "any_aqe_skew_split": false,
+      "main_join_strategy": "default planner"
+    }
+  ],
+  "limitations": [
+    "Local mode on one machine; no distributed-network inference.",
+    "Small pilot; three repetitions are descriptive, not proof of a general speedup.",
+    "Fixed factor is predeclared, not tuned. Broader tuning remains future work.",
+    "Input generation, audits, warmups and correctness checks are outside timed trials.",
+    "Sampling scans, planning, customer replication and full-output hash aggregation are included.",
+    "Input is Parquet, uncached in Spark; OS page cache and JVM warmup may affect timings.",
+    "Default AQE reference permits broadcast. Four controlled methods force shuffle joins.",
+    "Controlled methods disable AQE coalescing to preserve shuffle parallelism; default reference restores it.",
+    "AQE skew thresholds remain defaults and may not activate at this pilot scale; inspect final plans.",
+    "Salted plans may broadcast their tiny split lookup; the main join remains sort-merge.",
+    "Event-log peak execution memory is not peak JVM heap.",
+    "Checksum diagnostics do not replace the exact multiset validation checks."
+  ]
+}

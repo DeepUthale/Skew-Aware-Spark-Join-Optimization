@@ -1,0 +1,162 @@
+{
+  "started_utc": "2026-12-01T03:55:14.796539+00:00",
+  "config": {
+    "phase": "resource",
+    "cores": 2,
+    "heap_gb": 2,
+    "partitions": 16,
+    "input_partitions": 16,
+    "scan_partition_bytes": 4194304,
+    "keys": 5000,
+    "sizes": [
+      250000,
+      1000000,
+      3000000
+    ],
+    "validation_rows": 1000000,
+    "validation_seeds": [
+      1729,
+      2718
+    ],
+    "test_seeds": [
+      42,
+      314,
+      2026
+    ],
+    "distributions": [
+      "uniform",
+      "single_hot",
+      "finite_zipf"
+    ],
+    "repetitions": 3,
+    "tuning_repetitions": 3,
+    "fixed_factors": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "sample_fraction": 0.1,
+    "target_fraction": 0.1,
+    "max_splits": 8,
+    "replica_budget": 32,
+    "hot_fraction": 0.4,
+    "heap_interval_seconds": 0.05,
+    "smoke": false
+  },
+  "aqe_profiles": [
+    {
+      "name": "defaults_coalesce",
+      "settings": {
+        "spark.sql.adaptive.enabled": "true",
+        "spark.sql.adaptive.skewJoin.enabled": "true",
+        "spark.sql.adaptive.skewJoin.skewedPartitionFactor": "5.0",
+        "spark.sql.adaptive.skewJoin.skewedPartitionThresholdInBytes": "268435456b",
+        "spark.sql.adaptive.advisoryPartitionSizeInBytes": "67108864b",
+        "spark.sql.adaptive.coalescePartitions.enabled": "true",
+        "spark.sql.adaptive.coalescePartitions.parallelismFirst": "true",
+        "spark.sql.adaptive.coalescePartitions.minPartitionSize": "1048576b",
+        "spark.sql.adaptive.forceOptimizeSkewedJoin": "false",
+        "spark.sql.adaptive.maxShuffledHashJoinLocalMapThreshold": "0",
+        "spark.sql.autoBroadcastJoinThreshold": "-1",
+        "spark.sql.adaptive.autoBroadcastJoinThreshold": "-1"
+      }
+    },
+    {
+      "name": "defaults_no_coalesce",
+      "settings": {
+        "spark.sql.adaptive.enabled": "true",
+        "spark.sql.adaptive.skewJoin.enabled": "true",
+        "spark.sql.adaptive.skewJoin.skewedPartitionFactor": "5.0",
+        "spark.sql.adaptive.skewJoin.skewedPartitionThresholdInBytes": "268435456b",
+        "spark.sql.adaptive.advisoryPartitionSizeInBytes": "67108864b",
+        "spark.sql.adaptive.coalescePartitions.enabled": "false",
+        "spark.sql.adaptive.coalescePartitions.parallelismFirst": "true",
+        "spark.sql.adaptive.coalescePartitions.minPartitionSize": "1048576b",
+        "spark.sql.adaptive.forceOptimizeSkewedJoin": "false",
+        "spark.sql.adaptive.maxShuffledHashJoinLocalMapThreshold": "0",
+        "spark.sql.autoBroadcastJoinThreshold": "-1",
+        "spark.sql.adaptive.autoBroadcastJoinThreshold": "-1"
+      }
+    },
+    {
+      "name": "small_coalesce",
+      "settings": {
+        "spark.sql.adaptive.enabled": "true",
+        "spark.sql.adaptive.skewJoin.enabled": "true",
+        "spark.sql.adaptive.skewJoin.skewedPartitionFactor": "2",
+        "spark.sql.adaptive.skewJoin.skewedPartitionThresholdInBytes": "2097152",
+        "spark.sql.adaptive.advisoryPartitionSizeInBytes": "1048576",
+        "spark.sql.adaptive.coalescePartitions.enabled": "true",
+        "spark.sql.adaptive.coalescePartitions.parallelismFirst": "false",
+        "spark.sql.adaptive.coalescePartitions.minPartitionSize": "1048576b",
+        "spark.sql.adaptive.forceOptimizeSkewedJoin": "false",
+        "spark.sql.adaptive.maxShuffledHashJoinLocalMapThreshold": "0",
+        "spark.sql.autoBroadcastJoinThreshold": "-1",
+        "spark.sql.adaptive.autoBroadcastJoinThreshold": "-1"
+      }
+    },
+    {
+      "name": "small_no_coalesce",
+      "settings": {
+        "spark.sql.adaptive.enabled": "true",
+        "spark.sql.adaptive.skewJoin.enabled": "true",
+        "spark.sql.adaptive.skewJoin.skewedPartitionFactor": "2",
+        "spark.sql.adaptive.skewJoin.skewedPartitionThresholdInBytes": "2097152",
+        "spark.sql.adaptive.advisoryPartitionSizeInBytes": "1048576",
+        "spark.sql.adaptive.coalescePartitions.enabled": "false",
+        "spark.sql.adaptive.coalescePartitions.parallelismFirst": "false",
+        "spark.sql.adaptive.coalescePartitions.minPartitionSize": "1048576b",
+        "spark.sql.adaptive.forceOptimizeSkewedJoin": "false",
+        "spark.sql.adaptive.maxShuffledHashJoinLocalMapThreshold": "0",
+        "spark.sql.autoBroadcastJoinThreshold": "-1",
+        "spark.sql.adaptive.autoBroadcastJoinThreshold": "-1"
+      }
+    },
+    {
+      "name": "medium_coalesce",
+      "settings": {
+        "spark.sql.adaptive.enabled": "true",
+        "spark.sql.adaptive.skewJoin.enabled": "true",
+        "spark.sql.adaptive.skewJoin.skewedPartitionFactor": "3",
+        "spark.sql.adaptive.skewJoin.skewedPartitionThresholdInBytes": "8388608",
+        "spark.sql.adaptive.advisoryPartitionSizeInBytes": "4194304",
+        "spark.sql.adaptive.coalescePartitions.enabled": "true",
+        "spark.sql.adaptive.coalescePartitions.parallelismFirst": "false",
+        "spark.sql.adaptive.coalescePartitions.minPartitionSize": "1048576b",
+        "spark.sql.adaptive.forceOptimizeSkewedJoin": "false",
+        "spark.sql.adaptive.maxShuffledHashJoinLocalMapThreshold": "0",
+        "spark.sql.autoBroadcastJoinThreshold": "-1",
+        "spark.sql.adaptive.autoBroadcastJoinThreshold": "-1"
+      }
+    },
+    {
+      "name": "medium_no_coalesce",
+      "settings": {
+        "spark.sql.adaptive.enabled": "true",
+        "spark.sql.adaptive.skewJoin.enabled": "true",
+        "spark.sql.adaptive.skewJoin.skewedPartitionFactor": "3",
+        "spark.sql.adaptive.skewJoin.skewedPartitionThresholdInBytes": "8388608",
+        "spark.sql.adaptive.advisoryPartitionSizeInBytes": "4194304",
+        "spark.sql.adaptive.coalescePartitions.enabled": "false",
+        "spark.sql.adaptive.coalescePartitions.parallelismFirst": "false",
+        "spark.sql.adaptive.coalescePartitions.minPartitionSize": "1048576b",
+        "spark.sql.adaptive.forceOptimizeSkewedJoin": "false",
+        "spark.sql.adaptive.maxShuffledHashJoinLocalMapThreshold": "0",
+        "spark.sql.autoBroadcastJoinThreshold": "-1",
+        "spark.sql.adaptive.autoBroadcastJoinThreshold": "-1"
+      }
+    }
+  ],
+  "aqe_selection": "Six profiles, two validation seeds, three distributions at 1M; no held-out outcomes",
+  "fixed_selection": "Factors 1/2/4/8 on the same selected AQE settings and validation cases",
+  "frozen": "Both global selections frozen before generating any held-out dataset",
+  "target": "Main/resource target is 10% of row count; 100K at 1M. Parameter cases explicitly override it",
+  "timing": "Sampling, allocation, planning, join, hash/count consumption and plan capture included; generation, warmups, exact checks excluded",
+  "monitoring": "50ms MemoryMXBean sampling on all methods; sampled whole local JVM, not exact peak or isolated executor heap",
+  "fairness": "Identical AQE configuration and main sort-merge strategy; matched sample seeds for salting methods; randomized trial order",
+  "reference": "Unrestricted aqe_default is always reference-only; broadcast and unknown main joins excluded",
+  "sensitivity": "Predeclared one-factor-at-a-time diagnostics; outcomes do not retune the primary policy",
+  "scope": "Single machine; execution threads are not nodes. OS caches and JVM state persist within each application",
+  "uncertainty": "Three timing repetitions per seed; three independent primary dataset seeds; descriptive ranges, no general cluster claim"
+}

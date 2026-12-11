@@ -1,0 +1,15 @@
+*(6) HashAggregate(keys=[], functions=[count(1), sum(cast(xxhash64(order_id#18311L, customer_id#18312L, amount_cents#18313L, payload#18314, segment#18320, 42) as decimal(38,0)))], output=[output_rows#19012L, checksum#19014])
++- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=103423]
+   +- *(5) HashAggregate(keys=[], functions=[partial_count(1), partial_sum(cast(xxhash64(order_id#18311L, customer_id#18312L, amount_cents#18313L, payload#18314, segment#18320, 42) as decimal(38,0)))], output=[count#19025L, sum#19026, isEmpty#19027])
+      +- *(5) Project [order_id#18311L, customer_id#18312L, amount_cents#18313L, payload#18314, segment#18320]
+         +- *(5) SortMergeJoin [customer_id#18312L], [customer_id#18319L], Inner
+            :- *(2) Sort [customer_id#18312L ASC NULLS FIRST], false, 0
+            :  +- Exchange hashpartitioning(customer_id#18312L, 16), ENSURE_REQUIREMENTS, [plan_id=103405]
+            :     +- *(1) Filter isnotnull(customer_id#18312L)
+            :        +- *(1) ColumnarToRow
+            :           +- FileScan parquet [order_id#18311L,customer_id#18312L,amount_cents#18313L,payload#18314] Batched: true, DataFilters: [isnotnull(customer_id#18312L)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/Users/deep/Documents/Codex/2026-09-15/1-skew-aware-distributed-j..., PartitionFilters: [], PushedFilters: [IsNotNull(customer_id)], ReadSchema: struct<order_id:bigint,customer_id:bigint,amount_cents:bigint,payload:string>
+            +- *(4) Sort [customer_id#18319L ASC NULLS FIRST], false, 0
+               +- Exchange hashpartitioning(customer_id#18319L, 16), ENSURE_REQUIREMENTS, [plan_id=103414]
+                  +- *(3) Filter isnotnull(customer_id#18319L)
+                     +- *(3) ColumnarToRow
+                        +- FileScan parquet [customer_id#18319L,segment#18320] Batched: true, DataFilters: [isnotnull(customer_id#18319L)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/Users/deep/Documents/Codex/2026-09-15/1-skew-aware-distributed-j..., PartitionFilters: [], PushedFilters: [IsNotNull(customer_id)], ReadSchema: struct<customer_id:bigint,segment:string>

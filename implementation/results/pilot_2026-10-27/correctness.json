@@ -1,0 +1,38 @@
+[
+  {
+    "distribution": "uniform",
+    "method": "fixed",
+    "exact_multiset_equal": true,
+    "checked_repetition": 0
+  },
+  {
+    "distribution": "uniform",
+    "method": "adaptive",
+    "exact_multiset_equal": true,
+    "checked_repetition": 0
+  },
+  {
+    "distribution": "single_hot",
+    "method": "fixed",
+    "exact_multiset_equal": true,
+    "checked_repetition": 0
+  },
+  {
+    "distribution": "single_hot",
+    "method": "adaptive",
+    "exact_multiset_equal": true,
+    "checked_repetition": 0
+  },
+  {
+    "distribution": "finite_zipf",
+    "method": "adaptive",
+    "exact_multiset_equal": true,
+    "checked_repetition": 0
+  },
+  {
+    "distribution": "finite_zipf",
+    "method": "fixed",
+    "exact_multiset_equal": true,
+    "checked_repetition": 0
+  }
+]

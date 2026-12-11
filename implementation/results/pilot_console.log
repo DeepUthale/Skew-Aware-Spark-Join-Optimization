@@ -1,0 +1,69 @@
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/10/27 21:00:53 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Generating uniform: 300,000 rows
+[Stage 0:==============>                                            (2 + 2) / 8][Stage 0:============================================>              (6 + 2) / 8]                                                                                warmup   uniform     adaptive    0.604s profile=0.118s fanout=1 rows=300000
+warmup   uniform     aqe_default 0.191s profile=0.000s fanout=1 rows=300000
+warmup   uniform     fixed       0.298s profile=0.081s fanout=1 rows=300000
+warmup   uniform     aqe         0.186s profile=0.000s fanout=1 rows=300000
+warmup   uniform     ordinary    0.204s profile=0.000s fanout=1 rows=300000
+trial 1  uniform     aqe         0.157s profile=0.000s fanout=1 rows=300000
+trial 1  uniform     fixed       0.227s profile=0.061s fanout=1 rows=300000
+trial 1  uniform     ordinary    0.161s profile=0.000s fanout=1 rows=300000
+trial 1  uniform     adaptive    0.203s profile=0.047s fanout=1 rows=300000
+trial 1  uniform     aqe_default 0.076s profile=0.000s fanout=1 rows=300000
+trial 2  uniform     aqe         0.152s profile=0.000s fanout=1 rows=300000
+trial 2  uniform     adaptive    0.203s profile=0.060s fanout=1 rows=300000
+trial 2  uniform     aqe_default 0.085s profile=0.000s fanout=1 rows=300000
+trial 2  uniform     ordinary    0.142s profile=0.000s fanout=1 rows=300000
+trial 2  uniform     fixed       0.182s profile=0.044s fanout=1 rows=300000
+trial 3  uniform     aqe_default 0.082s profile=0.000s fanout=1 rows=300000
+trial 3  uniform     aqe         0.142s profile=0.000s fanout=1 rows=300000
+trial 3  uniform     adaptive    0.219s profile=0.076s fanout=1 rows=300000
+trial 3  uniform     ordinary    0.129s profile=0.000s fanout=1 rows=300000
+trial 3  uniform     fixed       0.181s profile=0.047s fanout=1 rows=300000
+Generating single_hot: 300,000 rows
+warmup   single_hot  aqe_default 0.070s profile=0.000s fanout=1 rows=300000
+warmup   single_hot  ordinary    0.139s profile=0.000s fanout=1 rows=300000
+warmup   single_hot  fixed       0.676s profile=0.037s fanout=4 rows=300000
+warmup   single_hot  aqe         0.165s profile=0.000s fanout=1 rows=300000
+warmup   single_hot  adaptive    0.310s profile=0.045s fanout=4 rows=300000
+trial 1  single_hot  aqe_default 0.070s profile=0.000s fanout=1 rows=300000
+trial 1  single_hot  ordinary    0.128s profile=0.000s fanout=1 rows=300000
+trial 1  single_hot  fixed       0.255s profile=0.042s fanout=4 rows=300000
+trial 1  single_hot  aqe         0.161s profile=0.000s fanout=1 rows=300000
+trial 1  single_hot  adaptive    0.244s profile=0.041s fanout=4 rows=300000
+trial 2  single_hot  aqe_default 0.112s profile=0.000s fanout=1 rows=300000
+trial 2  single_hot  adaptive    0.250s profile=0.044s fanout=5 rows=300000
+trial 2  single_hot  ordinary    0.139s profile=0.000s fanout=1 rows=300000
+trial 2  single_hot  aqe         0.138s profile=0.000s fanout=1 rows=300000
+trial 2  single_hot  fixed       0.241s profile=0.041s fanout=4 rows=300000
+trial 3  single_hot  adaptive    0.255s profile=0.053s fanout=5 rows=300000
+trial 3  single_hot  aqe         0.132s profile=0.000s fanout=1 rows=300000
+trial 3  single_hot  aqe_default 0.071s profile=0.000s fanout=1 rows=300000
+trial 3  single_hot  ordinary    0.125s profile=0.000s fanout=1 rows=300000
+trial 3  single_hot  fixed       0.249s profile=0.040s fanout=4 rows=300000
+Generating finite_zipf: 300,000 rows
+[Stage 522:============================>                            (4 + 2) / 8]                                                                                warmup   finite_zipf aqe         0.132s profile=0.000s fanout=1 rows=300000
+warmup   finite_zipf ordinary    0.130s profile=0.000s fanout=1 rows=300000
+warmup   finite_zipf fixed       0.263s profile=0.050s fanout=4 rows=300000
+warmup   finite_zipf aqe_default 0.063s profile=0.000s fanout=1 rows=300000
+warmup   finite_zipf adaptive    0.230s profile=0.037s fanout=3 rows=300000
+trial 1  finite_zipf adaptive    0.225s profile=0.035s fanout=3 rows=300000
+trial 1  finite_zipf aqe_default 0.075s profile=0.000s fanout=1 rows=300000
+trial 1  finite_zipf fixed       0.255s profile=0.043s fanout=4 rows=300000
+trial 1  finite_zipf aqe         0.137s profile=0.000s fanout=1 rows=300000
+trial 1  finite_zipf ordinary    0.133s profile=0.000s fanout=1 rows=300000
+trial 2  finite_zipf aqe_default 0.074s profile=0.000s fanout=1 rows=300000
+trial 2  finite_zipf ordinary    0.127s profile=0.000s fanout=1 rows=300000
+trial 2  finite_zipf adaptive    0.257s profile=0.048s fanout=3 rows=300000
+trial 2  finite_zipf aqe         0.128s profile=0.000s fanout=1 rows=300000
+trial 2  finite_zipf fixed       0.240s profile=0.039s fanout=4 rows=300000
+trial 3  finite_zipf adaptive    0.243s profile=0.047s fanout=3 rows=300000
+trial 3  finite_zipf aqe_default 0.063s profile=0.000s fanout=1 rows=300000
+trial 3  finite_zipf ordinary    0.121s profile=0.000s fanout=1 rows=300000
+trial 3  finite_zipf fixed       0.236s profile=0.035s fanout=4 rows=300000
+trial 3  finite_zipf aqe         0.130s profile=0.000s fanout=1 rows=300000
+/Users/deep/Documents/Codex/2026-09-15/1-skew-aware-distributed-joins-shuffles/implementation/skewjoin/benchmark.py:204: RuntimeWarning: Ignored 511 task-end events without a grouped stage owner; these may be ungrouped validation tasks or incomplete logs.
+  event_metrics = parse_event_logs(out/'event_logs')
+Pilot complete. Evidence: /Users/deep/Documents/Codex/2026-09-15/1-skew-aware-distributed-joins-shuffles/implementation/results/pilot_2026-10-27

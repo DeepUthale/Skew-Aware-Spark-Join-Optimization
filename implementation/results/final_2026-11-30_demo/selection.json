@@ -1,0 +1,118 @@
+{
+  "aqe": {
+    "selected_candidate": "medium_coalesce",
+    "scores": [
+      {
+        "candidate": "defaults_coalesce",
+        "eligible": true,
+        "medians": {
+          "aqe_tuning_20000_1729_single_hot_2_2_4_0.1_2000.0_8_32": 0.1390559170395136
+        },
+        "geometric_mean_seconds": 0.1390559170395136
+      },
+      {
+        "candidate": "defaults_no_coalesce",
+        "eligible": true,
+        "medians": {
+          "aqe_tuning_20000_1729_single_hot_2_2_4_0.1_2000.0_8_32": 0.13011758303036913
+        },
+        "geometric_mean_seconds": 0.1301175830303691
+      },
+      {
+        "candidate": "small_coalesce",
+        "eligible": true,
+        "medians": {
+          "aqe_tuning_20000_1729_single_hot_2_2_4_0.1_2000.0_8_32": 0.13216500001726672
+        },
+        "geometric_mean_seconds": 0.1321650000172667
+      },
+      {
+        "candidate": "small_no_coalesce",
+        "eligible": true,
+        "medians": {
+          "aqe_tuning_20000_1729_single_hot_2_2_4_0.1_2000.0_8_32": 0.12550983304390684
+        },
+        "geometric_mean_seconds": 0.12550983304390687
+      },
+      {
+        "candidate": "medium_coalesce",
+        "eligible": true,
+        "medians": {
+          "aqe_tuning_20000_1729_single_hot_2_2_4_0.1_2000.0_8_32": 0.11870966700371355
+        },
+        "geometric_mean_seconds": 0.11870966700371355
+      },
+      {
+        "candidate": "medium_no_coalesce",
+        "eligible": true,
+        "medians": {
+          "aqe_tuning_20000_1729_single_hot_2_2_4_0.1_2000.0_8_32": 0.12664129200857133
+        },
+        "geometric_mean_seconds": 0.12664129200857133
+      }
+    ],
+    "criterion": "Equal-weight geometric mean of validation case medians; declared-order tie break"
+  },
+  "fixed": {
+    "selected_candidate": "fixed_1",
+    "scores": [
+      {
+        "candidate": "fixed_1",
+        "eligible": true,
+        "medians": {
+          "fixed_tuning_20000_1729_single_hot_2_2_4_0.1_2000.0_8_32": 0.2015925839659758
+        },
+        "geometric_mean_seconds": 0.20159258396597576
+      },
+      {
+        "candidate": "fixed_2",
+        "eligible": true,
+        "medians": {
+          "fixed_tuning_20000_1729_single_hot_2_2_4_0.1_2000.0_8_32": 0.2684135000454262
+        },
+        "geometric_mean_seconds": 0.2684135000454262
+      },
+      {
+        "candidate": "fixed_4",
+        "eligible": true,
+        "medians": {
+          "fixed_tuning_20000_1729_single_hot_2_2_4_0.1_2000.0_8_32": 0.3097499170107767
+        },
+        "geometric_mean_seconds": 0.3097499170107767
+      },
+      {
+        "candidate": "fixed_8",
+        "eligible": true,
+        "medians": {
+          "fixed_tuning_20000_1729_single_hot_2_2_4_0.1_2000.0_8_32": 0.3071682500303723
+        },
+        "geometric_mean_seconds": 0.3071682500303723
+      }
+    ],
+    "criterion": "Equal-weight geometric mean of validation case medians; declared-order tie break"
+  },
+  "selected_profile": "medium_coalesce",
+  "selected_settings": {
+    "spark.sql.adaptive.enabled": "true",
+    "spark.sql.adaptive.skewJoin.enabled": "true",
+    "spark.sql.adaptive.skewJoin.skewedPartitionFactor": "3",
+    "spark.sql.adaptive.skewJoin.skewedPartitionThresholdInBytes": "8388608",
+    "spark.sql.adaptive.advisoryPartitionSizeInBytes": "4194304",
+    "spark.sql.adaptive.coalescePartitions.enabled": "true",
+    "spark.sql.adaptive.coalescePartitions.parallelismFirst": "false",
+    "spark.sql.adaptive.coalescePartitions.minPartitionSize": "1048576b",
+    "spark.sql.adaptive.forceOptimizeSkewedJoin": "false",
+    "spark.sql.adaptive.maxShuffledHashJoinLocalMapThreshold": "0",
+    "spark.sql.autoBroadcastJoinThreshold": "-1",
+    "spark.sql.adaptive.autoBroadcastJoinThreshold": "-1"
+  },
+  "fixed_factor": 1,
+  "frozen_at_utc": "2026-12-01T04:03:22.862468+00:00",
+  "validation_seeds": [
+    1729
+  ],
+  "test_seeds": [
+    42
+  ],
+  "scope": "Two sequential bounded validation searches, not a joint/global optimum"
+}

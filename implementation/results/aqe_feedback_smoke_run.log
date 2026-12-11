@@ -1,0 +1,31 @@
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/10/27 21:24:38 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Generating tuning/single_hot: 20,000 rows; seed 1729
+tuning single_hot  small_no_coalesce      warmup  0.353s sort_merge->sort_merge skew_split=False eligible=True
+tuning single_hot  small_coalesce         warmup  0.211s sort_merge->sort_merge skew_split=False eligible=True
+tuning single_hot  medium_coalesce        warmup  0.200s sort_merge->sort_merge skew_split=False eligible=True
+tuning single_hot  medium_no_coalesce     warmup  0.219s sort_merge->sort_merge skew_split=False eligible=True
+tuning single_hot  defaults_no_coalesce   warmup  0.196s sort_merge->sort_merge skew_split=False eligible=True
+tuning single_hot  defaults_coalesce      warmup  0.155s sort_merge->sort_merge skew_split=False eligible=True
+tuning single_hot  small_no_coalesce      trial 1 0.173s sort_merge->sort_merge skew_split=False eligible=True
+tuning single_hot  small_coalesce         trial 1 0.151s sort_merge->sort_merge skew_split=False eligible=True
+tuning single_hot  defaults_no_coalesce   trial 1 0.171s sort_merge->sort_merge skew_split=False eligible=True
+tuning single_hot  defaults_coalesce      trial 1 0.137s sort_merge->sort_merge skew_split=False eligible=True
+tuning single_hot  medium_no_coalesce     trial 1 0.177s sort_merge->sort_merge skew_split=False eligible=True
+tuning single_hot  medium_coalesce        trial 1 0.143s sort_merge->sort_merge skew_split=False eligible=True
+Frozen validation winner: defaults_coalesce
+Generating test/single_hot: 20,000 rows; seed 42
+test   single_hot  aqe_default            warmup  0.120s broadcast_hash->broadcast_hash skew_split=False eligible=False
+test   single_hot  ordinary               warmup  0.171s sort_merge->sort_merge skew_split=False eligible=True
+test   single_hot  fixed                  warmup  0.666s sort_merge->sort_merge skew_split=False eligible=True
+test   single_hot  aqe                    warmup  0.133s sort_merge->sort_merge skew_split=False eligible=True
+test   single_hot  adaptive               warmup  0.270s sort_merge->sort_merge skew_split=False eligible=True
+test   single_hot  aqe_default            trial 1 0.083s broadcast_hash->broadcast_hash skew_split=False eligible=False
+test   single_hot  ordinary               trial 1 0.152s sort_merge->sort_merge skew_split=False eligible=True
+test   single_hot  fixed                  trial 1 0.267s sort_merge->sort_merge skew_split=False eligible=True
+test   single_hot  aqe                    trial 1 0.130s sort_merge->sort_merge skew_split=False eligible=True
+test   single_hot  adaptive               trial 1 0.254s sort_merge->sort_merge skew_split=False eligible=True
+/Users/deep/Documents/Codex/2026-09-15/1-skew-aware-distributed-joins-shuffles/implementation/skewjoin/benchmark.py:229: RuntimeWarning: Ignored 490 task-end events without a grouped stage owner; these may be ungrouped validation tasks or incomplete logs.
+  metrics=parse_event_logs(out/'event_logs');write_json(out/'event_metrics.json',metrics)
+Complete evidence: /Users/deep/Documents/Codex/2026-09-15/1-skew-aware-distributed-joins-shuffles/implementation/results/aqe_feedback_smoke_run
