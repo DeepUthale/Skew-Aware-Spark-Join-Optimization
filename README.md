@@ -14,9 +14,11 @@ This repository contains a PySpark implementation of **sampling-based selective 
 |---|---|
 | Repository | https://github.com/DeepUthale/Skew-Aware-Spark-Join-Optimization |
 | Frozen (submitted) commit | `a2ef2641742318b07b6a30b244368271b902327f` |
-| Later commits | Documentation only (README); no source, test or evidence changes |
+| Later commits | Documentation only (README and `docs/`); no source, test or evidence changes |
 | Final evidence | `implementation/results/final_2026-11-30_*` (completed November 30, 2026) |
-| Final report and slides | `docs/` |
+| Final report | `docs/final_report.pdf` |
+| Slides and script | `docs/presentation.pptx`, `docs/presentation_script.txt` |
+| Commit history | The project was built between September and November 2026 and uploaded here in one commit on December 10, 2026. The Git history shows only the uploader and does not reflect who wrote what. See [Ownership](#52-ownership). |
 
 To check out exactly the evaluated code:
 
@@ -198,15 +200,39 @@ The auditor recomputes selections, pairing, summaries, allocations and sampling 
 
 ### 5.2 Ownership
 
-| Member | Workstream | Related modules and results |
-|---|---|---|
-| Bala Ramya Gudivaka | Sampling and analysis | `profiling.py`, `sampling_study.py`; sampling-accuracy results |
-| Sheema Mateen Ba Abbad | Split-allocation policy | `policy.py`; policy-sensitivity results |
-| Brindha Senthilkumar | Spark joins and correctness | `joins.py`; exact-result checks and join tests |
-| Sai Sony Malapati | Workloads and benchmarking | `data.py`, `benchmark.py`, `final_study.py`, `tuning.py`; baselines and harness |
-| Deep Uthale | Metrics and reproducibility | `metrics.py`, `heap_monitor.py`, `plans.py`, scripts and audits; resource/heap studies, packaging |
+Each member led one workstream. For each one, the lists below give the code, the tests, the saved evidence and the parts of the final report (`docs/final_report.pdf`) that come from it.
 
-Modules are listed by workstream. Code was reviewed and integrated jointly, so this table does not record line-by-line authorship. All members contributed to the literature review, code review, experiment design, interpretation, the final report and the presentation.
+#### Bala Ramya Gudivaka: sampling and analysis
+- **Code:** `profiling.py` (Bernoulli sampling, frequency estimates, hot-key threshold, driver collection cap) and `sampling_study.py` (accuracy study against exact key counts, policy-response analysis).
+- **Tests:** `test_profiling.py`, `test_sampling_study.py`. These cover repeatable sampling, null-key accounting, the candidate cap, the strict hot threshold, zero error at full fraction and pooled detection counts.
+- **Evidence:** `results/final_2026-11-30_sampling/` with 180 accuracy profiles and 6,480 policy-response cases.
+- **Report:** frequency estimator (§5.1); sampling accuracy and 100% hot-key detection (§8.2, Table 7).
+
+#### Sheema Mateen Ba Abbad: split-allocation policy
+- **Code:** `policy.py`. `allocate_splits` is the heap-based greedy allocation with a per-key cap, a shared replication budget and deterministic tie-breaking. `fixed_splits` is the fixed-factor control. Both validate their inputs.
+- **Tests:** `test_policy.py`. These cover greedy order, budget exhaustion, deterministic ties and budget prefixes, empty inputs, and invalid targets, frequencies, limits, budgets and keys.
+- **Evidence:** split allocations saved for every salted trial (`results/final_2026-11-30_*/allocations/`); policy sweeps in `final_2026-11-30_parameters/`; the policy evaluated over 6,480 logical allocation cases (`final_2026-11-30_sampling/policy_records.*`).
+- **Report:** budget-constrained allocation and its driver cost (§5.2, Algorithm 1); policy sensitivity and the splitting ablation (§8.3, Table 8).
+
+#### Brindha Senthilkumar: Spark joins and correctness
+- **Code:** `joins.py`. `validate_dimension` checks for a unique, non-null `LongType` key. `ordinary_join` is the baseline. `salted_join` covers the `xxhash64` salt, the per-salt customer copies, the MERGE hint and the fallback to the ordinary join when nothing is split.
+- **Tests:** `test_joins.py`. These cover duplicate rows and inner-join semantics, unsplit and empty inputs, invalid keys and schemas, and invalid split specifications.
+- **Evidence:** 120 full-dataset exact multiset checks, all passing, in `correctness.json` of the main (54), parameters (50) and four resource phases (4 each).
+- **Report:** the exact salted join and why its output equals the ordinary join (§5.3); code walkthrough (§6.3).
+
+#### Sai Sony Malapati: workloads and benchmarking
+- **Code:** `data.py` (seeded uniform, single-hot-key and finite-Zipf generator), `tuning.py` (six AQE profiles, geometric-mean selection), `final_study.py` (study driver with warmups, randomized method order and pairing) and `benchmark.py`.
+- **Tests:** `test_data.py`, `test_tuning.py`, `test_final_study.py`, `test_benchmark_reporting.py`. These cover seed and partition independence, the exact hot-key count, the Zipf distribution, no held-out leakage into tuning, and pairing that never crosses cases.
+- **Evidence:** `results/final_2026-11-30_main/` (validation tuning, `selection.json`, 405 primary trials).
+- **Report:** data generation (§6.1); baselines and tuning (§7, Table 4); primary comparison (§8.1, Table 6, Figure 2).
+
+#### Deep Uthale: metrics, plan verification and reproducibility
+- **Code:** `metrics.py` (event-log shuffle, spill and task metrics), `heap_monitor.py` (50 ms `MemoryMXBean` sampling), `plans.py` (plan capture, sort-merge guard, broadcast detection) and `scripts/` (suite runner, summarizer, independent auditors).
+- **Tests:** `test_metrics.py`, `test_heap_monitor.py`, `test_plans.py`, `test_plan_integration.py`.
+- **Evidence:** `results/final_2026-11-30_resource_*` (four thread and heap settings), `results/final_*_independent_audit.json` (eight phases), `final_2026-11-30_summary/`, `docs/evidence_manifest.json`.
+- **Report:** guards, monitors and evidence (§6.4); tests and audits (§6.5); reproduction map (Table 5); resource and memory study (Table 9).
+
+Modules are listed by workstream. Code was reviewed and integrated jointly, so these lists do not record line-by-line authorship. All members contributed to the literature review, code review, experiment design, interpretation, the final report and the presentation.
 
 ---
 
