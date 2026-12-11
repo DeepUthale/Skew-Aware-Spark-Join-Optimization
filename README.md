@@ -1,94 +1,224 @@
 # Skew-Aware Join Optimization in Apache Spark
 
-Course project for AMS 560.01 / CSE 542.01, Big Data Systems, Algorithms and Networks.
+Course project for **AMS 560.01 / CSE 542.01, Big Data Systems, Algorithms and Networks (Fall 2026, Stony Brook University)**, Group 6.
 
-A PySpark implementation of sampling-based selective salting for inner equijoins. It estimates key frequencies, identifies hot keys, and chooses a separate split count for each hot key under a replication budget. The implementation preserves complete output row multiplicities.
+This repository contains a PySpark implementation of **sampling-based selective salting** for inner equijoins, together with a controlled benchmark against Spark Adaptive Query Execution (AQE). The module samples the large table, estimates each join key's frequency, flags hot keys, and gives each hot key its own number of salted splits under a per-key cap and a shared replication budget. Matching dimension rows are copied once per salt, so the join output is **exact**, including duplicate counts.
 
-The bounded local study is complete. **Adaptive salting did not improve end-to-end runtime over tuned AQE in the primary experiments.** It took 1.21–1.80 times the AQE runtime across nine size/workload summaries and won 0 of 27 dataset-seed comparisons. This repository reports that result and its limits rather than claiming general cluster speedup.
+> **Result (negative, stated explicitly):** in the completed single-machine study, adaptive salting **did not** beat tuned AQE. It took **1.21–1.80×** the AQE runtime across nine size/workload summaries and was faster in **0 of 27** primary dataset-seed comparisons. All 120 exact-result checks passed, and hot-key detection was 100% in all 120 skewed sampling profiles. Multi-node and network experiments were **not completed** (see [Scope and unfinished work](#scope-and-unfinished-work)).
 
-## What is included
+---
+
+## 1. Repository and frozen version
+
+| Item | Value |
+|---|---|
+| Repository | https://github.com/DeepUthale/Skew-Aware-Spark-Join-Optimization |
+| Frozen (submitted) commit | `a2ef2641742318b07b6a30b244368271b902327f` |
+| Later commits | Documentation only (README); no source, test or evidence changes |
+| Final evidence | `implementation/results/final_2026-11-30_*` (completed November 30, 2026) |
+| Final report and slides | `docs/` |
+
+To check out exactly the evaluated code:
+
+```sh
+git clone https://github.com/DeepUthale/Skew-Aware-Spark-Join-Optimization.git
+cd Skew-Aware-Spark-Join-Optimization
+git checkout a2ef2641742318b07b6a30b244368271b902327f
+```
+
+### Repository layout
 
 | Path | Contents |
 |---|---|
-| `implementation/skewjoin/` | Data generation, profiling, allocation, joins, plan guards, monitoring and evaluation |
-| `implementation/tests/` | Unit and Spark integration tests |
-| `implementation/scripts/` | Launchers, sequential experiment runner, summarization and independent audits |
-| `implementation/results/final_2026-11-30_summary/` | Final tables, figures and aggregate evidence |
-| `implementation/results/final_2026-11-30_*` | Run records, configurations, physical plans, allocations, heap traces and correctness results |
-| `implementation/results/` | Also retains explicitly dated historical pilots and audit records |
-| `docs/` | Final presentation, five-minute script, final report and evidence manifest |
+| `implementation/skewjoin/` | Library: data generation, profiling, allocation policy, joins, plan guards, metrics, heap monitor, study drivers |
+| `implementation/tests/` | 13 pytest files (unit tests and Spark integration tests) |
+| `implementation/scripts/` | Launcher, sequential suite runner, summarizer and independent auditors |
+| `implementation/results/final_2026-11-30_*` | Final evidence per phase: configs, source hashes, runs, physical plans, allocations, heap traces, correctness results |
+| `implementation/results/final_2026-11-30_summary/` | Final tables (`RESULTS.md`, `aggregate.json`, `primary.csv`) and figures |
+| `implementation/results/` (other dated folders) | October pilots and smoke runs, kept as history only; superseded by the final phases |
+| `docs/` | Final report, presentation, presentation script and `evidence_manifest.json` (SHA-256 hashes) |
 
-Start with the [final results](implementation/results/final_2026-11-30_summary/RESULTS.md) and the [implementation documentation](implementation/README.md). The final results supersede the October pilots and demonstration timings. Older smoke/pilot evidence can refer to earlier source revisions and is retained only as historical provenance; use the completed final phases for current-source audits.
+---
 
-## Install and run
+## 2. Architecture and execution path
 
-Use Python 3.12 and Java 17. The recorded runtime used PySpark 3.5.6. Run the following from this repository root:
+### 2.1 Library modules (`implementation/skewjoin/`)
+
+| Module | Role |
+|---|---|
+| `data.py` | `generate_dataset` builds seeded `orders` (order_id, customer_id, amount_cents, 32-byte payload) and `customers` (5,000 unique keys, segment). Distributions: `uniform`, `single_hot` (exactly 40% of orders on key 0) and `finite_zipf` (exponent 1.2 over 5,000 keys). Values depend only on order ID and seed. |
+| `profiling.py` | `sample_frequencies` does Bernoulli sampling → `groupBy(customer_id).count()` → collect (capped at 10,000 distinct keys). Estimate = sampled count / p. Hot key = estimate strictly greater than the target. |
+| `policy.py` | `allocate_splits` is a heap-based greedy policy: it repeatedly adds a group to the key with the largest estimated rows per group while that value exceeds the target, the key is below the cap (default 8) and the extra-row budget (default 32) remains. `fixed_splits` gives every hot key the same factor. |
+| `joins.py` | `validate_dimension` checks a unique, non-null `LongType` key once, outside timing. `ordinary_join` is the baseline. `salted_join` assigns each order `pmod(xxhash64(order_id), splits)`, copies each matching customer row with `explode(sequence(0, splits-1))`, and joins on `(customer_id, _salt)`. A small split-count lookup is broadcast; the main join keeps a MERGE hint. |
+| `plans.py` | Captures initial and final physical plans; classifies the main join strategy and any broadcast conversion; marks trials ineligible if the plan is unknown or mismatched. |
+| `tuning.py` | Defines the six AQE profiles (coalescing on/off × default, small and medium skew thresholds) and selection by geometric mean. |
+| `runtime.py` | Creates the local Spark session (threads, heap, 16 shuffle partitions, event logs) and records the environment. |
+| `heap_monitor.py` | Samples JVM heap use through Java `MemoryMXBean` every 50 ms during each timed trial. |
+| `metrics.py` | Parses Spark event logs for shuffle read/write, spill, peak execution memory and task-duration summaries. |
+| `final_study.py` | Main experiment driver (phases `main`, `parameters`, `resource`; `--smoke` for a short demo). |
+| `sampling_study.py` | Sampling-accuracy study against exact key counts. |
+| `benchmark.py`, `analyze.py` | Earlier benchmark harness and summary/plot helpers (used by the October pilots). |
+
+### 2.2 What happens in one timed trial (`final_study.py`, `Study.trial`)
+
+```
+configure_method(AQE profile)                      # identical settings for aqe / fixed / adaptive
+start timer + heap monitor
+  if method in {fixed, adaptive}:
+      profile  = sample_frequencies(orders, p, seed, target)        # profiling.py
+      splits   = fixed_splits(hot, factor)                          # policy.py
+               | allocate_splits(hot, target, cap, budget)
+      joined   = salted_join(orders, customers, splits, MERGE)      # joins.py
+  else:
+      joined   = ordinary_join(orders, customers, MERGE)
+  digest, initial_plan, final_plan = consume_all_columns(joined)   # hash + count of every output row
+stop timer + heap monitor
+classify plans (plans.py) → mark eligible only if the main join is sort-merge in both plans
+save run record, plans, allocation and heap trace
+```
+
+Timed: sampling, allocation, plan construction, replication, the join, full-output hash/count and plan capture. Not timed: data generation, dimension validation, warmups, audits and exact-result checks.
+
+### 2.3 Whole-study execution path
+
+```
+scripts/run_final_suite.py --prefix results/X
+ ├─ X_sampling    : python -m skewjoin.sampling_study       (180 sampling profiles vs exact counts)
+ ├─ X_main        : python -m skewjoin.final_study           (AQE + fixed-factor tuning on validation
+ │                                                            seeds, freeze selection.json, then the
+ │                                                            held-out primary study)
+ ├─ X_parameters  : final_study --phase parameters --selection X_main/selection.json
+ └─ X_resource_c{1,2,4}_h{1,2} : final_study --phase resource --cores N --heap-gb M
+       (each phase runs in a fresh Python/JVM process, sequentially)
+scripts/summarize_final_suite.py --prefix results/X --output results/X_summary
+scripts/audit_final_study.py results/X_main ...   (independent re-check, no Spark)
+```
+
+Each case block runs one warmup and three measured repetitions in a seeded random method order. It checks that all methods produce the same output fingerprint, then runs two-way `exceptAll` exact checks for the fixed and adaptive joins. A phase is complete only when it writes `completion.json`. `source_hashes.json` records the source it ran.
+
+---
+
+## 3. Environment and dependencies
+
+| Component | Version used for the recorded results |
+|---|---|
+| Python | 3.12.14 (3.12 required) |
+| Java | OpenJDK 17.0.21 (Temurin); Java 17 required |
+| Apache Spark / PySpark | 3.5.6 (local mode) |
+| pytest | 8.x |
+| matplotlib | 3.9+ (figures only) |
+| OS / hardware | macOS on Apple Silicon (arm64), 10 logical CPUs; Spark `local[2]`, 2 GiB driver heap, 16 shuffle partitions by default |
+
+- `implementation/requirements.txt` lists the direct dependencies (`pyspark==3.5.6`, `pytest`, `matplotlib`).
+- `implementation/requirements.lock.txt` pins the exact versions used.
+- No input data needs to be downloaded: all datasets are generated from seeds by `data.py`.
+- Spark needs a local loopback socket for its Python/JVM gateway.
+- Virtual environments, Java binaries, generated Parquet inputs and raw event logs are not committed (see `.gitignore`).
+
+---
+
+## 4. Reproduction procedure
+
+All commands run from `implementation/`.
+
+### 4.1 Install
 
 ```sh
 cd implementation
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r requirements.lock.txt
-export JAVA_HOME="/absolute/path/to/your/java17/home"
+export JAVA_HOME="/absolute/path/to/your/java17/home"   # set to your own JDK 17
+```
+
+`scripts/run.py` sets up the Java and Python environment and then runs `python -m <module>` from `implementation/`.
+
+### 4.2 Run the tests (about 10 seconds)
+
+```sh
 .venv/bin/python scripts/run.py pytest -q --tb=short
+```
+
+Expected: `180 passed` (recorded result: `results/test-results-final-2026-11-30.xml`).
+
+### 4.3 Quick demonstration
+
+```sh
 .venv/bin/python scripts/run.py skewjoin.final_study --smoke --output results/my_demo
 ```
 
-Set `JAVA_HOME` to your own installation. Local environments and Java binaries are intentionally absent. Spark needs a local Python/JVM gateway socket. Synthetic input tables are generated by the source code, so no input download is required. The demonstration verifies execution and correctness; its timings are not the final performance evidence.
+This runs a small case end to end and checks plan guards, heap collection and exact correctness. Its timings are **not** performance evidence.
 
-For the complete experiment suite, use fresh output names:
+### 4.4 Full experiment suite (long; avoid other CPU-heavy work while it runs)
 
 ```sh
 .venv/bin/python scripts/run_final_suite.py --prefix results/my_final
-MPLCONFIGDIR="$PWD/.runtime/matplotlib" .venv/bin/python scripts/summarize_final_suite.py --prefix results/my_final --output results/my_final_summary
+MPLCONFIGDIR="$PWD/.runtime/matplotlib" .venv/bin/python scripts/summarize_final_suite.py \
+    --prefix results/my_final --output results/my_final_summary
 ```
 
-The runner executes phases sequentially in separate processes. The full suite is substantially longer than the demonstration. Do not overwrite the supplied evidence directories.
+Always use a fresh prefix; existing evidence directories are never overwritten. `--resume-complete` keeps only completed phases whose source hashes still match.
 
-## Evidence and raw logs
+### 4.5 Where each report figure and table comes from
 
-The package includes 951 measured executions, 120 exact multiset checks and the recorded 180-test pass result. Primary experiments use 250K, 1M and 3M orders, three workload families and three dataset seeds. Controlled comparisons inspect actual sort-merge plans. The 105 unrestricted planned-broadcast references are reported separately and excluded from salting effectiveness ratios.
+| Report item | Produced by | Saved evidence |
+|---|---|---|
+| Primary runtime table and Figure 2 | `summarize_final_suite.py` over the `_main` phase | `final_2026-11-30_summary/RESULTS.md`, `primary.csv`, `primary_runtime.png` |
+| Sampling-accuracy table and Figure 3 | `sampling_study` (`_sampling` phase) + summarizer | `final_2026-11-30_sampling/`, `summary/sampling_error.png`, `aggregate.json → sampling_accuracy` |
+| Sampling-rate and policy-sensitivity table | `final_study --phase parameters` | `final_2026-11-30_parameters/summary.csv`, `aggregate.json → sampling_rate, policy_runtime` |
+| Resource and heap table | `final_study --phase resource` (four settings) | `final_2026-11-30_resource_*`, `summary/resource_runtime.png`, `aggregate.json → resource` |
+| AQE and fixed-factor selection | `final_study` tuning stage (`_main`) | `final_2026-11-30_main/selection.json`, `aggregate.json → selection` |
+| Evidence counts (951 measured, 120 exact checks, …) | summarizer | `aggregate.json → counts` |
 
-Large original Spark event logs are supplied separately as `Skew_Aware_Spark_Join_Raw_Event_Logs.zip`. Extract that archive **alongside this repository directory**, preserving its top-level `skew-aware-spark-joins/` folder. It restores `implementation/results/<phase>/event_logs/` to the original relative locations. Those logs are ignored by Git, but are required to rerun the complete independent raw-event audits:
+Timings will differ on other hardware; the protocol, selections and correctness checks are reproducible.
+
+### 4.6 Independent audit without Spark
 
 ```sh
-cd implementation
 .venv/bin/python scripts/audit_final_study.py results/final_2026-11-30_main
 .venv/bin/python scripts/audit_final_study.py results/final_2026-11-30_sampling
 ```
 
-`docs/evidence_manifest.json` records file sizes and SHA-256 hashes. Source and evidence bytes were preserved when packaging. Original evidence contains machine paths, application identifiers and hostname metadata from the run environment. Those are provenance records, not paths you should copy into your setup. Regenerable Parquet inputs, virtual environments, caches and old presentation drafts are excluded.
+The auditor recomputes selections, pairing, summaries, allocations and sampling accuracy from the saved records. The full raw-event audit also needs the original Spark event logs. These are supplied separately as `Skew_Aware_Spark_Join_Raw_Event_Logs.zip`; extract it next to this repository, keeping its top-level `skew-aware-spark-joins/` folder, so that it restores `implementation/results/<phase>/event_logs/`.
 
-## Scope and interpretation
+---
 
-- Single-machine local Spark, not a multi-node cluster or network-capacity study.
-- Primary/foreign-key inner joins with unique, nonnull customer keys. Many-to-many and outer joins are outside this implementation's contract.
-- Sampling and salting are established techniques. The contribution is configurable per-key allocation, exact integration and a controlled, reproducible evaluation.
-- End-to-end timings include preparation and full-output consumption. Exact multiset checks run outside the timing.
-- AQE tuning is frozen before held-out tests. Primary AQE executions performed no skew splits; validation experiments exercised skew splitting.
-- Fixed-factor tuning selected factor 1, a profiling-only control without key splitting.
-- The recorded results are specific to the tested data and hardware. Reruns can change timings.
+## 5. Verification and ownership
 
-## Create your GitHub repository
+### 5.1 Verification evidence
 
-Create an empty repository in your own GitHub account. From this folder, initialize Git and add the project files. The supplied `.gitignore` keeps generated inputs, raw event logs, local environments and credentials out of commits. Upload the supplemental log archive separately if you want to share the complete raw evidence. No repository has been created or pushed by this package.
+| Check | Result | Where |
+|---|---|---|
+| Automated tests | 180 / 180 passed (November 30, 2026) | `results/test-results-final-2026-11-30.xml`, `results/final_tests_console.log` |
+| Exact multiset checks (two-way `exceptAll`, full datasets) | 120 / 120 passed | `final_2026-11-30_*/correctness.json` |
+| Output fingerprint (row count + checksum) identical across methods | All cases | `runs.json` per phase |
+| Join-strategy guard (sort-merge in initial and final plan) | Enforced; 105 planned-broadcast references excluded from ratios | `plans/`, `aggregate.json → counts` |
+| Independent audits | Passed for every final phase | `results/final_*_independent_audit.json` |
+| Source integrity | 111 source-hash entries across 8 final phases; SHA-256 manifest | `source_hashes.json`, `docs/evidence_manifest.json` |
+| Measured executions | 951 measured (1,268 including warmups) | `aggregate.json → counts` |
 
-After creating the empty remote repository, run these commands from this folder. Replace `YOUR_USERNAME` and `YOUR_REPOSITORY` with your GitHub details:
+### 5.2 Ownership
 
-```sh
-git init
-git add .
-git commit -m "Add skew-aware Spark join project and final evaluation"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
-git push -u origin main
-```
+| Member | Workstream | Related modules and results |
+|---|---|---|
+| Bala Ramya Gudivaka | Sampling and analysis | `profiling.py`, `sampling_study.py`; sampling-accuracy results |
+| Sheema Mateen Ba Abbad | Split-allocation policy | `policy.py`; policy-sensitivity results |
+| Brindha Senthilkumar | Spark joins and correctness | `joins.py`; exact-result checks and join tests |
+| Sai Sony Malapati | Workloads and benchmarking | `data.py`, `benchmark.py`, `final_study.py`, `tuning.py`; baselines and harness |
+| Deep Uthale | Metrics and reproducibility | `metrics.py`, `heap_monitor.py`, `plans.py`, scripts and audits; resource/heap studies, packaging |
 
-The recorded complete test suite passed 180 tests on November 30, 2026. Packaging rechecked 67 pure unit tests without launching Spark, parsed all 32 Python source/test/script files, and verified 111 source-hash entries across the eight completed final phases. Packaging did not rerun the experiment suite.
+Modules are listed by workstream. Code was reviewed and integrated jointly, so this table does not record line-by-line authorship. All members contributed to the literature review, code review, experiment design, interpretation, the final report and the presentation.
 
-The package does not select a license on behalf of the project authors.
+---
 
-## Frozen version and ownership
+## Scope and unfinished work
 
-Frozen commit: `a2ef2641742318b07b6a30b244368271b902327f`
+- **Completed:** single-machine local Spark study (1, 2 and 4 threads; 1 and 2 GiB heap), inner primary/foreign-key joins with unique, non-null customer keys.
+- **Not completed (stretch goals):** multi-node cluster runs and network-capacity experiments. Local threads are not cluster nodes, so no distributed speedup is claimed.
+- **Not supported:** many-to-many and outer joins.
+- The selected AQE profile did not trigger skew splitting in the primary runs (it did in 48 validation trials), so the comparison is with tuned AQE, which mainly coalesces partitions.
+- AQE and the fixed factor were tuned once at 1M rows, 2 threads and 2 GiB, then reused unchanged. The validation-selected fixed factor was **1** (profile only, no splitting).
+- Sampling and salting are established techniques. The contribution is the per-key allocation policy, its exact Spark integration and a controlled, reproducible evaluation.
 
-This commit contains the submitted version of the project. The project was developed and is maintained by the AMS 560.01 / CSE 542.01 project team: Bala Ramya Gudivaka, Sheema Mateen Ba Abbad, Brindha Senthilkumar, Sai Sony Malapati, and Deep Uthale.
+## License
+
+No license has been selected; all rights are reserved by the authors.
