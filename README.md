@@ -86,3 +86,9 @@ git push -u origin main
 The recorded complete test suite passed 180 tests on November 30, 2026. Packaging rechecked 67 pure unit tests without launching Spark, parsed all 32 Python source/test/script files, and verified 111 source-hash entries across the eight completed final phases. Packaging did not rerun the experiment suite.
 
 The package does not select a license on behalf of the project authors.
+
+## Frozen version and ownership
+
+Frozen commit: `a2ef2641742318b07b6a30b244368271b902327f`
+
+This commit contains the submitted version of the project. The project was developed and is maintained by the AMS 560.01 / CSE 542.01 project team: Bala Ramya Gudivaka, Sheema Mateen Ba Abbad, Brindha Senthilkumar, Sai Sony Malapati, and Deep Uthale.
