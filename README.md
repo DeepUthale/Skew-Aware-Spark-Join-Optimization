@@ -212,7 +212,7 @@ Each member led one workstream. For each one, the lists below give the code, the
 - **Code:** `policy.py`. `allocate_splits` is the heap-based greedy allocation with a per-key cap, a shared replication budget and deterministic tie-breaking. `fixed_splits` is the fixed-factor control. Both validate their inputs.
 - **Tests:** `test_policy.py`. These cover greedy order, budget exhaustion, deterministic ties and budget prefixes, empty inputs, and invalid targets, frequencies, limits, budgets and keys.
 - **Evidence:** split allocations saved for every salted trial (`results/final_2026-11-30_*/allocations/`); policy sweeps in `final_2026-11-30_parameters/`; the policy evaluated over 6,480 logical allocation cases (`final_2026-11-30_sampling/policy_records.*`).
-- **Report:** budget-constrained allocation and its driver cost (§5.2, Algorithm 1); policy sensitivity and the splitting ablation (§8.3, Table 8).
+- **Report:** budget-constrained allocation and its driver cost (§5.2, Algorithm 1); policy sensitivity, including the budget-0 run that profiles without splitting (§8.3, Table 8).
 
 #### Brindha Senthilkumar: Spark joins and correctness
 - **Code:** `joins.py`. `validate_dimension` checks for a unique, non-null `LongType` key. `ordinary_join` is the baseline. `salted_join` covers the `xxhash64` salt, the per-salt customer copies, the MERGE hint and the fallback to the ordinary join when nothing is split.
@@ -241,7 +241,7 @@ Modules are listed by workstream. Code was reviewed and integrated jointly, so t
 - **Completed:** single-machine local Spark study (1, 2 and 4 threads; 1 and 2 GiB heap), inner primary/foreign-key joins with unique, non-null customer keys.
 - **Not completed (stretch goals):** multi-node cluster runs and network-capacity experiments. Local threads are not cluster nodes, so no distributed speedup is claimed.
 - **Not supported:** many-to-many and outer joins.
-- The selected AQE profile did not trigger skew splitting in the primary runs (it did in 48 validation trials), so the comparison is with tuned AQE, which mainly coalesces partitions.
+- The selected AQE profile did not trigger skew splitting in the primary runs (it did in 48 validation trials), so the comparison is with tuned AQE, which mainly coalesces partitions. Even at 3M orders the whole shuffle was only about 137–144 MB, so no single partition could reach the 256 MiB skew threshold.
 - AQE and the fixed factor were tuned once at 1M rows, 2 threads and 2 GiB, then reused unchanged. The validation-selected fixed factor was **1** (profile only, no splitting).
 - Sampling and salting are established techniques. The contribution is the per-key allocation policy, its exact Spark integration and a controlled, reproducible evaluation.
 
